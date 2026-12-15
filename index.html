@@ -2682,6 +2682,23 @@ Object.assign(installmentsData, {
   }
 });
 
+const spinOffTrailerInfo = {
+  'altairs-chronicles': {url:'https://www.youtube.com/watch?v=bSUuvFlZpu8'},
+  bloodlines: {url:'https://www.youtube.com/watch?v=jCPUd9vMmkc'},
+  discovery: {url:'https://www.youtube.com/watch?v=_hxMFSumuDc'},
+  'multiplayer-rearmed': {url:'https://www.youtube.com/watch?v=JraIEAYwZKE', date:'26 أكتوبر 2011'},
+  recollection: {url:'https://www.youtube.com/watch?v=Dy6KNXEiuI0', date:'8 مارس 2012'},
+  liberation: {url:'https://www.youtube.com/watch?v=eda9j_Syww0', date:'11 يوليو 2012'},
+  pirates: {url:'https://www.youtube.com/watch?v=A9BR7xb1Efg', date:'5 ديسمبر 2013'},
+  'chronicles-china': {url:'https://www.youtube.com/watch?v=hWs6pIOT1o8', date:'20 أبريل 2015'},
+  'chronicles-india': {url:'https://www.youtube.com/watch?v=ZN8EH3Xq2t4', date:'12 يناير 2016'},
+  'chronicles-russia': {url:'https://www.youtube.com/watch?v=ZrPjdg5MRa0', date:'9 فبراير 2016'},
+  identity: {url:'https://www.youtube.com/watch?v=ybZ_obTv5Vk', date:'1 فبراير 2016'},
+  rebellion: {url:'https://www.youtube.com/watch?v=TGnLzdbHNVY', date:'20 نوفمبر 2018'},
+  freerunners: {url:'https://www.youtube.com/watch?v=H0X9uwTm3PA', date:'30 يونيو 2021'},
+  'nexus-vr': {url:'https://www.youtube.com/watch?v=bSiu7cOqwd8', date:'12 يونيو 2023'}
+};
+
 const spinOffOrder = [
   'altairs-chronicles','bloodlines','discovery','project-legacy','multiplayer-rearmed','recollection',
   'liberation','pirates','memories','chronicles-china','chronicles-india','chronicles-russia','identity',
@@ -2721,6 +2738,13 @@ function openChronicle(id) {
 }
 
 // الترتيب المتسلسل للأجزاء
+const mainTrailerDates = {
+  ac2:'1 يونيو 2009', acb:'15 يونيو 2010', acr:'6 يونيو 2011', ac3:'5 مارس 2012',
+  ac4:'17 يونيو 2013', acunity:'10 يونيو 2014', acrogue:'6 أغسطس 2014', acsyn:'12 مايو 2015',
+  acorigins:'11 يونيو 2017', acodyssey:'10 يونيو 2018', acvalhalla:'30 أبريل 2020',
+  acmirage:'10 سبتمبر 2022', acshadows:'15 مايو 2024', ac4resynced:'23 أبريل 2026'
+};
+
 const installmentOrder = ['ac1', 'ac2', 'acb', 'acr', 'ac3', 'ac4', 'acrogue', 'acunity', 'acsyn', 'acorigins', 'acodyssey', 'acvalhalla', 'acmirage', 'acshadows', 'ac4resynced'];
 
 // القائمة للهاتف
@@ -2906,9 +2930,25 @@ function closeAllParts() {
 }
 
 // عرض أول إعلان رسمي داخل بطاقة التفاصيل. لا يتم تكرار إعلان جزء آخر عند غياب رابط موثّق.
-function renderOfficialTrailer(contentId, url) {
+function renderOfficialTrailer(contentId, url, trailerDate) {
   const host = document.getElementById(contentId);
   if (!host) return;
+
+  // التاريخ يظهر أسفل عنوان «أول إعلان رسمي» وباللون الأبيض.
+  const panel = host.closest('.ip-section-box');
+  if (panel) {
+    const oldDate = panel.querySelector('.official-trailer-date');
+    if (oldDate) oldDate.remove();
+    if (trailerDate) {
+      const dateLine = document.createElement('p');
+      dateLine.className = 'official-trailer-date';
+      dateLine.textContent = `صدر بتاريخ ${trailerDate}`;
+      dateLine.style.cssText = 'margin:8px 0 14px;color:#fff;font-size:13px;line-height:1.7;font-weight:500;';
+      const heading = panel.querySelector('h3');
+      if (heading) heading.insertAdjacentElement('afterend', dateLine);
+    }
+  }
+
   host.replaceChildren();
   if (!url) {
     const note = document.createElement('p');
@@ -2930,8 +2970,7 @@ function renderOfficialTrailer(contentId, url) {
   frameWrap.className = 'official-trailer-frame';
   frameWrap.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(184,154,98,.32);border-radius:8px;background:#050505;';
 
-  // لا ننشئ مشغّل YouTube أثناء إخفاء صفحة التفاصيل.
-  // نعرض صورة المعاينة أولًا، ثم ننشئ iframe بعد نقرة المستخدم والصفحة ظاهرة.
+  // معاينة ثابتة؛ يُنشأ مشغّل YouTube فقط بعد الضغط والصفحة ظاهرة.
   const posterButton = document.createElement('button');
   posterButton.type = 'button';
   posterButton.className = 'official-trailer-poster';
@@ -2951,14 +2990,18 @@ function renderOfficialTrailer(contentId, url) {
     }
   };
 
+  // علامة تشغيل مرسومة بـ CSS وليست رمزًا تعبيريًا.
   const playMark = document.createElement('span');
-  playMark.textContent = '▶';
   playMark.setAttribute('aria-hidden', 'true');
-  playMark.style.cssText = 'position:relative;z-index:1;display:grid;place-items:center;width:68px;height:68px;padding-left:5px;border:2px solid #d2b16f;border-radius:50%;background:rgba(5,5,5,.82);color:#e2c17b;font-size:28px;box-shadow:0 4px 24px rgba(0,0,0,.55);';
+  playMark.style.cssText = 'position:relative;z-index:1;display:grid;place-items:center;width:66px;height:66px;border:1px solid rgba(218,187,123,.9);border-radius:50%;background:rgba(8,9,10,.78);box-shadow:0 5px 24px rgba(0,0,0,.58),inset 0 0 0 5px rgba(210,177,111,.08);backdrop-filter:blur(3px);transition:transform .2s ease,background .2s ease;';
+  const playTriangle = document.createElement('span');
+  playTriangle.style.cssText = 'display:block;width:0;height:0;margin-left:4px;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:15px solid #e3c27f;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));';
+  playMark.appendChild(playTriangle);
+  posterButton.addEventListener('mouseenter', () => { playMark.style.transform = 'scale(1.07)'; playMark.style.background = 'rgba(28,24,17,.9)'; });
+  posterButton.addEventListener('mouseleave', () => { playMark.style.transform = 'scale(1)'; playMark.style.background = 'rgba(8,9,10,.78)'; });
 
   posterButton.append(poster, playMark);
   posterButton.addEventListener('click', () => {
-    // النقرة تضمن أن طلب تشغيل الفيديو ناتج عن تفاعل مباشر، وتتفادى التحميل داخل display:none.
     const frame = document.createElement('iframe');
     const pageOrigin = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin : '';
     const playerParams = new URLSearchParams({autoplay:'1', playsinline:'1', rel:'0'});
@@ -2976,17 +3019,6 @@ function renderOfficialTrailer(contentId, url) {
 
   frameWrap.appendChild(posterButton);
   host.appendChild(frameWrap);
-
-  const fallback = document.createElement('p');
-  fallback.style.cssText = 'margin:10px 0 0;font-size:13px;line-height:1.8;color:rgba(235,226,207,.72);';
-  const fallbackLink = document.createElement('a');
-  fallbackLink.href = `https://www.youtube.com/watch?v=${videoId}`;
-  fallbackLink.target = '_blank';
-  fallbackLink.rel = 'noopener noreferrer';
-  fallbackLink.textContent = 'لو لم يعمل التشغيل داخل الموقع، شاهد الإعلان مباشرة على YouTube';
-  fallbackLink.style.cssText = 'color:#d2b16f;text-decoration:underline;text-underline-offset:3px;';
-  fallback.appendChild(fallbackLink);
-  host.appendChild(fallback);
 }
 
 // فتح صفحة تفاصيل جزء محدد
@@ -3022,7 +3054,8 @@ function openInstallment(id) {
   document.getElementById('ip-quote').textContent = data.quote;
   document.getElementById('ip-quote-author').textContent = `— ${data.quoteAuthor}`;
   document.getElementById('ip-gameplay').textContent = data.gameplay;
-  renderOfficialTrailer('ip-trailer-content', data.trailerUrl);
+  const spinTrailer = spinOffTrailerInfo[id] || {};
+  renderOfficialTrailer('ip-trailer-content', data.trailerUrl || spinTrailer.url, data.trailerDate || mainTrailerDates[id] || spinTrailer.date);
 
   // الأجزاء الفرعية لها صفحات تفاصيل مستقلة ولا تتنقل إلى ترتيب الأجزاء الرئيسية.
   const currentIndex = installmentOrder.indexOf(id);
@@ -3162,7 +3195,7 @@ function renderFeaturedDLCs(){
 renderFeaturedDLCs();
 function openAllDLCs(e){if(e)e.preventDefault();renderAllDLCsGrid();const p=document.getElementById('all-dlcs-page');if(navEl)navEl.classList.remove('open');p.style.display='block';p.scrollTop=0;requestAnimationFrame(()=>p.classList.add('active'));p.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeAllDLCs(){const p=document.getElementById('all-dlcs-page');p.classList.remove('active');p.setAttribute('aria-hidden','true');setTimeout(()=>{p.style.display='none';if(!document.getElementById('dlc-page').classList.contains('active'))document.body.style.overflow='';},250);}
-function openDLC(id){const d=dlcData[id];if(!d)return;const p=document.getElementById('dlc-page');document.getElementById('dlc-crumb').textContent=`الإضافات / ${d.title}`;const im=document.getElementById('dlc-image');im.src=d.image;im.alt=d.enTitle;im.onerror=()=>{im.onerror=null;im.src=installmentsData[d.parentId].image;};document.getElementById('dlc-date').textContent=d.date;document.getElementById('dlc-game').textContent=d.parent;document.getElementById('dlc-title').textContent=d.title;document.getElementById('dlc-en-title').textContent=d.enTitle;document.getElementById('dlc-summary').textContent=d.summary;document.getElementById('dlc-parent').textContent=d.parent;document.getElementById('dlc-release').textContent=d.date;document.getElementById('dlc-characters').textContent=d.characters;document.getElementById('dlc-setting').textContent=d.setting;document.getElementById('dlc-story').innerHTML=d.story.map(x=>`<p>${x}</p>`).join('');document.getElementById('dlc-highlights').innerHTML=d.highlights.map(x=>`<li>${x}</li>`).join('');document.getElementById('dlc-note').textContent=d.note;document.getElementById('dlc-background').textContent=d.background;renderOfficialTrailer('dlc-trailer-content',d.trailerUrl);const i=dlcOrder.indexOf(id),prev=document.getElementById('dlc-prev-btn'),next=document.getElementById('dlc-next-btn');if(i>0){prev.style.visibility='visible';prev.onclick=()=>openDLC(dlcOrder[i-1]);}else prev.style.visibility='hidden';if(i<dlcOrder.length-1){next.style.visibility='visible';next.onclick=()=>openDLC(dlcOrder[i+1]);}else next.style.visibility='hidden';p.style.display='block';p.scrollTop=0;requestAnimationFrame(()=>p.classList.add('active'));p.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function openDLC(id){const d=dlcData[id];if(!d)return;const p=document.getElementById('dlc-page');document.getElementById('dlc-crumb').textContent=`الإضافات / ${d.title}`;const im=document.getElementById('dlc-image');im.src=d.image;im.alt=d.enTitle;im.onerror=()=>{im.onerror=null;im.src=installmentsData[d.parentId].image;};document.getElementById('dlc-date').textContent=d.date;document.getElementById('dlc-game').textContent=d.parent;document.getElementById('dlc-title').textContent=d.title;document.getElementById('dlc-en-title').textContent=d.enTitle;document.getElementById('dlc-summary').textContent=d.summary;document.getElementById('dlc-parent').textContent=d.parent;document.getElementById('dlc-release').textContent=d.date;document.getElementById('dlc-characters').textContent=d.characters;document.getElementById('dlc-setting').textContent=d.setting;document.getElementById('dlc-story').innerHTML=d.story.map(x=>`<p>${x}</p>`).join('');document.getElementById('dlc-highlights').innerHTML=d.highlights.map(x=>`<li>${x}</li>`).join('');document.getElementById('dlc-note').textContent=d.note;document.getElementById('dlc-background').textContent=d.background;renderOfficialTrailer('dlc-trailer-content',d.trailerUrl,d.trailerDate);const i=dlcOrder.indexOf(id),prev=document.getElementById('dlc-prev-btn'),next=document.getElementById('dlc-next-btn');if(i>0){prev.style.visibility='visible';prev.onclick=()=>openDLC(dlcOrder[i-1]);}else prev.style.visibility='hidden';if(i<dlcOrder.length-1){next.style.visibility='visible';next.onclick=()=>openDLC(dlcOrder[i+1]);}else next.style.visibility='hidden';p.style.display='block';p.scrollTop=0;requestAnimationFrame(()=>p.classList.add('active'));p.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeDLC(){const p=document.getElementById('dlc-page');p.classList.remove('active');p.setAttribute('aria-hidden','true');setTimeout(()=>{p.style.display='none';if(!document.getElementById('all-dlcs-page').classList.contains('active'))document.body.style.overflow='';},250);}
 
 
@@ -4608,6 +4641,9 @@ html.jackdaw-modal-open body{position:relative}
     transform: none !important;
   }
 }
+
+.official-trailer-poster:focus-visible{outline:2px solid #e2c17b;outline-offset:3px}
+.official-trailer-date{color:#fff!important}
 </style>
 
 </body>
