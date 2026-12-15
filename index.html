@@ -838,6 +838,13 @@ button{touch-action:manipulation}
 }
 </style>
 
+
+<style id="jackdaw-live-indicator-style">
+#jackdaw-social .section-head h2{display:flex;align-items:center;justify-content:center;gap:10px}
+.jackdaw-live-indicator{display:inline-block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ff2929;box-shadow:0 0 5px 1px rgba(255,35,35,.85),0 0 12px rgba(255,35,35,.55);animation:jackdaw-live-blink 1.15s ease-in-out infinite}
+@keyframes jackdaw-live-blink{0%,100%{opacity:1;box-shadow:0 0 5px 1px rgba(255,35,35,.9),0 0 12px rgba(255,35,35,.6)}50%{opacity:.2;box-shadow:0 0 1px rgba(255,35,35,.15)}}
+@media(prefers-reduced-motion:reduce){.jackdaw-live-indicator{animation:none}}
+</style>
 </head>
 <body>
 <div id="jackdaw-intro-loader" role="status" aria-label="جاري تجهيز الموقع">
@@ -900,7 +907,7 @@ button{touch-action:manipulation}
   <div class="section-head">
     <div>
       <div class="kicker">سلسلة أساسنز كريد</div>
-      <h2>أجزاء سلسلة أساسنز كريد</h2>
+      <h2>أجزاء أساسنز كريد</h2>
     </div>
     <p>اختر أي جزء لاستعراض ملفه الكامل، أو افتح الأرشيف الشامل لمشاهدة جميع الأجزاء الخمسة عشر مرتبة زمنياً.</p>
   </div>
@@ -970,7 +977,7 @@ button{touch-action:manipulation}
   <div class="section-head">
     <div>
       <div class="kicker">المحتوى القصصي الإضافي</div>
-      <h2>إضافات سلسلة أساسنز كريد</h2>
+      <h2>إضافات أساسنز كريد</h2>
     </div>
     <p>اكتشف الإضافات القصصية المدفوعة التي توسّع حكايات أبطال السلسلة، مع تاريخ إصدار كل إضافة والجزء الذي تنتمي إليه.</p>
   </div>
@@ -984,7 +991,7 @@ button{touch-action:manipulation}
   <div class="section-head">
     <div>
       <div class="kicker">مكتبة الأخوية</div>
-      <h2>روايات سلسلة أساسنز كريد</h2>
+      <h2>روايات أساسنز كريد</h2>
     </div>
     <p>انتقل إلى صفحات الروايات لاستكشاف كتّابها، وحقبها التاريخية، وشخصياتها، وصلتها بأحداث عالم أساسنز كريد.</p>
   </div>
@@ -1000,7 +1007,7 @@ button{touch-action:manipulation}
   <div class="section-head">
     <div>
       <div class="kicker">مكتبة القصص المصوّرة</div>
-      <h2>كوميكس سلسلة أساسنز كريد</h2>
+      <h2>كوميكس أساسنز كريد</h2>
     </div>
     <p>اكتشف القصص المصوّرة التي توسّع عالم أساسنز كريد، وتعرّف على أبرز السلاسل والمغامرات المصوّرة.</p>
   </div>
@@ -1014,10 +1021,10 @@ button{touch-action:manipulation}
 <section id="jackdaw-social" class="latest jackdaw-social-section">
   <div class="section-head">
     <div>
-      <div class="kicker">آخر ما نُشر في سجلاتنا</div>
-      <h2>من الجاكدو مباشرة</h2>
+      <div class="kicker">آخر ما نُشر في منصاتنا</div>
+      <h2>من سفينة الجاكدو مباشرة <span class="jackdaw-live-indicator" aria-label="مباشر" title="مباشر"></span></h2>
     </div>
-    <p>تابع أحدث حكاياتنا ومشاركاتنا، ولا يفُتك أي جديد من عالم أساسنز كريد.</p>
+    <p>تابع أحدث أخبار سلسلة أساسنز كريد من خلال حكايات الجاكدو.</p>
   </div>
   <div class="jackdaw-social-grid">
     <article class="jackdaw-social-card" aria-label="أحدث فيديو على يوتيوب">
@@ -1116,7 +1123,7 @@ button{touch-action:manipulation}
       <div class="footer-link-group footer-social-links"><b>تابعنا</b><a href="https://www.youtube.com/channel/UCViggl3UKIuluXfIhkCuaXA" target="_blank" rel="noopener noreferrer">يوتيوب</a><a href="https://www.tiktok.com/@thejackdawtales/" target="_blank" rel="noopener noreferrer">تيك توك</a><a href="https://www.facebook.com/thejackdawtales" target="_blank" rel="noopener noreferrer">فيسبوك</a></div>
     </div>
   </div>
-  <div class="copyright"><span class="jackdaw-copyright-line">© 2026 من سفينة الجاكدو لكل الأساسنز العرب </span><span class="jackdaw-report-line">لرجاء التبليغ عن أي مشاكل: <a class="jackdaw-report-name" href="https://www.facebook.com/mohamed.abdelkader.276126" target="_blank" rel="noopener noreferrer">Mohamed Abdelkader</a></span></div>
+  <div class="copyright"><span class="jackdaw-copyright-line">© 2026 من سفينة الجاكدو لكل الأساسنز العرب </span><span class="jackdaw-report-line">للتواصل والتبليغ عن أي مشاكل بالموقع: <a class="jackdaw-report-name" href="https://www.facebook.com/mohamed.abdelkader.276126" target="_blank" rel="noopener noreferrer">Mohamed Abdelkader</a></span></div>
 </footer>
 
 <!-- أرشيف الروايات وصفحات تفاصيلها — بنفس نظام أرشيف الأجزاء -->
@@ -1128,7 +1135,7 @@ button{touch-action:manipulation}
   <div class="ip-hero" style="padding-bottom:38px">
     <div style="max-width:1280px;margin:0 auto">
       <div class="kicker" style="margin-bottom:10px">مكتبة الأخوية</div>
-      <h2 class="ip-title">روايات سلسلة أساسنز كريد</h2>
+      <h2 class="ip-title">روايات أساسنز كريد</h2>
       <p class="ip-lead" style="max-width:760px;margin-bottom:0">أرشيف الروايات والقصص الأدبية المنشورة ضمن عالم أساسنز كريد، مرتبة حسب سنة النشر، مع معلومات كل إصدار وصلته بالسلسلة.</p>
     </div>
   </div>
@@ -1187,7 +1194,7 @@ button{touch-action:manipulation}
   <div class="ip-hero" style="padding-bottom:38px">
     <div style="max-width:1280px;margin:0 auto">
       <div class="kicker" style="margin-bottom:10px">الأرشيف الكامل للسلسلة</div>
-      <h2 class="ip-title">أجزاء سلسلة أساسنز كريد</h2>
+      <h2 class="ip-title">أجزاء أساسنز كريد</h2>
       <p class="ip-lead" style="max-width:680px;margin-bottom:0">استعرض جميع أجزاء السلسلة مرتبة زمنياً، واضغط على أي جزء لاستكشاف قصته الكاملة، أبطاله، وحقبته التاريخية.</p>
     </div>
   </div>
@@ -1196,7 +1203,7 @@ button{touch-action:manipulation}
     <div class="story-grid" id="all-parts-grid"></div>
   </div>
 
-  <!-- جميع الألعاب الفرعية في شبكة موحدة بنفس بطاقات الأجزاء الرئيسية -->
+  <!-- قسم موحّد للأجزاء الفرعية والمشاريع القادمة بنفس تخطيط الأرشيف وبطاقاته -->
   <div class="chronicles-inline-wrap" id="chronicles">
     <div class="section-head chronicles-inline-heading">
       <div>
@@ -1206,6 +1213,15 @@ button{touch-action:manipulation}
       <p>الألعاب القصصية والمحمولة وألعاب المتصفح والواقع الافتراضي المرتبطة بعالم Assassin’s Creed.</p>
     </div>
     <div class="story-grid spin-off-grid" id="chronicles-grid"></div>
+
+    <div class="section-head chronicles-inline-heading upcoming-inline-heading" id="upcoming-projects">
+      <div>
+        <div class="kicker">مشاريع قادمة وتقارير غير مؤكدة</div>
+        <h2>الأجزاء القادمة والمسربة</h2>
+      </div>
+      <p>امتداد لأرشيف الأجزاء الفرعية، يضم المشاريع المعلنة رسميًا وما ورد عنها في التقارير، مع توضيح حالة كل مشروع داخل بطاقته وصفحته.</p>
+    </div>
+    <div class="story-grid spin-off-grid upcoming-projects-grid" id="upcoming-projects-grid"></div>
   </div>
 </div>
 
@@ -1265,6 +1281,10 @@ button{touch-action:manipulation}
         <h3>أبرز المحطات والأهداف</h3>
         <ul class="ip-list" id="ip-highlights"></ul>
       </div>
+      <div class="ip-section-box" id="ip-sources-panel" style="display:none">
+        <h3>المصادر والتحديثات</h3>
+        <div id="ip-sources" class="ip-sources-list"></div>
+      </div>
 
     </div>
 
@@ -1303,7 +1323,7 @@ button{touch-action:manipulation}
   <div class="ip-hero" style="padding-bottom:38px">
     <div style="max-width:1280px;margin:0 auto">
       <div class="kicker" style="margin-bottom:10px">أرشيف المحتوى القصصي الإضافي</div>
-      <h2 class="ip-title">إضافات سلسلة أساسنز كريد</h2>
+      <h2 class="ip-title">إضافات أساسنز كريد</h2>
       <p class="ip-lead" style="max-width:820px;margin-bottom:0">أرشيف الإضافات القصصية المدفوعة في السلسلة، مرتبًا حسب تاريخ الإصدار. يظهر على كل بطاقة تاريخ الإصدار والجزء الأساسي الذي تنتمي إليه الإضافة. لا يشمل الأزياء أو الأسلحة أو الحزم التجميلية أو المحتوى المجاني.</p>
     </div>
   </div>
@@ -1360,7 +1380,7 @@ button{touch-action:manipulation}
   <div class="ip-hero" style="padding-bottom:38px">
     <div style="max-width:1280px;margin:0 auto">
       <div class="kicker" style="margin-bottom:10px">مكتبة القصص المصوّرة</div>
-      <h2 class="ip-title">كوميكس سلسلة أساسنز كريد</h2>
+      <h2 class="ip-title">كوميكس أساسنز كريد</h2>
       <p class="ip-lead" style="max-width:900px;margin-bottom:0">أرشيف المجلدات والروايات المصوّرة والمانجا والمانهوا الرسمية المرتبطة بعالم Assassin’s Creed. اختر مجلدًا لعرض الإصدارات والمجلدات التي يضمها، ثم افتح أي إصدار لقراءة ملفه التعريفي.</p>
     </div>
   </div>
@@ -2682,6 +2702,120 @@ Object.assign(installmentsData, {
   }
 });
 
+
+// مشاريع Assassin's Creed القادمة والمسربة. تُفصل المعلومات المؤكدة عن التقارير غير الرسمية.
+const upcomingProjectsData = {
+  'codename-hexe': {
+    id:'codename-hexe', title:'أساسنز كريد: كود نيم هيكس', enTitle:"Assassin's Creed Codename Hexe",
+    year:'قيد التطوير • تحديث Ubisoft التالي في 2027', era:'تجربة سردية مظلمة • حقبة تاريخية لم تُحدد رسميًا',
+    image:'https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A100%2Ccw%3A600%2Cch%3A450%2Cq%3A80%2Cw%3A600/axF2jEhbbgfP9fd8gCP8wQ.jpg',
+    protagonist:'لم يُكشف عنه رسميًا', modern:'لم يُعلن عن خط العصر الحديث', locations:'لم يُعلن الموقع أو الفترة بدقة؛ تشير أجواء الإعلان إلى أوروبا الوسطى', artifact:'لم تُكشف قطعة عدن محورية',
+    summary:'مشروع رئيسي جديد من Ubisoft Montreal، يقدم تجربة Assassin’s Creed أكثر قتامة واختلافًا في نبرتها السردية. أكدت Ubisoft استمرار العمل عليه، وأعلنت أن التحديث الرئيسي التالي عنه سيكون في 2027.',
+    story:['كُشف عن Codename Hexe لأول مرة خلال Ubisoft Forward في سبتمبر 2022، ضمن الإعلان عن مستقبل السلسلة. أظهر الإعلان التشويقي القصير رمزًا غامضًا وأجواء غابات وطقوسًا، لكنه لم يكشف عن بطل اللعبة أو تفاصيل قصتها.','وصفت Ubisoft المشروع بأنه تجربة أكثر قتامة وذات رؤية سردية مميزة. ورغم أن أجواء الإعلان دفعت الجمهور لربطه بمحاكمات الساحرات في أوروبا، فإن التفاصيل الدقيقة للمكان والزمن والحبكة لم تُعلن رسميًا، ولذلك لا ينبغي التعامل مع النظريات المتداولة باعتبارها حقائق مؤكدة.','في تحديث خريف 2026، أكدت Ubisoft أن التطوير يحرز تقدمًا، مع الإشارة إلى أن العمل لا يزال مستمرًا وأن التحديث الرئيسي التالي سيصل خلال عام 2027.'],
+    highlights:['مشروع رسمي من Ubisoft Montreal، أُعلن عنه في سبتمبر 2022.','وصفته Ubisoft بأنه تجربة Assassin’s Creed أكثر قتامة ومختلفة.','لم يُكشف رسميًا عن اسم البطل أو تفاصيل القصة أو موعد الإصدار.','حددت Ubisoft عام 2027 موعدًا للتحديث الرئيسي التالي عن المشروع.'],
+    quote:'المعلومات المؤكدة قليلة؛ وما عداها يظل نظريات وتكهنات حتى تكشف Ubisoft المزيد.', quoteAuthor:'ملاحظة أرشيفية — The Jackdaw Tales',
+    gameplay:'لم تكشف Ubisoft عن عرض لعب أو أنظمة تفصيلية حتى الآن. المعروف رسميًا هو توجه المشروع نحو تجربة سردية أكثر قتامة، مع تركيز على رؤيته الخاصة داخل عالم Assassin’s Creed.',
+    projectStatus:'مؤكد رسميًا • قيد التطوير', infoLabels:['حالة التطوير','طبيعة التجربة','المكان والحقبة','موعد التحديث'],
+    sources:[{label:'تحديث Ubisoft الرسمي — خريف 2026',url:'https://news.ubisoft.com/en-us/article/MW9NJgNmVSPHu2AVCFHH9/assassins-creed-fall-2026-update'},{label:'إعلان Ubisoft الرسمي عن مستقبل السلسلة — 2022',url:'https://news.ubisoft.com/en-gb/article/227nBAMiGtBTXKouvVkNyF/the-future-of-assassins-creed-feudal-japan-standalone-multiplayer-much-more'}],
+    trailerNote:'يتوفر إعلان الكشف التشويقي الرسمي للمشروع، لكن لم يُنشر حتى الآن عرض لعب رسمي مفصل.'
+  },
+  'codename-invictus': {
+    id:'codename-invictus', title:'أساسنز كريد: كود نيم إنفيكتوس', enTitle:"Assassin's Creed Codename Invictus",
+    year:'قيد التطوير • مشروع جماعي', era:'تجربة PvP متعددة اللاعبين • عوالم وشخصيات متعددة',
+    image:'https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A240%2Ccw%3A1440%2Cch%3A1080%2Cq%3A80%2Cw%3A1440/uh4GHtUd7wYRmPnPg3MNtF.jpg', coverNote:'صورة تعريفية عامة للسلسلة وليست غلافًا نهائيًا للعبة',
+    protagonist:'شخصيات متعددة من عالم السلسلة', modern:'لم يُعلن عن إطار قصصي حديث', locations:'خرائط متعددة؛ لم تُكشف تفاصيلها النهائية', artifact:'لم يُعلن عن عنصر قصصي محوري',
+    summary:'تجربة مستقلة متعددة اللاعبين تركز على مواجهات PvP، يقود تطويرها فريق يضم مطورين عملوا سابقًا على For Honor. أكدت Ubisoft أن المشروع ما زال قيد التطوير ويخضع للتجربة والتعديل بناءً على آراء اللاعبين.',
+    story:['أعلنت Ubisoft عن عودة توجه اللعب الجماعي إلى السلسلة عبر مشروع مستقل يحمل الاسم الرمزي Invictus. وعلى عكس الأجزاء القصصية التقليدية، يركز المشروع على التنافس بين اللاعبين ومشاركة شخصيات مختلفة من عالم Assassin’s Creed.','في تحديث مارس 2026، أوضحت Ubisoft أن المشروع ليس كما صورته بعض الشائعات، وأن الفريق يتبع نهج الاختبار والتعلم مع وضع ملاحظات اللاعبين في الاعتبار.','وفي خريف 2026، كشفت Ubisoft أن مئات اللاعبين شاركوا في جلسة اختبار خاصة للنسخة الأولية. وأشارت إلى أن الفريق يعمل على تعزيز عناصر الهوية الأساسية للسلسلة، مثل الباركور والعمودية والتعاون الديناميكي بين أعضاء الفرق، مع استمرار التطوير دون موعد إصدار معلن.'],
+    highlights:['مشروع رسمي مستقل متعدد اللاعبين بنظام PvP.','يقوده فريق يضم خبرات سابقة من تطوير For Honor.','اختبر مئات اللاعبين نموذجًا أوليًا خلال جلسة خاصة في 2026.','تتضمن محاور التطوير الباركور والعمودية واللعب الجماعي واختيار شخصيات من السلسلة.','لا يوجد موعد إصدار رسمي معلن.'],
+    quote:'المشروع ما زال يتطور، وUbisoft تؤكد أن المعلومات المتداولة قد تكون ناقصة أو قديمة أو غير دقيقة.', quoteAuthor:'ملاحظة Ubisoft الرسمية — خريف 2026',
+    gameplay:'المؤكد حتى الآن هو تركيزه على مواجهات PvP، والباركور، والخرائط الرأسية، واللعب الجماعي الديناميكي، مع شخصيات متعددة لكل منها مهارات وأسلوب لعب. لم تُكشف بعد تفاصيل الأنماط النهائية أو المنصات.',
+    projectStatus:'مؤكد رسميًا • قيد التطوير', infoLabels:['حالة التطوير','نوع التجربة','نطاق اللعب','موعد الإصدار'],
+    sources:[{label:'تحديث Ubisoft الرسمي — خريف 2026',url:'https://news.ubisoft.com/en-us/article/MW9NJgNmVSPHu2AVCFHH9/assassins-creed-fall-2026-update'},{label:'تحديث Ubisoft الرسمي — مارس 2026',url:'https://news.ubisoft.com/en-us/article/3DdTBz0edxZ0mQ7Ub4jv85/assassins-creed-into-2026'}],
+    trailerNote:'لم تنشر Ubisoft حتى الآن عرض لعب رسميًا للمشروع؛ الصورة المعروضة مادة تعريفية عامة وليست لقطة من اللعبة.'
+  },
+  'assassins-creed-jade': {
+    id:'assassins-creed-jade', title:'أساسنز كريد: جايد', enTitle:"Assassin's Creed Jade",
+    year:'قيد التطوير • الهواتف المحمولة', era:'الصين القديمة • القرن الثالث قبل الميلاد',
+    image:'https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/5dA78458QCHaC4f5mYPGzH/c9848a87ed283ed63b8df617cb8eac38/ac-jade-box-no-crest.jpg',
+    protagonist:'شيا (Xia) وفق المواد التعريفية المنشورة', modern:'لم يُعلن عن خط حديث مستقل', locations:'الصين القديمة • سور الصين العظيم ومدينة شيانيانغ', artifact:'لم تُحدد قطعة محورية في آخر تحديث رسمي',
+    summary:'لعبة Assassin’s Creed مخصصة للهواتف المحمولة، تدور في الصين القديمة وتقدم عالمًا مفتوحًا مع باركور وتسلل وقتال. ظهرت لها عروض وصور رسمية واختبارات لعب، وأدرجتها Ubisoft ضمن المشاريع التي كانت قيد العمل في تحديث مارس 2026.',
+    story:['تدور Jade في الصين خلال القرن الثالث قبل الميلاد، وتضع اللاعب في رحلة عبر مواقع تاريخية صينية، من سور الصين العظيم إلى العاصمة الإمبراطورية شيانيانغ. وتقدم تجربة مصممة للأجهزة المحمولة مع عالم قابل للاستكشاف.','ركزت المواد التعريفية والعروض المنشورة على عناصر مألوفة من السلسلة، مثل التسلق والباركور والتسلل والاغتيالات، مع إمكانية تخصيص الشخصية. وظهرت الشخصية المعروفة باسم شيا في مواد اللعبة التعريفية.','أكدت Ubisoft في تحديثها المنشور في مارس 2026 أن Assassin’s Creed Jade من بين مشروعات السلسلة التي كانت قيد العمل بمراحل مختلفة. ولم يحدد تحديث خريف 2026 موعد إصدار نهائيًا أو نافذة إطلاق جديدة، لذا تظل حالة الجدول الزمني التفصيلية غير معلنة.'],
+    highlights:['تجربة مخصصة للهواتف المحمولة.','الصين القديمة في القرن الثالث قبل الميلاد.','عالم مفتوح ومواقع بارزة مثل سور الصين العظيم وشيانيانغ.','باركور وتسلق وتسلل وقتال، مع خيارات تخصيص للشخصية.','أدرجتها Ubisoft ضمن مشاريعها قيد العمل في تحديث مارس 2026؛ لا يوجد موعد إصدار نهائي معلن.'],
+    quote:'للمرة الأولى، تنتقل مغامرة Assassin’s Creed المفتوحة إلى الصين القديمة على شاشة الهاتف.', quoteAuthor:'وصف أرشيفي للمشروع',
+    gameplay:'تجربة أكشن ومغامرة بمنظور الشخص الثالث، مع عالم مفتوح وحركة باركور وتسلق وتسلل وقتال، وواجهة وتحكم مصممين للأجهزة المحمولة. بعض التفاصيل النهائية قد تتغير قبل الإصدار.',
+    projectStatus:'معلن رسميًا • مشروع محمول', infoLabels:['حالة المشروع','المنصة','المكان والحقبة','موعد الإصدار'],
+    sources:[{label:'صفحة ألعاب Assassin’s Creed الرسمية لدى Ubisoft',url:'https://www.ubisoft.com/en-us/game/assassins-creed/games'},{label:'تحديث Ubisoft الرسمي — مارس 2026',url:'https://news.ubisoft.com/en-us/article/3DdTBz0edxZ0mQ7Ub4jv85/assassins-creed-into-2026'},{label:'إعلان الكشف عن Codename Jade — Ubisoft',url:'https://www.ubisoft.com/en-us/game/assassins-creed/news/X57crX0zRRYloBRjj18Pa/assassins-creed-mirage-9'}],
+    trailerNote:'تتوفر عروض تعريفية سابقة للعبة Jade؛ لم أضع رابط فيديو غير متحقق منه في هذا الأرشيف.'
+  },
+  'codename-mars': {
+    id:'codename-mars', title:'أساسنز كريد: كود نيم مارس', enTitle:"Assassin's Creed Codename Mars (Rumored)",
+    year:'تسريب صحفي • نوفمبر 2026', era:'تقارير غير مؤكدة • روما القديمة',
+    image:'https://www.creativeuncut.com/gallery-16/art/acb-pantheon-night.jpg', coverNote:'مرجع بصري لروما من Brotherhood • ليس غلاف Mars',
+    protagonist:'غير معروف؛ لم يُعلن عن بطل', modern:'غير معروف', locations:'روما القديمة بحسب التسريب فقط', artifact:'غير معروف',
+    summary:'اسم رمزي ورد في تقرير صحفي نقلًا عن مصادر غير معلنة، ويُقال إن المشروع قد يعيد السلسلة إلى روما القديمة. لم تعلن Ubisoft عن Codename Mars، كما لم تؤكد وجوده أو تفاصيله؛ والصورة هنا مرجع بصري لروما من لعبة سابقة وليست غلافًا رسميًا للمشروع.',
+    story:['ظهر اسم Codename Mars في تقرير نشره موقع Insider Gaming في نوفمبر 2026، نقلًا عن معلومات من مصادر قالت إنها تملك إمكانية الوصول إلى أنظمة Ubisoft الداخلية. وذكر التقرير أن المشروع قد تدور أحداثه في روما القديمة.','أشار التقرير إلى احتمال وجود صلة بين المشروع ومسلسل Assassin’s Creed التلفزيوني، لكن هذه المعلومة لم تؤكدها Ubisoft. كما أن تفاصيل القصة والبطل والمنصات ومرحلة التطوير وموعد الإصدار غير معروفة.','لذلك يُدرج Mars في هذا القسم بصفته تسريبًا صحفيًا قيد التحقق، وليس لعبة معلنة رسميًا. الصورة المستخدمة تصور فني لمدينة روما من Assassin’s Creed: Brotherhood، لتوضيح المكان المذكور في التقرير فقط، وليست صورة من Mars أو غلافه.'],
+    highlights:['اسم Codename Mars ورد في تقرير صحفي خلال نوفمبر 2026.','التقرير يربطه بروما القديمة، لكن Ubisoft لم تؤكد ذلك.','لا توجد معلومات موثوقة معلنة عن البطل أو القصة أو المنصات.','لا يوجد إعلان رسمي أو موعد إصدار؛ الصورة توضيحية من لعبة سابقة وليست مادة للمشروع.'],
+    quote:'لا شيء مؤكد حتى الآن؛ الاسم والمعلومات المتداولة مصدرها تقرير وتسريب غير معلن.', quoteAuthor:'تنبيه أرشيفي — مشروع غير مؤكد',
+    gameplay:'لا توجد تفاصيل لعب موثوقة أو عروض رسمية. أي وصف لنظام اللعب أو نوع التجربة في الوقت الحالي سيكون تخمينًا، لذلك لن ننسب للمشروع ميزات غير مثبتة.',
+    projectStatus:'تسريب غير مؤكد • لم تعلنه Ubisoft', infoLabels:['حالة المعلومة','نوع المصدر','المكان المزعوم','موعد الإصدار'],
+    sources:[{label:'تقرير Insider Gaming عن Mars وPocket',url:'https://insider-gaming.com/assassins-creed-rome-game/'}],
+    trailerNote:'لا يوجد إعلان رسمي أو عرض موثوق منشور للمشروع حتى الآن.'
+  },
+  'codename-pocket': {
+    id:'codename-pocket', title:'أساسنز كريد: كود نيم بوكيت', enTitle:"Assassin's Creed Codename Pocket (Rumored)",
+    year:'تسريب صحفي • نوفمبر 2026', era:'تقارير غير مؤكدة • لعبة محمولة',
+    image:'https://cdn.mos.cms.futurecdn.net/uoncBKsWGt39fEEYH5JMPZ.jpg', coverNote:'مرجع بصري من الجزء الأول • ليس غلاف Pocket',
+    protagonist:'غير معروف؛ لم يُعلن عن بطل', modern:'غير معروف', locations:'القدس بحسب التسريب فقط', artifact:'غير معروف',
+    summary:'اسم رمزي لمشروع محمول محتمل ورد في التقرير الصحفي نفسه الذي ذكر Mars. يربطه التقرير بمدينة القدس، لكن Ubisoft لم تؤكد الاسم أو المشروع أو المكان. الصورة المعروضة مرجع بصري من الجزء الأول وليست غلافًا رسميًا للعبة.',
+    story:['ذكر تقرير Insider Gaming في نوفمبر 2026 اسم Codename Pocket بوصفه مشروعًا محمولًا محتملًا ضمن سلسلة Assassin’s Creed، ونقل عن مصادره أن أحداثه قد تدور في القدس.','لم تصدر Ubisoft إعلانًا رسميًا عن Pocket، ولم تؤكد أنه مشروع مستقل أو تكشف عن المطور أو القصة أو الشخصية الرئيسية أو المنصات المحددة. ولهذا يجب التعامل مع الاسم والمعلومات المرتبطة به على أنها تسريب غير مؤكد.','الصورة المستخدمة هنا لقطة فنية مرتبطة بأجواء القدس في Assassin’s Creed الأصلي، ووضعت كصورة مرجعية للمكان المذكور في التسريب، وليست غلافًا رسميًا أو صورة من اللعبة المزعومة.'],
+    highlights:['اسم Codename Pocket ورد في تقرير صحفي غير رسمي في نوفمبر 2026.','وُصف بأنه مشروع محمول محتمل.','القدس هي المكان المذكور في التسريب، ولم تؤكده Ubisoft.','لا توجد قصة أو شخصية أو منصة أو موعد إصدار معلن رسميًا.'],
+    quote:'المشروع غير مؤكد، وأي تفاصيل إضافية تحتاج إلى إعلان رسمي أو مصادر موثوقة أخرى.', quoteAuthor:'تنبيه أرشيفي — مشروع غير مؤكد',
+    gameplay:'لم تتوفر معلومات موثوقة عن أسلوب اللعب أو تصميم التجربة. لا توجد عروض رسمية أو تفاصيل تقنية تسمح بوصف آليات اللعب.',
+    projectStatus:'تسريب غير مؤكد • لم تعلنه Ubisoft', infoLabels:['حالة المعلومة','نوع المصدر','المكان المزعوم','موعد الإصدار'],
+    sources:[{label:'تقرير Insider Gaming عن Mars وPocket',url:'https://insider-gaming.com/assassins-creed-rome-game/'}],
+    trailerNote:'لا يوجد إعلان رسمي أو عرض موثوق منشور للمشروع حتى الآن.'
+  },
+  'codename-league': {
+    id:'codename-league', title:'أساسنز كريد: كود نيم ليج', enTitle:"Assassin's Creed Codename League (Reported Project)",
+    year:'مشروع متوقف بحسب تقارير • 2026', era:'مشروع تعاوني / جماعي محتمل • تفاصيله غير مكتملة',
+    image:'https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A240%2Ccw%3A1440%2Cch%3A1080%2Cq%3A80%2Cw%3A1440/uh4GHtUd7wYRmPnPg3MNtF.jpg', coverNote:'صورة تعريفية عامة للسلسلة وليست غلافًا رسميًا للمشروع',
+    protagonist:'لم يُعلن عن أبطال', modern:'غير معروف', locations:'لم تُكشف', artifact:'لم يُكشف',
+    summary:'مشروع ورد اسمه في تقارير صحفية بوصفه تجربة تعاونية مرتبطة بعالم Assassin’s Creed. وتشير التقارير اللاحقة إلى أن Ubisoft أوقفت أو أعادت توجيه العمل عن المشروع المبكر، بينما قالت الشركة رسميًا إنها تراجعت عن مشروع مبكر دون تسمية League صراحةً.',
+    story:['تداولت تقارير صحفية اسم Codename League في سياق مشروع تعاوني كان يُنسب إلى فرق Ubisoft Annecy، مع حديث عن تحوله من محتوى إضافي محتمل إلى تجربة أكثر استقلالًا.','في تحديث مارس 2026، قالت Ubisoft إنها قررت تغيير مسار مشروع مبكر، وإن الدروس المستفادة منه ستساعد في تشكيل توجهها المستقبلي نحو إعادة التعاون إلى السلسلة. لم تسمِّ الشركة المشروع باسم League، ولذلك لا يمكن الجزم بأن كل ما ورد في التقارير يطابق وصفها الرسمي.','تذكر تقارير صحفية لاحقة أن مشروع League لم يستمر بصورته الأصلية. يُحفظ هنا كملف لمشروع متداول في التقارير، لا كإصدار قادم مؤكد.'],
+    highlights:['اسم League ورد في تقارير صحفية عن مشروع تعاوني.','Ubisoft أكدت تغيير مسار مشروع مبكر دون ذكر اسم League.','تقارير صحفية قالت إن العمل على المشروع الأصلي توقف أو أُعيد توجيهه.','لا توجد تفاصيل رسمية عن القصة أو الأبطال أو موعد إصدار.'],
+    quote:'تحدثت Ubisoft عن تغيير مسار مشروع مبكر، لكنها لم تؤكد أن اسمه League.', quoteAuthor:'تنبيه أرشيفي — تقارير صحفية',
+    gameplay:'لا توجد تفاصيل لعب مؤكدة. التقارير ربطت المشروع بفكرة اللعب التعاوني، لكن لا توجد مواصفات رسمية يمكن اعتمادها.',
+    projectStatus:'تقرير عن مشروع متوقف / أُعيد توجيهه', infoLabels:['حالة المشروع','طبيعة المشروع','المعلومات المتاحة','موعد الإصدار'],
+    sources:[{label:'تحديث Ubisoft الرسمي — مارس 2026',url:'https://news.ubisoft.com/en-us/article/3DdTBz0edxZ0mQ7Ub4jv85/assassins-creed-into-2026'},{label:'تقرير PC Gamer عن مشروع التعاون وتغيير المسار',url:'https://www.pcgamer.com/games/action/as-assassins-creed-shadows-support-comes-to-an-end-ubisoft-reiterates-whats-coming-in-the-future-and-yes-co-op-factors-into-it-somehow/'}],
+    trailerNote:'لا يوجد إعلان رسمي أو عرض منشور للمشروع.'
+  }
+};
+
+const upcomingOrder = ['codename-hexe','codename-invictus','assassins-creed-jade','codename-mars','codename-pocket','codename-league'];
+
+function renderUpcomingProjectsGrid() {
+  const grid = document.getElementById('upcoming-projects-grid');
+  if (!grid || grid.dataset.rendered === 'true') return;
+  grid.innerHTML = upcomingOrder.map(id => {
+    const item = upcomingProjectsData[id];
+    return `
+      <article class="story upcoming-project-card" onclick="openInstallment('${item.id}')" role="button" tabindex="0">
+        <div>
+          <div class="story-image-wrap">
+            <span class="installment-badge">${item.projectStatus}</span>
+            <img class="spin-off-cover" alt="${item.enTitle} — ${item.projectStatus}" src="${item.image}" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#241b18,#11151a)';"/>
+          </div>
+          ${item.coverNote ? `<span class="upcoming-cover-note">${item.coverNote}</span>` : ''}
+          <div class="story-meta"><span>${item.era}</span><span class="story-en-title">${item.enTitle}</span></div>
+          <h3>${item.title}</h3>
+          <p>${item.summary}</p>
+        </div>
+        <div class="story-footer"><span class="read">استعراض ملف المشروع <span>←</span></span></div>
+      </article>`;
+  }).join('');
+  grid.dataset.rendered = 'true';
+}
+
 const spinOffTrailerInfo = {
   'altairs-chronicles': {url:'https://www.youtube.com/watch?v=bSUuvFlZpu8'},
   bloodlines: {url:'https://www.youtube.com/watch?v=jCPUd9vMmkc'},
@@ -2906,6 +3040,7 @@ function openAllParts(e) {
   if (e) e.preventDefault();
   renderAllPartsGrid();
   renderSpinOffGrid();
+  renderUpcomingProjectsGrid();
   const page = document.getElementById('all-parts-page');
   if (navEl) navEl.classList.remove('open');
   page.style.display = 'block';
@@ -2930,7 +3065,7 @@ function closeAllParts() {
 }
 
 // عرض أول إعلان رسمي داخل بطاقة التفاصيل. لا يتم تكرار إعلان جزء آخر عند غياب رابط موثّق.
-function renderOfficialTrailer(contentId, url, trailerDate) {
+function renderOfficialTrailer(contentId, url, trailerDate, emptyNote) {
   const host = document.getElementById(contentId);
   if (!host) return;
 
@@ -2952,7 +3087,7 @@ function renderOfficialTrailer(contentId, url, trailerDate) {
   host.replaceChildren();
   if (!url) {
     const note = document.createElement('p');
-    note.textContent = 'الإعلان الرسمي لهذا الإصدار لم يُضف إلى الأرشيف بعد.';
+    note.textContent = emptyNote || 'الإعلان الرسمي لهذا الإصدار لم يُضف إلى الأرشيف بعد.';
     host.appendChild(note);
     return;
   }
@@ -3023,11 +3158,17 @@ function renderOfficialTrailer(contentId, url, trailerDate) {
 
 // فتح صفحة تفاصيل جزء محدد
 function openInstallment(id) {
-  const data = installmentsData[id];
+  const data = upcomingProjectsData[id] || installmentsData[id];
   if (!data) return;
 
+  const isUpcomingProject = upcomingOrder.includes(id);
   const page = document.getElementById('installment-page');
-  document.getElementById('ip-crumb').textContent = `الأجزاء / ${data.title}`;
+  document.getElementById('ip-crumb').textContent = `${isUpcomingProject ? 'الأجزاء القادمة والمسربة' : 'الأجزاء'} / ${data.title}`;
+  const backButton = page.querySelector('.ip-back-btn');
+  if (backButton) backButton.innerHTML = isUpcomingProject ? '<span>→</span> العودة إلى الأرشيف' : '<span>→</span> العودة إلى الأجزاء';
+  const specLabels = page.querySelectorAll('.ip-spec-card small');
+  const defaultLabels = ['البطل التاريخي','بطل العصر الحديث','المدن والمواقع','قطعة عدن المحورية'];
+  specLabels.forEach((el, index) => { el.textContent = (data.infoLabels && data.infoLabels[index]) || defaultLabels[index]; });
   const imgEl = document.getElementById('ip-image');
   imgEl.src = data.image;
   imgEl.alt = data.enTitle;
@@ -3055,14 +3196,27 @@ function openInstallment(id) {
   document.getElementById('ip-quote-author').textContent = `— ${data.quoteAuthor}`;
   document.getElementById('ip-gameplay').textContent = data.gameplay;
   const spinTrailer = spinOffTrailerInfo[id] || {};
-  renderOfficialTrailer('ip-trailer-content', data.trailerUrl || spinTrailer.url, data.trailerDate || mainTrailerDates[id] || spinTrailer.date);
+  renderOfficialTrailer('ip-trailer-content', data.trailerUrl || spinTrailer.url, data.trailerDate || mainTrailerDates[id] || spinTrailer.date, data.trailerNote);
+  const sourcePanel = document.getElementById('ip-sources-panel');
+  const sourceList = document.getElementById('ip-sources');
+  if (sourcePanel && sourceList) {
+    sourceList.replaceChildren();
+    if (isUpcomingProject && Array.isArray(data.sources) && data.sources.length) {
+      data.sources.forEach(source => {
+        const link = document.createElement('a'); link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = source.label;
+        link.style.cssText = 'display:block;margin:8px 0;color:var(--gold);text-decoration:underline;text-underline-offset:3px;';
+        sourceList.appendChild(link);
+      });
+      sourcePanel.style.display = 'block';
+    } else sourcePanel.style.display = 'none';
+  }
 
   // الأجزاء الفرعية لها صفحات تفاصيل مستقلة ولا تتنقل إلى ترتيب الأجزاء الرئيسية.
   const currentIndex = installmentOrder.indexOf(id);
   const prevBtn = document.getElementById('ip-prev-btn');
   const nextBtn = document.getElementById('ip-next-btn');
 
-  if (spinOffOrder.includes(id)) {
+  if (isUpcomingProject || spinOffOrder.includes(id)) {
     prevBtn.style.visibility = 'hidden';
     nextBtn.style.visibility = 'hidden';
   } else {
@@ -4644,6 +4798,16 @@ html.jackdaw-modal-open body{position:relative}
 
 .official-trailer-poster:focus-visible{outline:2px solid #e2c17b;outline-offset:3px}
 .official-trailer-date{color:#fff!important}
+
+/* أرشيف المشاريع القادمة والمسربة */
+/* المشاريع القادمة تكمّل شبكة الأجزاء الفرعية نفسها، دون صندوق أو خلفية منفصلة */
+.upcoming-inline-heading{margin-top:62px;margin-bottom:48px;padding-top:0;border:0;background:none}
+.upcoming-projects-grid .story-image-wrap{background:#101316}
+.upcoming-projects-grid .installment-badge{max-width:88%;white-space:normal;line-height:1.45;font-size:10px;background:rgba(8,9,10,.88);border:1px solid rgba(184,154,98,.42);color:#e7d4ad}
+.upcoming-projects-grid .story-meta span:first-child{color:var(--gold)}
+.upcoming-cover-note{display:block;margin:7px 0 0;color:#b9b2a5;font-size:10px;line-height:1.5}
+.ip-sources-list a{overflow-wrap:anywhere}
+@media(max-width:700px){.upcoming-inline-heading{margin-top:42px;margin-bottom:30px}.upcoming-projects-grid .installment-badge{font-size:9px;max-width:92%}}
 </style>
 
 </body>
