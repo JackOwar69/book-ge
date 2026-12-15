@@ -4518,12 +4518,15 @@ html.jackdaw-modal-open body{position:relative}
 })();
 </script>
 
-<style id="mobile-hero-final-position-fix">
-/* Keep the existing mobile positions; adjust only the intro paragraph. */
+<style id="mobile-hero-copy-isolated-position-fix">
+/* Move ONLY the homepage intro paragraph 50px lower on mobile.
+   It is absolutely positioned with bottom:92px in the mobile hero;
+   reducing bottom to 42px moves its rendered box down by exactly 50px. */
 @media (max-width: 600px) {
-  .hero-content > .eyebrow { transform: translateY(43px) !important; }
-  .hero-content > h1 { transform: translateY(55px) !important; }
-  .hero-content > .hero-copy { transform: translateY(50px) !important; }
+  .hero-content > p.hero-copy {
+    bottom: 42px !important;
+    transform: none !important;
+  }
 }
 </style>
 
