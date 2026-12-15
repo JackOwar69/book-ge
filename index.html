@@ -4517,5 +4517,15 @@ html.jackdaw-modal-open body{position:relative}
   },{once:true});
 })();
 </script>
+
+<style id="mobile-hero-final-position-fix">
+/* Move the three requested homepage text elements down by exactly 20px on mobile only. */
+@media (max-width: 600px) {
+  .hero-content > .eyebrow { transform: translateY(8px) !important; }
+  .hero-content > h1 { transform: translateY(20px) !important; }
+  .hero-content > .hero-copy { transform: translateY(20px) !important; }
+}
+</style>
+
 </body>
 </html>
