@@ -2926,22 +2926,23 @@ function renderOfficialTrailer(contentId, url) {
   const frameWrap = document.createElement('div');
   frameWrap.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(184,154,98,.24);border-radius:8px;background:#050505;';
   const frame = document.createElement('iframe');
-  // YouTube Error 153 occurs when the embed request has no HTTP Referer.
-  // Use Google's recommended policy so the browser sends the site's origin.
+  // YouTube requires an identifiable HTTP Referer for embedded playback (Error 153).
+  // Apply Google's recommended policy BEFORE assigning src so it governs the first request.
   const pageOrigin = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin : '';
-  const playerParams = new URLSearchParams({rel:'0', playsinline:'1'});
+  const playerParams = new URLSearchParams({rel:'0', playsinline:'1', autoplay:'0'});
   if (pageOrigin) playerParams.set('origin', pageOrigin);
-  frame.src = `https://www.youtube.com/embed/${match[1]}?${playerParams.toString()}`;
   frame.title = 'أول إعلان رسمي';
-  frame.loading = 'lazy';
+  frame.loading = 'eager';
+  frame.setAttribute('loading', 'eager');
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  frame.setAttribute('loading', 'lazy');
   frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   frame.allowFullscreen = true;
   frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
   frameWrap.appendChild(frame);
   host.appendChild(frameWrap);
+  // Set src only after the referrer policy and iframe attributes are in place.
+  frame.src = `https://www.youtube.com/embed/${match[1]}?${playerParams.toString()}`;
 }
 
 // فتح صفحة تفاصيل جزء محدد
@@ -4233,8 +4234,43 @@ document.addEventListener('keydown', (e) => {
       void grid.offsetWidth;
       grid.style.transition='transform '+moveDuration+'ms cubic-bezier(.22,.72,.25,1)';
     });
-    /* يبدأ كل شريط ثابتًا قليلًا قبل أول سحبة */
-    schedule();
+    /* Mobile only: eagerly fetch AND decode every visible and duplicated marquee image
+       before starting the first movement. Native lazy loading on cloned cards was the
+       reason covers appeared only after reaching the middle of the viewport. */
+    if (window.matchMedia && window.matchMedia('(max-width:700px)').matches) {
+      const prepareMarqueeImages = () => {
+        const images = Array.from(grid.querySelectorAll('.story img'));
+        return Promise.all(images.map(img => new Promise(resolve => {
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            if (img.naturalWidth > 0 && typeof img.decode === 'function') {
+              img.decode().catch(() => {}).finally(resolve);
+            } else {
+              resolve();
+            }
+          };
+          img.loading = 'eager';
+          img.setAttribute('loading', 'eager');
+          img.fetchPriority = 'high';
+          img.setAttribute('fetchpriority', 'high');
+          img.decoding = 'sync';
+          img.setAttribute('decoding', 'sync');
+          img.addEventListener('load', finish, {once:true});
+          img.addEventListener('error', finish, {once:true});
+          if (img.complete) finish();
+          // Do not leave the marquee permanently stopped if an external image host stalls.
+          setTimeout(finish, 12000);
+        })));
+      };
+      prepareMarqueeImages().then(() => {
+        if (!paused) schedule();
+      });
+    } else {
+      /* Desktop keeps its original movement timing and image loading behavior. */
+      schedule();
+    }
   }
   function init(){
     setupFeaturedMarquee('parts-grid','all-parts-grid',window.renderAllPartsGrid);
