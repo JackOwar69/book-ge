@@ -2916,33 +2916,77 @@ function renderOfficialTrailer(contentId, url) {
     host.appendChild(note);
     return;
   }
-  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([A-Za-z0-9_-]{11})/);
+
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
   if (!match) {
     const note = document.createElement('p');
     note.textContent = 'رابط الإعلان غير صالح حاليًا.';
     host.appendChild(note);
     return;
   }
+
+  const videoId = match[1];
   const frameWrap = document.createElement('div');
-  frameWrap.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(184,154,98,.24);border-radius:8px;background:#050505;';
-  const frame = document.createElement('iframe');
-  // YouTube requires an identifiable HTTP Referer for embedded playback (Error 153).
-  // Apply Google's recommended policy BEFORE assigning src so it governs the first request.
-  const pageOrigin = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin : '';
-  const playerParams = new URLSearchParams({rel:'0', playsinline:'1', autoplay:'0'});
-  if (pageOrigin) playerParams.set('origin', pageOrigin);
-  frame.title = 'أول إعلان رسمي';
-  frame.loading = 'eager';
-  frame.setAttribute('loading', 'eager');
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-  frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  frame.allowFullscreen = true;
-  frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
-  frameWrap.appendChild(frame);
+  frameWrap.className = 'official-trailer-frame';
+  frameWrap.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(184,154,98,.32);border-radius:8px;background:#050505;';
+
+  // لا ننشئ مشغّل YouTube أثناء إخفاء صفحة التفاصيل.
+  // نعرض صورة المعاينة أولًا، ثم ننشئ iframe بعد نقرة المستخدم والصفحة ظاهرة.
+  const posterButton = document.createElement('button');
+  posterButton.type = 'button';
+  posterButton.className = 'official-trailer-poster';
+  posterButton.setAttribute('aria-label', 'تشغيل الإعلان الرسمي');
+  posterButton.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#050505;cursor:pointer;display:grid;place-items:center;';
+
+  const poster = document.createElement('img');
+  poster.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+  poster.alt = 'معاينة الإعلان الرسمي';
+  poster.loading = 'eager';
+  poster.decoding = 'async';
+  poster.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+  poster.onerror = () => {
+    if (!poster.dataset.fallback) {
+      poster.dataset.fallback = '1';
+      poster.src = `https://img.youtube.com/vi/${videoId}/0.jpg`;
+    }
+  };
+
+  const playMark = document.createElement('span');
+  playMark.textContent = '▶';
+  playMark.setAttribute('aria-hidden', 'true');
+  playMark.style.cssText = 'position:relative;z-index:1;display:grid;place-items:center;width:68px;height:68px;padding-left:5px;border:2px solid #d2b16f;border-radius:50%;background:rgba(5,5,5,.82);color:#e2c17b;font-size:28px;box-shadow:0 4px 24px rgba(0,0,0,.55);';
+
+  posterButton.append(poster, playMark);
+  posterButton.addEventListener('click', () => {
+    // النقرة تضمن أن طلب تشغيل الفيديو ناتج عن تفاعل مباشر، وتتفادى التحميل داخل display:none.
+    const frame = document.createElement('iframe');
+    const pageOrigin = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin : '';
+    const playerParams = new URLSearchParams({autoplay:'1', playsinline:'1', rel:'0'});
+    if (pageOrigin) playerParams.set('origin', pageOrigin);
+    frame.title = 'الإعلان الرسمي';
+    frame.loading = 'eager';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+    frame.src = `https://www.youtube.com/embed/${videoId}?${playerParams.toString()}`;
+    frameWrap.replaceChildren(frame);
+  }, {once:true});
+
+  frameWrap.appendChild(posterButton);
   host.appendChild(frameWrap);
-  // Set src only after the referrer policy and iframe attributes are in place.
-  frame.src = `https://www.youtube.com/embed/${match[1]}?${playerParams.toString()}`;
+
+  const fallback = document.createElement('p');
+  fallback.style.cssText = 'margin:10px 0 0;font-size:13px;line-height:1.8;color:rgba(235,226,207,.72);';
+  const fallbackLink = document.createElement('a');
+  fallbackLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+  fallbackLink.target = '_blank';
+  fallbackLink.rel = 'noopener noreferrer';
+  fallbackLink.textContent = 'لو لم يعمل التشغيل داخل الموقع، شاهد الإعلان مباشرة على YouTube';
+  fallbackLink.style.cssText = 'color:#d2b16f;text-decoration:underline;text-underline-offset:3px;';
+  fallback.appendChild(fallbackLink);
+  host.appendChild(fallback);
 }
 
 // فتح صفحة تفاصيل جزء محدد
