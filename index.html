@@ -90,9 +90,6 @@ section{padding:115px 9%}
 .arrow{color:var(--gold);font-size:20px}
 
 .quote-band{background:#111315;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:88px 15%;position:relative}
-.quote-band:before,.quote-band:after{content:"✦";position:absolute;color:var(--red2);font-size:22px;top:50%;transform:translateY(-50%)}
-.quote-band:before{left:9%}
-.quote-band:after{right:9%}
 .quote-band blockquote{font:400 clamp(22px,3.5vw,40px)/1.45 var(--serif);margin:0 auto;max-width:850px;color:#e6dcc8}
 .quote-band p{font-size:9px;letter-spacing:.25em;color:var(--gold);margin:25px 0 0;text-transform:uppercase}
 
@@ -707,8 +704,8 @@ button{touch-action:manipulation}
   .ip-section-box{padding:16px;border-radius:10px}
   .ip-quote-card{padding:18px}
   .ip-quote-card blockquote{font-size:16px}
-  .ip-nav-footer{align-items:stretch;flex-direction:column}
-  .ip-nav-footer>*{max-width:100%;overflow-wrap:anywhere}
+  .ip-nav-footer{align-items:stretch;flex-direction:column;gap:12px}
+  .ip-nav-footer>*{width:100%;max-width:100%;overflow-wrap:anywhere}
   .jackdaw-social-grid{grid-template-columns:minmax(0,1fr)!important;max-width:100%!important}
   section.jackdaw-social-section{padding:24px 5%!important}
   #jackdaw-social .section-head{display:block}
@@ -785,10 +782,6 @@ button{touch-action:manipulation}
     <div class="eyebrow">كل ما يحتاجه الأساسن في مكان واحد</div>
     <h1>لا شئ حقيقي <span>كل الحكايات تُروى</span></h1>
     <p class="hero-copy">سفينة الجاكدو الآن أصبح موقعًا إلكترونيًا، موقع The Jackdaw Tales يُعد المرجع العربي الأشمل ومرجعك الأول في رحلتك مع سلسلة أساسنز كريد.. من خلال أدق المعلومات والتفاصيل في أجزاء، إضافات، روايات وكوميكس السلسلة والمزيد..</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#all-parts" onclick="openAllParts(event)">استكشف الأجزاء ←</a>
-      <a class="btn" href="#universe">روايات السلسلة</a>
-    </div>
   </div>
   <figure aria-label="الشخصية المختارة" class="hero-figure" id="hero-character">
     <img id="hero-character-image" alt="" />
@@ -928,7 +921,7 @@ button{touch-action:manipulation}
   </div>
   <div class="jackdaw-social-grid">
     <article class="jackdaw-social-card" aria-label="أحدث فيديو على يوتيوب">
-      <div class="jackdaw-social-card-head"><span class="jackdaw-social-mark yt-mark" aria-label="YouTube"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></span><div><span class="jackdaw-social-eyebrow">من قناتنا على</span><h3>YouTube</h3></div><a href="https://www.youtube.com/channel/UCViggl3UKIuluXfIhkCuaXA" target="_blank" rel="noopener">زيارة القناة ↗</a></div>
+      <div class="jackdaw-social-card-head"><span class="jackdaw-social-mark yt-mark" aria-label="YouTube"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></span><div><span class="jackdaw-social-eyebrow">من قناتنا على</span><h3>YouTube</h3></div><a href="https://www.youtube.com/channel/UCViggl3UKIuluXfIhkCuaXA" target="_blank" rel="noopener">زيارة القناة</a></div>
       <a class="jackdaw-video-preview" id="jackdaw-latest-video-link" href="https://www.youtube.com/channel/UCViggl3UKIuluXfIhkCuaXA/videos" target="_blank" rel="noopener">
         <img id="jackdaw-latest-video-thumb" src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="صورة أحدث فيديو على قناة The Jackdaw Tales" loading="lazy">
         <span class="jackdaw-play-icon" aria-hidden="true">▶</span>
@@ -936,7 +929,7 @@ button{touch-action:manipulation}
       <div class="jackdaw-video-info"><span class="jackdaw-social-eyebrow">أحدث فيديو</span><h4 id="jackdaw-latest-video-title">جارٍ تحميل أحدث فيديو...</h4><p id="jackdaw-latest-video-date">The Jackdaw Tales</p><a id="jackdaw-watch-video" class="jackdaw-social-action" href="https://www.youtube.com/channel/UCViggl3UKIuluXfIhkCuaXA/videos" target="_blank" rel="noopener">شاهد الفيديو <span>←</span></a></div>
     </article>
     <article class="jackdaw-social-card" aria-label="أحدث منشورات فيسبوك">
-      <div class="jackdaw-social-card-head"><span class="jackdaw-social-mark fb-mark" aria-label="Facebook"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"/></svg></span><div><span class="jackdaw-social-eyebrow">من صفحتنا على</span><h3>Facebook</h3></div><a href="https://www.facebook.com/thejackdawtales" target="_blank" rel="noopener">زيارة الصفحة ↗</a></div>
+      <div class="jackdaw-social-card-head"><span class="jackdaw-social-mark fb-mark" aria-label="Facebook"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"/></svg></span><div><span class="jackdaw-social-eyebrow">من صفحتنا على</span><h3>Facebook</h3></div><a href="https://www.facebook.com/thejackdawtales" target="_blank" rel="noopener">زيارة الصفحة</a></div>
       <div class="jackdaw-facebook-frame"><iframe title="أحدث منشورات صفحة The Jackdaw Tales على فيسبوك" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fthejackdawtales&tabs=timeline&width=500&height=520&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="500" height="520" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
       <a class="jackdaw-social-action" href="https://www.facebook.com/thejackdawtales" target="_blank" rel="noopener">تابع أحدث المنشورات <span>←</span></a>
     </article>
@@ -1004,6 +997,10 @@ button{touch-action:manipulation}
   0%,100%{transform:translate(-50%,-50%)}
   50%{transform:translate(-50%,calc(-50% - 13px))}
 }
+/* Hero spacing after removing the two introductory action buttons */
+.hero-copy{margin-top:34px}
+@media(max-width:850px){.hero-copy{margin-top:30px}}
+@media(max-width:560px){.hero-copy{margin-top:26px}}
 </style>
 
 <footer class="jackdaw-footer">
@@ -1016,10 +1013,10 @@ button{touch-action:manipulation}
     </div>
     <div class="footer-links">
       <div class="footer-link-group"><b>استكشف</b><a href="#all-parts" onclick="openAllParts(event)">الأجزاء</a><a href="#universe">روايات السلسلة</a></div>
-      <div class="footer-link-group footer-social-links"><b>تابعنا</b><a href="https://www.youtube.com/channel/UCViggl3UKIuluXfIhkCuaXA" target="_blank" rel="noopener noreferrer">يوتيوب <span aria-hidden="true">↗</span></a><a href="https://www.tiktok.com/@thejackdawtales/" target="_blank" rel="noopener noreferrer">تيك توك <span aria-hidden="true">↗</span></a><a href="https://www.facebook.com/thejackdawtales" target="_blank" rel="noopener noreferrer">فيسبوك <span aria-hidden="true">↗</span></a></div>
+      <div class="footer-link-group footer-social-links"><b>تابعنا</b><a href="https://www.youtube.com/channel/UCViggl3UKIuluXfIhkCuaXA" target="_blank" rel="noopener noreferrer">يوتيوب</a><a href="https://www.tiktok.com/@thejackdawtales/" target="_blank" rel="noopener noreferrer">تيك توك</a><a href="https://www.facebook.com/thejackdawtales" target="_blank" rel="noopener noreferrer">فيسبوك</a></div>
     </div>
   </div>
-  <div class="copyright"><span class="jackdaw-copyright-line">© 2026 من سفينة الجاكدو لكل الأساسنز العرب <span class="jackdaw-egypt-heart" aria-label="قلب بألوان علم مصر" title="تحية لمصر">♥</span></span><span class="jackdaw-report-line">لرجاء التبليغ عن أي مشاكل: <a class="jackdaw-report-name" href="https://www.facebook.com/mohamed.abdelkader.276126" target="_blank" rel="noopener noreferrer">Mohamed Abdelkader</a></span></div>
+  <div class="copyright"><span class="jackdaw-copyright-line">© 2026 من سفينة الجاكدو لكل الأساسنز العرب </span><span class="jackdaw-report-line">لرجاء التبليغ عن أي مشاكل: <a class="jackdaw-report-name" href="https://www.facebook.com/mohamed.abdelkader.276126" target="_blank" rel="noopener noreferrer">Mohamed Abdelkader</a></span></div>
 </footer>
 
 <!-- أرشيف الروايات وصفحات تفاصيلها — بنفس نظام أرشيف الأجزاء -->
@@ -1062,8 +1059,8 @@ button{touch-action:manipulation}
   </div>
   <div class="ip-body">
     <div>
-      <div class="ip-section-box"><h3><span>✦</span> القصة والأحداث الرئيسية</h3><div id="novel-story"></div></div>
-      <div class="ip-section-box"><h3><span>⚔</span> أبرز المحطات والتفاصيل</h3><ul class="ip-list" id="novel-highlights"></ul></div>
+      <div class="ip-section-box"><h3>القصة والأحداث الرئيسية</h3><div id="novel-story"></div></div>
+      <div class="ip-section-box"><h3>أبرز المحطات والتفاصيل</h3><ul class="ip-list" id="novel-highlights"></ul></div>
       <div class="ip-nav-footer">
         <button class="btn" id="novel-prev-btn" type="button">→ الرواية السابقة</button>
         <button class="btn primary" onclick="closeNovel()" type="button">العودة إلى قائمة الروايات</button>
@@ -1072,7 +1069,7 @@ button{touch-action:manipulation}
     </div>
     <aside>
       <div class="ip-quote-card"><blockquote id="novel-note">ملاحظة أرشيفية</blockquote><cite id="novel-note-author">— حكايات الجاكدو</cite></div>
-      <div class="ip-section-box"><h3><span>◈</span> خلفية الإصدار</h3><p id="novel-background"></p></div>
+      <div class="ip-section-box"><h3>خلفية الإصدار</h3><p id="novel-background"></p></div>
     </aside>
   </div>
 </div>
@@ -1159,20 +1156,15 @@ button{touch-action:manipulation}
   <div class="ip-body">
     <div>
       <div class="ip-section-box">
-        <h3><span>✦</span> القصة والأحداث الرئيسية</h3>
+        <h3>القصة والأحداث الرئيسية</h3>
         <div id="ip-story-paragraphs"></div>
       </div>
 
       <div class="ip-section-box">
-        <h3><span>⚔</span> أبرز المحطات والأهداف</h3>
+        <h3>أبرز المحطات والأهداف</h3>
         <ul class="ip-list" id="ip-highlights"></ul>
       </div>
 
-      <div class="ip-nav-footer">
-        <button class="btn" id="ip-prev-btn" type="button">→ الجزء السابق</button>
-        <button class="btn primary" onclick="closeInstallment()" type="button">العودة لقائمة الأجزاء</button>
-        <button class="btn" id="ip-next-btn" type="button">الجزء التالي ←</button>
-      </div>
     </div>
 
     <aside>
@@ -1182,15 +1174,21 @@ button{touch-action:manipulation}
       </div>
 
       <div class="ip-section-box">
-        <h3><span>◈</span> أسلوب اللعب والإرث</h3>
+        <h3>أسلوب اللعب والإرث</h3>
         <p id="ip-gameplay"></p>
       </div>
 
       <div class="ip-section-box" id="ip-trailer-panel">
-        <h3><span>◈</span> أول إعلان رسمي</h3>
+        <h3>أول إعلان رسمي</h3>
         <div id="ip-trailer-content"><p>سيُضاف الإعلان الرسمي لهذا الجزء قريبًا.</p></div>
       </div>
     </aside>
+  </div>
+
+  <div class="ip-nav-footer" style="max-width:1280px;margin:0 auto;padding:0 7% 54px;">
+    <button class="btn" id="ip-prev-btn" type="button">→ الجزء السابق</button>
+    <button class="btn primary" onclick="closeInstallment()" type="button">العودة لقائمة الأجزاء</button>
+    <button class="btn" id="ip-next-btn" type="button">الجزء التالي ←</button>
   </div>
 </div>
 
@@ -1235,8 +1233,8 @@ button{touch-action:manipulation}
   </div>
   <div class="ip-body">
     <div>
-      <div class="ip-section-box"><h3><span>✦</span> القصة والأحداث الرئيسية</h3><div id="dlc-story"></div></div>
-      <div class="ip-section-box"><h3><span>◈</span> أبرز التفاصيل</h3><ul class="ip-list" id="dlc-highlights"></ul></div>
+      <div class="ip-section-box"><h3>القصة والأحداث الرئيسية</h3><div id="dlc-story"></div></div>
+      <div class="ip-section-box"><h3>أبرز التفاصيل</h3><ul class="ip-list" id="dlc-highlights"></ul></div>
       <div class="ip-nav-footer">
         <button class="btn" id="dlc-prev-btn" type="button">→ الإضافة السابقة</button>
         <button class="btn primary" onclick="closeDLC()" type="button">العودة لقائمة الإضافات</button>
@@ -1245,8 +1243,8 @@ button{touch-action:manipulation}
     </div>
     <aside>
       <div class="ip-quote-card"><blockquote id="dlc-note">ملاحظة أرشيفية</blockquote><cite>— حكايات الجاكدو</cite></div>
-      <div class="ip-section-box"><h3><span>◈</span> خلفية الإصدار</h3><p id="dlc-background"></p></div>
-      <div class="ip-section-box" id="dlc-trailer-panel"><h3><span>◈</span> أول إعلان رسمي</h3><div id="dlc-trailer-content"><p>سيُضاف الإعلان الرسمي لهذه الإضافة قريبًا.</p></div></div>
+      <div class="ip-section-box"><h3>خلفية الإصدار</h3><p id="dlc-background"></p></div>
+      <div class="ip-section-box" id="dlc-trailer-panel"><h3>أول إعلان رسمي</h3><div id="dlc-trailer-content"><p>سيُضاف الإعلان الرسمي لهذه الإضافة قريبًا.</p></div></div>
     </aside>
   </div>
 </div>
@@ -1321,8 +1319,8 @@ button{touch-action:manipulation}
   </div>
   <div class="ip-body">
     <div>
-      <div class="ip-section-box"><h3><span>✦</span> القصة والأحداث</h3><div id="comic-detail-story"></div></div>
-      <div class="ip-section-box"><h3><span>◈</span> أبرز المعلومات</h3><ul class="ip-list" id="comic-detail-highlights"></ul></div>
+      <div class="ip-section-box"><h3>القصة والأحداث</h3><div id="comic-detail-story"></div></div>
+      <div class="ip-section-box"><h3>أبرز المعلومات</h3><ul class="ip-list" id="comic-detail-highlights"></ul></div>
       <div class="ip-nav-footer">
         <button class="btn" id="comic-detail-prev" type="button">→ الإصدار السابق</button>
         <button class="btn primary" onclick="backToComicFolder()" type="button">العودة إلى المجلد</button>
@@ -1331,7 +1329,7 @@ button{touch-action:manipulation}
     </div>
     <aside>
       <div class="ip-quote-card"><blockquote id="comic-detail-note">ملحوظة أرشيفية</blockquote><cite>— ملاحظة الأرشيف</cite></div>
-      <div class="ip-section-box"><h3><span>⚑</span> صلة الإصدار بالعالم</h3><p id="comic-detail-relation"></p></div>
+      <div class="ip-section-box"><h3>صلة الإصدار بالعالم</h3><p id="comic-detail-relation"></p></div>
     </aside>
   </div>
 </div>
@@ -2664,7 +2662,7 @@ if (newsletterForm) {
     e.preventDefault();
     const btn = document.getElementById('newsletter-btn');
     if (btn) {
-      btn.textContent = 'تم الانضمام للأخوية ✦';
+      btn.textContent = 'تم الانضمام للأخوية';
       btn.style.color = '#f2eee5';
     }
     newsletterForm.reset();
