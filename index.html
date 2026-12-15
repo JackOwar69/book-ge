@@ -779,6 +779,33 @@ button{touch-action:manipulation}
   .hero-content h1 span{font-size:.72em}
 }
 </style>
+<style>
+/* Mobile-only hero positioning: restore the intro paragraph to normal flow. */
+@media (max-width: 600px) {
+  .hero-content .eyebrow { margin-top: -34px; }
+  .hero-copy {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    max-width: 470px;
+    margin: 34px 0 0;
+    padding: 0;
+    text-align: right;
+    font-size: 12px;
+    line-height: 1.9;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    z-index: 3;
+  }
+  .hero-scroll { bottom: 48px; }
+}
+@media (max-width: 360px) {
+  .hero-copy { margin-top: 28px; font-size: 11px; }
+  .hero-scroll { bottom: 44px; }
+}
+</style>
 </head>
 <body>
 <div id="jackdaw-intro-loader" role="status" aria-label="جاري تجهيز الموقع">
