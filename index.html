@@ -738,6 +738,43 @@ button{touch-action:manipulation}
 }
 
 </style>
+<style>
+/* Hero headline refinement: balanced Arabic typography */
+.hero-content h1{
+  max-width: 610px;
+  font-size: clamp(46px, 6.2vw, 78px);
+  line-height: 1.28;
+  letter-spacing: 0;
+  text-wrap: balance;
+  margin: 24px 0 24px;
+}
+.hero-content h1 span{
+  display: block;
+  margin-top: 13px;
+  font-size: .68em;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--gold);
+  text-wrap: balance;
+}
+@media(max-width:600px){
+  .hero-content h1{
+    max-width: 100%;
+    font-size: clamp(35px, 9.2vw, 48px);
+    line-height: 1.42;
+    margin: 22px 0 20px;
+  }
+  .hero-content h1 span{
+    margin-top: 9px;
+    font-size: .76em;
+    line-height: 1.55;
+  }
+}
+@media(max-width:360px){
+  .hero-content h1{font-size:35px}
+  .hero-content h1 span{font-size:.72em}
+}
+</style>
 </head>
 <body>
 <div id="jackdaw-intro-loader" role="status" aria-label="جاري تجهيز الموقع">
@@ -757,8 +794,8 @@ button{touch-action:manipulation}
   </div>
   <div class="topline-viewport">
   <div class="topline-track">
-    <div class="topline-group"><span>العقيدة لا تموت</span><b>✦</b><span>حكايات تتجاوز الظلال</span><b>✦</b><span>حكايات الجاكدو</span><b>✦</b></div>
-    <div class="topline-group"><span>العقيدة لا تموت</span><b>✦</b><span>حكايات تتجاوز الظلال</span><b>✦</b><span>حكايات الجاكدو</span><b>✦</b></div>
+    <div class="topline-group"><span>نعمل في الظلام لنخدم النور</span><b>✦</b><span>لا شئ واقعٌ مطلق بل كلٌ ممكن</span><b>✦</b><span>العقيدة لا تأمرنا أن نكون أحرارًا، بل تأمرنا أن نكون حكماء</span><b>✦</b><span>اختفِ في مرأى من الجميع</span><b>✦</b><span>لو كان العالم بلا ذهب لكنا ملوكًا</span><b>✦</b></div>
+    <div class="topline-group"><span>نعمل في الظلام لنخدم النور</span><b>✦</b><span>لا شئ واقعٌ مطلق بل كلٌ ممكن</span><b>✦</b><span>العقيدة لا تأمرنا أن نكون أحرارًا، بل تأمرنا أن نكون حكماء</span><b>✦</b><span>اختفِ في مرأى من الجميع</span><b>✦</b><span>لو كان العالم بلا ذهب لكنا ملوكًا</span><b>✦</b></div>
   </div>
   </div>
 </div>
@@ -780,7 +817,7 @@ button{touch-action:manipulation}
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">كل ما يحتاجه الأساسن في مكان واحد</div>
-    <h1>لا شئ حقيقي <span>كل الحكايات تُروى</span></h1>
+    <h1>لا شئ واقعٌ مطلق <span>بل كل الحكايات تُروى</span></h1>
     <p class="hero-copy">سفينة الجاكدو الآن أصبح موقعًا إلكترونيًا، موقع The Jackdaw Tales يُعد المرجع العربي الأشمل ومرجعك الأول في رحلتك مع سلسلة أساسنز كريد.. من خلال أدق المعلومات والتفاصيل في أجزاء، إضافات، روايات وكوميكس السلسلة والمزيد..</p>
   </div>
   <figure aria-label="الشخصية المختارة" class="hero-figure" id="hero-character">
@@ -861,7 +898,7 @@ button{touch-action:manipulation}
   </div>
 
   <div style="text-align:center;margin-top:46px">
-    <a class="btn primary" href="#all-parts" onclick="openAllParts(event)">عرض جميع الأجزاء (15 جزءاً) ←</a>
+    <a class="btn primary" href="#all-parts" onclick="openAllParts(event)">عرض جميع الأجزاء</a>
   </div>
 </section>
 
@@ -876,7 +913,7 @@ button{touch-action:manipulation}
   </div>
   <div class="story-grid" id="featured-dlcs-grid"></div>
   <div style="text-align:center;margin-top:46px">
-    <a class="btn primary" href="#all-dlcs" onclick="openAllDLCs(event)">عرض جميع الإضافات ←</a>
+    <a class="btn primary" href="#all-dlcs" onclick="openAllDLCs(event)">عرض جميع الإضافات</a>
   </div>
 </section>
 
@@ -893,7 +930,7 @@ button{touch-action:manipulation}
     <article class="story" onclick="openNovel('brotherhood')" role="button" tabindex="0"><div><div class="story-image-wrap"><span class="installment-badge">رواية 2010</span><img alt="Assassin’s Creed: Brotherhood" src="https://files.catbox.moe/9xjw74.jpg" loading="lazy"/></div><div class="story-meta"><span>روما • عصر النهضة</span><span class="story-en-title">Brotherhood</span></div><h3>Brotherhood</h3><p>إيتزيو يقود الأخوية في روما ويواجه نفوذ آل بورجيا.</p></div><div class="story-footer"><span class="read">استعراض تفاصيل الرواية <span>←</span></span></div></article>
     <article class="story" onclick="openNovel('secret-crusade')" role="button" tabindex="0"><div><div class="story-image-wrap"><span class="installment-badge">رواية 2011</span><img alt="The Secret Crusade" src="https://files.catbox.moe/sxxq5v.jpg" loading="lazy"/></div><div class="story-meta"><span>بلاد الشام • القرن 12–13</span><span class="story-en-title">The Secret Crusade</span></div><h3>The Secret Crusade</h3><p>السيرة الكاملة للطائر بن لا أحد كما يرويها نيكولو بولو.</p></div><div class="story-footer"><span class="read">استعراض تفاصيل الرواية <span>←</span></span></div></article>
   </div>
-  <div style="text-align:center;margin-top:46px"><a class="btn primary" href="#all-novels" onclick="openAllNovels(event)">عرض جميع الروايات (29 إصدارًا) ←</a></div>
+  <div style="text-align:center;margin-top:46px"><a class="btn primary" href="#all-novels" onclick="openAllNovels(event)">عرض جميع الروايات</a></div>
 </section>
 
 <section id="featured-comics" class="latest">
@@ -906,7 +943,7 @@ button{touch-action:manipulation}
   </div>
   <div class="story-grid" id="featured-comics-grid"></div>
   <div style="text-align:center;margin-top:46px">
-    <a class="btn primary" href="#all-comics" onclick="openAllComics(event)">عرض جميع الكوميكس ←</a>
+    <a class="btn primary" href="#all-comics" onclick="openAllComics(event)">عرض جميع الكوميكس</a>
   </div>
 </section>
 
@@ -1061,17 +1098,18 @@ button{touch-action:manipulation}
     <div>
       <div class="ip-section-box"><h3>القصة والأحداث الرئيسية</h3><div id="novel-story"></div></div>
       <div class="ip-section-box"><h3>أبرز المحطات والتفاصيل</h3><ul class="ip-list" id="novel-highlights"></ul></div>
-      <div class="ip-nav-footer">
-        <button class="btn" id="novel-prev-btn" type="button">→ الرواية السابقة</button>
-        <button class="btn primary" onclick="closeNovel()" type="button">العودة إلى قائمة الروايات</button>
-        <button class="btn" id="novel-next-btn" type="button">الرواية التالية ←</button>
-      </div>
+      
     </div>
     <aside>
       <div class="ip-quote-card"><blockquote id="novel-note">ملاحظة أرشيفية</blockquote><cite id="novel-note-author">— حكايات الجاكدو</cite></div>
       <div class="ip-section-box"><h3>خلفية الإصدار</h3><p id="novel-background"></p></div>
     </aside>
   </div>
+  <div class="ip-nav-footer novel-nav" style="max-width:1280px;margin:0 auto;padding:20px 7% 54px;">
+        <button class="btn" id="novel-prev-btn" type="button">→ الرواية السابقة</button>
+        <button class="btn primary" onclick="closeNovel()" type="button">العودة إلى قائمة الروايات</button>
+        <button class="btn" id="novel-next-btn" type="button">الرواية التالية ←</button>
+      </div>
 </div>
 
 <!-- صفحة كل الأجزاء المنفصلة بملء الشاشة (All Installments Catalog Page) -->
@@ -1235,11 +1273,7 @@ button{touch-action:manipulation}
     <div>
       <div class="ip-section-box"><h3>القصة والأحداث الرئيسية</h3><div id="dlc-story"></div></div>
       <div class="ip-section-box"><h3>أبرز التفاصيل</h3><ul class="ip-list" id="dlc-highlights"></ul></div>
-      <div class="ip-nav-footer">
-        <button class="btn" id="dlc-prev-btn" type="button">→ الإضافة السابقة</button>
-        <button class="btn primary" onclick="closeDLC()" type="button">العودة لقائمة الإضافات</button>
-        <button class="btn" id="dlc-next-btn" type="button">الإضافة التالية ←</button>
-      </div>
+      
     </div>
     <aside>
       <div class="ip-quote-card"><blockquote id="dlc-note">ملاحظة أرشيفية</blockquote><cite>— حكايات الجاكدو</cite></div>
@@ -1247,6 +1281,11 @@ button{touch-action:manipulation}
       <div class="ip-section-box" id="dlc-trailer-panel"><h3>أول إعلان رسمي</h3><div id="dlc-trailer-content"><p>سيُضاف الإعلان الرسمي لهذه الإضافة قريبًا.</p></div></div>
     </aside>
   </div>
+  <div class="ip-nav-footer dlc-nav" style="max-width:1280px;margin:0 auto;padding:20px 7% 54px;">
+        <button class="btn" id="dlc-prev-btn" type="button">→ الإضافة السابقة</button>
+        <button class="btn primary" onclick="closeDLC()" type="button">العودة لقائمة الإضافات</button>
+        <button class="btn" id="dlc-next-btn" type="button">الإضافة التالية ←</button>
+      </div>
 </div>
 
 
@@ -1321,17 +1360,18 @@ button{touch-action:manipulation}
     <div>
       <div class="ip-section-box"><h3>القصة والأحداث</h3><div id="comic-detail-story"></div></div>
       <div class="ip-section-box"><h3>أبرز المعلومات</h3><ul class="ip-list" id="comic-detail-highlights"></ul></div>
-      <div class="ip-nav-footer">
-        <button class="btn" id="comic-detail-prev" type="button">→ الإصدار السابق</button>
-        <button class="btn primary" onclick="backToComicFolder()" type="button">العودة إلى المجلد</button>
-        <button class="btn" id="comic-detail-next" type="button">الإصدار التالي ←</button>
-      </div>
+      
     </div>
     <aside>
       <div class="ip-quote-card"><blockquote id="comic-detail-note">ملحوظة أرشيفية</blockquote><cite>— ملاحظة الأرشيف</cite></div>
       <div class="ip-section-box"><h3>صلة الإصدار بالعالم</h3><p id="comic-detail-relation"></p></div>
     </aside>
   </div>
+  <div class="ip-nav-footer comic-nav" style="max-width:1280px;margin:0 auto;padding:20px 7% 54px;">
+        <button class="btn" id="comic-detail-prev" type="button">→ الإصدار السابق</button>
+        <button class="btn primary" onclick="backToComicFolder()" type="button">العودة إلى المجلد</button>
+        <button class="btn" id="comic-detail-next" type="button">الإصدار التالي ←</button>
+      </div>
 </div>
 
 <script>
@@ -4218,6 +4258,38 @@ document.addEventListener('keydown',function(event){if(event.key==='Escape')clos
 </script>
 
 
+<style id="jackdaw-single-scroll-fix">
+/* Keep only the foremost archive/detail layer scrollable; lock the page behind it. */
+html.jackdaw-modal-open,
+html.jackdaw-modal-open body{height:100%;overflow:hidden!important;overscroll-behavior:none}
+html.jackdaw-modal-open body{position:relative}
+.installment-page{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+.installment-page.jackdaw-scroll-inactive{overflow-y:hidden!important;touch-action:pan-x}
+.installment-page.jackdaw-scroll-active{overflow-y:auto!important;touch-action:pan-y}
+@media(max-width:850px){.installment-page{width:100%;inset:0;overscroll-behavior-y:contain}}
+</style>
+<script id="jackdaw-single-scroll-controller">
+(function(){
+  const root=document.documentElement;
+  const pages=()=>Array.from(document.querySelectorAll('.installment-page'));
+  function sync(){
+    const active=pages().filter(p=>p.classList.contains('active') && getComputedStyle(p).display!=='none');
+    root.classList.toggle('jackdaw-modal-open',active.length>0);
+    const top=active.length?active[active.length-1]:null;
+    pages().forEach(p=>{
+      const shouldBeActive=p===top;
+      if(p.classList.contains('jackdaw-scroll-active')!==shouldBeActive) p.classList.toggle('jackdaw-scroll-active',shouldBeActive);
+      if(p.classList.contains('jackdaw-scroll-inactive')!==(active.includes(p)&&!shouldBeActive)) p.classList.toggle('jackdaw-scroll-inactive',active.includes(p)&&!shouldBeActive);
+    });
+  }
+  const observer=new MutationObserver(sync);
+  function start(){pages().forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class','style']}));sync();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('resize',sync,{passive:true});
+})();
+</script>
+
 <button id="jackdaw-back-to-top" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة">
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
@@ -4312,7 +4384,7 @@ document.addEventListener('keydown',function(event){if(event.key==='Escape')clos
   if(!firstGroup)return;
 
   let paused=false, distance=0, offset=0, lastTime=0, frame=0, measureFrame=0;
-  const speed=48; // pixels per second
+  const speed=24; // pixels per second — slower, calmer ticker motion
 
   const measure=()=>{
     measureFrame=0;
