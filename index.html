@@ -266,9 +266,13 @@ header{direction:rtl;display:flex;align-items:center;justify-content:space-betwe
   .ip-subtitle{text-align:right}
 }
 @media(max-width:600px){
-  .hero{align-items:flex-start}
+  .hero{align-items:flex-start;position:relative}
   .hero-content{width:100%;max-width:100%;position:relative;z-index:3}
-  .hero-figure{width:53vw;height:48%;left:0;right:auto;top:auto;bottom:0;transform:none;opacity:.72}
+  /* رفع الترحيب قليلًا ليظهر فور فتح الصفحة */
+  .hero-content .eyebrow{margin-top:-24px;margin-bottom:8px}
+  /* إبقاء الشخصية واضحة في منتصف المشهد ونقل الفقرة إلى المساحة السفلية */
+  .hero-copy{position:absolute;right:7%;bottom:92px;width:86%;max-width: none;margin:0;padding:10px 12px;text-align:center;font-size:12px;line-height:1.75;background:linear-gradient(90deg,rgba(8,9,10,.72),rgba(8,9,10,.86),rgba(8,9,10,.72));border:1px solid rgba(184,154,98,.16);border-radius:8px;z-index:4}
+  .hero-figure{width:53vw;height:48%;left:0;right:auto;top:auto;bottom:0;transform:none;opacity:.82}
   .hero-figure:before{width:95%}
   .hero-character-quote{left:4%;right:auto;bottom:7%;min-width:150px;max-width:175px;padding:9px 11px}
   .hero-character-quote blockquote{font-size:11px}
