@@ -4644,6 +4644,58 @@ html.jackdaw-modal-open body{position:relative}
 
 .official-trailer-poster:focus-visible{outline:2px solid #e2c17b;outline-offset:3px}
 .official-trailer-date{color:#fff!important}
+
+
+/* Mobile hero character quote: match the reference screenshot. */
+@media (max-width: 850px) {
+  .hero-figure {
+    opacity: 1 !important;
+    z-index: 2 !important;
+    overflow: visible !important;
+  }
+  .hero-figure img#hero-character-image {
+    opacity: .58;
+  }
+  .hero-character-quote {
+    display: block !important;
+    position: absolute !important;
+    left: calc(100vw - 4vw - min(175px, 35vw)) !important;
+    right: auto !important;
+    bottom: 16% !important;
+    width: min(175px, 35vw) !important;
+    min-width: 0 !important;
+    max-width: 175px !important;
+    padding: 9px 11px !important;
+    text-align: right !important;
+    direction: rtl !important;
+    background: linear-gradient(110deg, rgba(9,10,11,.96), rgba(17,19,21,.88)) !important;
+    border: 1px solid rgba(184,154,98,.42) !important;
+    border-right: 2px solid var(--gold) !important;
+    border-left: 0 !important;
+    border-radius: 3px !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.42) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 3 !important;
+  }
+  .hero-character-quote span {
+    display: block !important;
+    color: var(--gold) !important;
+    font-family: 'Cairo', sans-serif !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    line-height: 1.5 !important;
+    margin: 0 0 5px !important;
+  }
+  .hero-character-quote blockquote {
+    color: #fff !important;
+    font-family: 'Cairo', sans-serif !important;
+    font-size: 11px !important;
+    font-style: italic !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+  }
+}
 </style>
 
 </body>
