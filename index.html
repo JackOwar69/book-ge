@@ -374,6 +374,9 @@ header{direction:rtl;display:flex;align-items:center;justify-content:space-betwe
 /* Keep the related-content list within the same content type as the open page. */
 .jackdaw-read-also-item.jackdaw-context-hidden{display:none!important}
 
+
+/* Keep Jade article hashtags visually separate from its source links. */
+.jackdaw-article-tags + .jackdaw-review-caption{margin-top:22px}
 </style>
 <style id="featured-marquee-styles">
 /* أشرطة المختارات: سحب هادئ عنصرًا بعد عنصر مع وقفة قصيرة */
@@ -945,7 +948,6 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
   width:100%!important;z-index:20000!important;margin:0!important;
 }
 </style>
-
 <style id="jackdaw-mobile-final-refinement">
 /* Mobile-only refinement layer. Desktop layout and styling remain untouched. */
 @media (max-width: 850px) {
@@ -1057,7 +1059,6 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
   .jackdaw-article-card:hover .jackdaw-article-image img { transform:none; }
 }
 </style>
-
 </head>
 <body>
 <div aria-label="جاري تجهيز الموقع" id="jackdaw-intro-loader" role="status">
@@ -1090,6 +1091,7 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 <a href="#featured-dlcs" onclick="scrollToSection(event,'featured-dlcs')">المحتوى الإضافي</a>
 <a href="#universe" onclick="scrollToSection(event,'universe')">الروايات</a>
 <a href="#featured-comics" onclick="scrollToSection(event,'featured-comics')">الكوميكس</a>
+<a href="#featured-screen-adaptations" onclick="scrollToSection(event,'featured-screen-adaptations')">الأفلام</a>
 <a class="nav-cta" href="#assassins-community" onclick="openAssassinsCommunity(event)">انضم لجروب الأساسنز</a>
 </nav>
 <button aria-label="فتح القائمة" class="menu" id="menu">☰</button>
@@ -1220,16 +1222,18 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 <div class="jackdaw-editorial-layout">
 <div class="jackdaw-news-column">
 <aside class="jackdaw-editorial-panel jackdaw-news-panel">
-<div class="jackdaw-editorial-heading"><h2>أهم الأخبار</h2></div><div class="jackdaw-news-page is-active" data-news-page="0"><article class="jackdaw-news-main jackdaw-news-clickable" data-news-open="black-flag" role="link" tabindex="0">
-<a aria-label="استكشف عالم أساسنز كريد" class="jackdaw-news-main-image" href="#jackdaw-news-black-flag"><img alt="عالم Assassin's Creed Black Flag" loading="lazy" src="https://files.catbox.moe/6seic3.webp"/><span class="jackdaw-editorial-tag">أخبار</span></a>
-</article><div class="jackdaw-news-main-copy jackdaw-news-clickable" data-news-open="black-flag" role="link" tabindex="0">
-<div class="jackdaw-news-date">منذ 3 ساعات</div>
-<h3>عودة إلى الكاريبي؟ عالم Black Flag يترقب فصلاً جديداً</h3>
-<p>نظرة على أبرز ما يشغل مجتمع الأساسنز، وما الذي يجعل مغامرة إدوارد كينواي حاضرة في ذاكرة اللاعبين.</p>
+<div class="jackdaw-editorial-heading"><h2>أهم الأخبار</h2></div><div class="jackdaw-news-page is-active" data-news-page="0"><article class="jackdaw-news-main jackdaw-news-clickable" data-news-open="new-project" role="link" tabindex="0">
+<a aria-label="استكشف عالم أساسنز كريد" class="jackdaw-news-main-image" href="#jackdaw-news-new-project"><img alt="صورة رسمية من كواليس مسلسل Assassin’s Creed من نتفلكس" loading="lazy" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1xZ8QNw5RTf7kcmw5c8g6u/097f5ce72c472f1c39222713e679cdc6/-AC_Franchise-_Fall_2026_Update_article-image1.png"/><span class="jackdaw-editorial-tag">أخبار</span></a>
+</article><div class="jackdaw-news-main-copy jackdaw-news-clickable" data-news-open="new-project" role="link" tabindex="0">
+<div class="jackdaw-news-date">10 نوفمبر 2026</div>
+<h3>مسلسل Assassin’s Creed من نتفلكس ينهي التصوير ويقترب من مرحلة ما بعد الإنتاج</h3>
+<p>بعد سنوات من الإعلان عن الشراكة بين نتفلكس ويوبيسوفت، دخل المسلسل الحي عالم الإنتاج الفعلي، واختار روما القديمة عام 64 ميلاديًا مسرحًا لحكايته الجديدة.</p>
 </div><div class="jackdaw-news-list">
-<article class="jackdaw-news-small jackdaw-news-clickable" data-news-open="new-project" role="link" tabindex="0"><a class="jackdaw-news-small-image" href="#jackdaw-news-new-project"><img alt="مشروع أساسنز كريد القادم" loading="lazy" src="https://files.catbox.moe/kxc9ze.jpg"/></a><div><h4>مشروع جديد يثير حماس مجتمع أساسنز كريد</h4><div class="jackdaw-news-date">منذ يوم واحد</div></div></article>
+<article class="jackdaw-news-small jackdaw-news-clickable" data-news-open="jade" role="link" tabindex="0"><a class="jackdaw-news-small-image" href="#jackdaw-news-jade"><img alt="مشهد من Assassin’s Creed Jade عند سور الصين العظيم" loading="lazy" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/2uOmSBPLoSNaoy1a8NBdvF/3e2de1ca52c5cf25d0882de32e2a3469/Greatwall.jpg"/></a><div><h4>Assassin’s Creed Jade ما زالت قيد التطوير رغم غياب الأخبار</h4><div class="jackdaw-news-date">19 نوفمبر 2026</div></div></article>
 <article class="jackdaw-news-small jackdaw-news-clickable" data-news-open="expanded-universe" role="link" tabindex="0"><a class="jackdaw-news-small-image" href="#jackdaw-news-expanded-universe"><img alt="روايات أساسنز كريد" loading="lazy" src="https://files.catbox.moe/0uv01j.jpg"/></a><div><h4>تفاصيل من عالم الأساسنز خارج ألعاب الفيديو</h4><div class="jackdaw-news-date">منذ يومين</div></div></article>
-</div></div><div class="jackdaw-news-page" data-news-page="1" hidden="True"><article class="jackdaw-news-main jackdaw-news-clickable" data-news-open="new-project" role="link" tabindex="0"><a aria-label="مشروع جديد يثير حماس مجتمع أساسنز كريد" class="jackdaw-news-main-image" href="#jackdaw-news-new-project"><img alt="مشروع أساسنز كريد القادم" loading="lazy" src="https://files.catbox.moe/kxc9ze.jpg"/><span class="jackdaw-editorial-tag">أخبار</span></a></article><div class="jackdaw-news-main-copy jackdaw-news-clickable" data-news-open="new-project" role="link" tabindex="0"><div class="jackdaw-news-date">منذ يوم واحد</div><h3>مشروع جديد يثير حماس مجتمع أساسنز كريد</h3><p>نظرة على تطلعات اللاعبين وما ينتظرونه من التجارب القادمة في عالم الأساسنز.</p></div><div class="jackdaw-news-list"><article class="jackdaw-news-small jackdaw-news-clickable" data-news-open="black-flag" role="link" tabindex="0"><a class="jackdaw-news-small-image" href="#jackdaw-news-black-flag"><img alt="عالم Assassin's Creed Black Flag" loading="lazy" src="https://files.catbox.moe/6seic3.webp"/></a><div><h4>عودة إلى الكاريبي؟ عالم Black Flag يترقب فصلاً جديداً</h4><div class="jackdaw-news-date">منذ 3 ساعات</div></div></article><article class="jackdaw-news-small jackdaw-news-clickable" data-news-open="expanded-universe" role="link" tabindex="0"><a class="jackdaw-news-small-image" href="#jackdaw-news-expanded-universe"><img alt="روايات أساسنز كريد" loading="lazy" src="https://files.catbox.moe/0uv01j.jpg"/></a><div><h4>تفاصيل من عالم الأساسنز خارج ألعاب الفيديو</h4><div class="jackdaw-news-date">منذ يومين</div></div></article></div></div><div aria-label="صفحات أهم الأخبار" class="jackdaw-news-pagination"><button aria-label="الأخبار السابقة" class="jackdaw-page-arrow" data-news-prev="" disabled="True" type="button">←</button><span aria-live="polite" class="jackdaw-page-indicator" data-news-indicator="">1 / 2</span><button aria-label="الأخبار التالية" class="jackdaw-page-arrow" data-news-next="" type="button">→</button></div>
+</div></div><div class="jackdaw-news-page" data-news-page="1" hidden="True"><article class="jackdaw-news-main jackdaw-news-clickable" data-news-open="jade" role="link" tabindex="0">
+<a aria-label="استكشف عالم أساسنز كريد" class="jackdaw-news-main-image" href="#jackdaw-news-jade"><img alt="مشهد من Assassin’s Creed Jade عند سور الصين العظيم" loading="lazy" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/2uOmSBPLoSNaoy1a8NBdvF/3e2de1ca52c5cf25d0882de32e2a3469/Greatwall.jpg"/><span class="jackdaw-editorial-tag">أخبار</span></a>
+</article><div class="jackdaw-news-main-copy jackdaw-news-clickable" data-news-open="new-project" role="link" tabindex="0"><div class="jackdaw-news-date">10 نوفمبر 2026</div><h3>مسلسل Assassin’s Creed من نتفلكس ينهي التصوير ويقترب من مرحلة ما بعد الإنتاج</h3><p>بعد سنوات من الإعلان عن الشراكة بين نتفلكس ويوبيسوفت، دخل المسلسل الحي عالم الإنتاج الفعلي، واختار روما القديمة عام 64 ميلاديًا مسرحًا لحكايته الجديدة.</p></div><div class="jackdaw-news-list"><article class="jackdaw-news-small jackdaw-news-clickable" data-news-open="new-project" role="link" tabindex="0"><a class="jackdaw-news-small-image" href="#jackdaw-news-new-project"><img alt="صورة رسمية من كواليس مسلسل Assassin’s Creed من نتفلكس" loading="lazy" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1xZ8QNw5RTf7kcmw5c8g6u/097f5ce72c472f1c39222713e679cdc6/-AC_Franchise-_Fall_2026_Update_article-image1.png"/></a><div><h4>مسلسل Assassin’s Creed من نتفلكس ينهي التصوير ويقترب من مرحلة ما بعد الإنتاج</h4><div class="jackdaw-news-date">10 نوفمبر 2026</div></div></article><article class="jackdaw-news-small jackdaw-news-clickable" data-news-open="expanded-universe" role="link" tabindex="0"><a class="jackdaw-news-small-image" href="#jackdaw-news-expanded-universe"><img alt="روايات أساسنز كريد" loading="lazy" src="https://files.catbox.moe/0uv01j.jpg"/></a><div><h4>تفاصيل من عالم الأساسنز خارج ألعاب الفيديو</h4><div class="jackdaw-news-date">منذ يومين</div></div></article></div></div><div aria-label="صفحات أهم الأخبار" class="jackdaw-news-pagination"><button aria-label="الأخبار السابقة" class="jackdaw-page-arrow" data-news-prev="" disabled="True" type="button">←</button><span aria-live="polite" class="jackdaw-page-indicator" data-news-indicator="">1 / 2</span><button aria-label="الأخبار التالية" class="jackdaw-page-arrow" data-news-next="" type="button">→</button></div>
 </aside>
 <section aria-label="تابع The Jackdaw Tales على منصات التواصل" class="jackdaw-editorial-panel jackdaw-follow-box">
 <div class="jackdaw-follow-heading"><h3>تابعنا</h3></div>
@@ -1319,7 +1323,7 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 
 /* Article author profile */
 .jackdaw-article-author{display:flex;align-items:center;gap:18px;margin:42px 0 8px;padding:20px 22px;border:1px solid rgba(184,154,98,.22);border-radius:14px;background:linear-gradient(105deg,rgba(184,154,98,.075),rgba(142,32,37,.10));direction:rtl}
-.jackdaw-article-author-avatar{width:88px;height:88px;flex:0 0 88px;border-radius:50%;object-fit:cover;border:2px solid #b89a62;box-shadow:0 0 0 5px rgba(184,154,98,.09)}
+.jackdaw-article-author-avatar{width:88px;height:88px;flex:0 0 88px;border-radius:50%;object-fit:cover;border:0;box-shadow:none}
 .jackdaw-article-author-info{min-width:0}
 .jackdaw-article-author-label{display:block;color:#b89a62;font:700 11px var(--arabic);margin-bottom:5px}
 .jackdaw-article-author-name{display:block;color:#f2eee5;font:800 17px/1.6 var(--arabic);margin-bottom:4px}
@@ -1356,14 +1360,13 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 <span class="jackdaw-article-tag">#AssassinsCreed</span><span class="jackdaw-article-tag">#NothingIsTrue</span><span class="jackdaw-article-tag">#EzioAuditore</span><span class="jackdaw-article-tag">#عقيدة_الأساسنز</span><span class="jackdaw-article-tag meta">مقال تحليلي</span>
 </div>
 <section aria-label="كاتب المقال" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبي" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<img alt="صورة محمد عبدالقادر" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
 <span class="jackdaw-article-author-label">كاتب المقال</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله الخفية، ويشارك مقالات وتحليلات عن تاريخ السلسلة وشخصياتها وأسرارها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
@@ -1429,14 +1432,13 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 <span class="jackdaw-article-tag">#AssassinsCreed</span><span class="jackdaw-article-tag">#HiddenBlade</span><span class="jackdaw-article-tag">#Bayek</span><span class="jackdaw-article-tag">#تاريخ_الأساسنز</span><span class="jackdaw-article-tag meta">مقال تاريخي</span>
 </div>
 <section aria-label="كاتب المقال" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبي" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<img alt="صورة محمد عبدالقادر" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
 <span class="jackdaw-article-author-label">كاتب المقال</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله الخفية، ويشارك مقالات وتحليلات عن تاريخ السلسلة وشخصياتها وأسرارها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
@@ -1534,14 +1536,13 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 <span class="jackdaw-article-tag">#تفاحة_عدن</span><span class="jackdaw-article-tag">#AppleOfEden</span><span class="jackdaw-article-tag">#قطع_عدن</span><span class="jackdaw-article-tag">#ISU</span><span class="jackdaw-article-tag">#AssassinsCreedLore</span><span class="jackdaw-article-tag meta">مقال معرفي</span>
 </div>
 <section aria-label="كاتب المقال" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبي" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<img alt="صورة محمد عبدالقادر" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
 <span class="jackdaw-article-author-label">كاتب المقال</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله الخفية، ويشارك مقالات وتحليلات عن تاريخ السلسلة وشخصياتها وأسرارها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
@@ -1716,6 +1717,25 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 <a class="btn primary" href="#all-comics" onclick="openAllComics(event)">عرض جميع الكوميكس</a>
 </div>
 </section>
+<section class="latest" id="featured-screen-adaptations">
+<div class="section-head">
+<div><div class="kicker">عالم أساسنز كريد على الشاشة</div><h2>أفلام ومسلسلات أساسنز كريد</h2></div>
+<p>شاهد حكايات الأخوية خارج الألعاب؛ من الفيلم السينمائي والأعمال القصيرة إلى المسلسل التلفزيوني الجديد.</p>
+</div>
+<div class="story-grid" id="featured-screen-grid"></div>
+<div style="text-align:center;margin-top:46px"><a class="btn primary" href="#all-screen-adaptations" onclick="openAllScreenAdaptations(event)">عرض جميع الأفلام والمسلسلات</a></div>
+</section>
+<div aria-hidden="true" aria-modal="true" class="installment-page" id="all-screen-adaptations-page" role="dialog">
+<div class="ip-topbar"><button class="ip-back-btn" onclick="closeAllScreenAdaptations()" type="button"><span>→</span> العودة إلى الرئيسية</button><span class="ip-crumb">حكايات الجاكدو / أفلام ومسلسلات أساسنز كريد</span></div>
+<div class="ip-hero" style="padding-bottom:38px"><div style="max-width:1280px;margin:0 auto"><div class="kicker" style="margin-bottom:10px">أرشيف الأعمال المرئية</div><h2 class="ip-title">أفلام ومسلسلات أساسنز كريد</h2><p class="ip-lead" style="max-width:900px;margin-bottom:0">أرشيف الأعمال السينمائية والتلفزيونية الرسمية المرتبطة بعالم Assassin’s Creed، بما في ذلك الأفلام القصيرة والمسلسل الجديد من نتفلكس. اختر أي عمل لفتح ملفه الكامل.</p></div></div>
+<div style="max-width:1280px;margin:0 auto;padding:48px 7% 90px"><div class="story-grid" id="all-screen-grid"></div></div>
+</div>
+<div aria-hidden="true" aria-modal="true" class="installment-page" id="screen-detail-page" role="dialog">
+<div class="ip-topbar"><button class="ip-back-btn" onclick="backToScreenArchive()" type="button"><span>→</span> العودة إلى الأفلام والمسلسلات</button><span class="ip-crumb" id="screen-detail-crumb">أفلام ومسلسلات / التفاصيل</span></div>
+<div class="ip-hero"><div class="ip-grid"><div class="ip-poster"><img alt="" id="screen-detail-image" src=""/></div><div><div class="ip-meta-tags"><span class="ip-tag red" id="screen-detail-year">سنة العرض</span><span class="ip-tag" id="screen-detail-kind">النوع</span></div><h2 class="ip-title" id="screen-detail-title">عنوان العمل</h2><p class="ip-subtitle" id="screen-detail-en-title">Assassin’s Creed</p><p class="ip-lead" id="screen-detail-summary"></p><div class="ip-specs"><div class="ip-spec-card"><small>الإخراج</small><strong id="screen-detail-director">—</strong></div><div class="ip-spec-card"><small>المدة / عدد الحلقات</small><strong id="screen-detail-runtime">—</strong></div><div class="ip-spec-card"><small>الشخصيات المحورية</small><strong id="screen-detail-characters">—</strong></div><div class="ip-spec-card"><small>المكان والحقبة</small><strong id="screen-detail-setting">—</strong></div></div></div></div></div>
+<div class="ip-body"><div><div class="ip-section-box"><h3>القصة والأحداث</h3><div id="screen-detail-story"></div></div><div class="ip-section-box"><h3>أبرز التفاصيل</h3><ul class="ip-list" id="screen-detail-highlights"></ul></div></div><aside><div class="ip-quote-card"><blockquote id="screen-detail-note">ملف أرشيفي من عالم أساسنز كريد</blockquote><cite>— حكايات الجاكدو</cite></div><div class="ip-section-box"><h3>خلفية العمل</h3><p id="screen-detail-background"></p></div><div class="ip-section-box"><h3>حالة العرض</h3><p id="screen-detail-status"></p></div><div class="ip-section-box" id="screen-detail-announcement-box"><h3>أول إعلان رسمي</h3><div id="screen-detail-announcement"><p>سيُضاف الإعلان الرسمي لهذا العمل قريبًا.</p></div></div></aside></div>
+<div class="ip-nav-footer" style="max-width:1280px;margin:0 auto;padding:0 7% 54px;"><button class="btn" id="screen-detail-prev-btn" type="button">→ العمل السابق</button><button class="btn primary" onclick="backToScreenArchive()" type="button">العودة إلى قائمة الأعمال</button><button class="btn" id="screen-detail-next-btn" type="button">العمل التالي ←</button></div>
+</div>
 <style id="jackdaw-footer-layout-refinement">
 .jackdaw-footer{padding:38px 8% 20px!important}
 .jackdaw-footer .footer-top{display:grid;grid-template-columns:minmax(230px,1.1fr) minmax(260px,.9fr);align-items:center;gap:clamp(28px,6vw,88px);max-width:1180px;margin:0 auto;padding-bottom:28px!important}
@@ -1778,7 +1798,18 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 @media(max-width:850px){.hero-copy{margin-top:30px}}
 @media(max-width:560px){.hero-copy{margin-top:26px}}
 </style>
+<style id="jackdaw-footer-signature-block">
+.jackdaw-footer-signature{max-width:1180px;margin:0 auto 15px;display:flex;flex-direction:column;align-items:flex-start;direction:rtl;text-align:right;gap:5px}
+.jackdaw-footer-signature-link{display:inline-flex;align-items:center;max-width:min(270px,100%);text-decoration:none}
+.jackdaw-footer-signature img{display:block;width:min(245px,100%);max-height:58px;object-fit:contain;object-position:right center}
+.jackdaw-footer-signature p{margin:0;color:#f1eee8;font-family:'Cairo',sans-serif;font-size:11px;font-weight:400;line-height:1.8}
+@media(max-width:700px){.jackdaw-footer-signature{margin-bottom:12px}.jackdaw-footer-signature img{width:min(220px,100%);max-height:52px}.jackdaw-footer-signature p{font-size:10px}}
+</style>
 <footer class="jackdaw-footer">
+<div aria-label="هوية موقع حكايات الجاكدو" class="jackdaw-footer-signature">
+<a aria-label="العودة إلى الصفحة الرئيسية" class="jackdaw-footer-signature-link" href="#home"><img alt="شعار حكايات الجاكدو" loading="lazy" src="https://files.catbox.moe/1vx6fi.png"/></a>
+<p>مصدرك الأول لعالم أساسنز كريد.</p>
+</div>
 <div class="copyright"><span class="jackdaw-copyright-line">© 2026 من سفينة الجاكدو لكل الأساسنز العرب </span><span class="jackdaw-report-line">للتواصل والتبليغ عن أي مشاكل بالموقع: <a class="jackdaw-report-name" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank">Mohamed Abdelkader</a></span></div>
 </footer>
 <!-- أرشيف الروايات وصفحات تفاصيلها — بنفس نظام أرشيف الأجزاء -->
@@ -3718,8 +3749,8 @@ function renderOfficialTrailer(contentId, url, trailerDate, emptyNote) {
   // التاريخ يظهر أسفل عنوان «أول إعلان رسمي» وباللون الأبيض.
   const panel = host.closest('.ip-section-box');
   if (panel) {
-    const oldDate = panel.querySelector('.official-trailer-date');
-    if (oldDate) oldDate.remove();
+    // إزالة أي تواريخ سابقة داخل البطاقة لمنع تكرارها عند التنقل بين الأعمال.
+    panel.querySelectorAll('.official-trailer-date').forEach(oldDate => oldDate.remove());
     if (trailerDate) {
       const dateLine = document.createElement('p');
       dateLine.className = 'official-trailer-date';
@@ -3909,64 +3940,83 @@ function closeInstallment() {
 const dlcData = {
   forli:{id:'forli',title:'معركة فورلي',enTitle:'Battle of Forlì',date:'28 يناير 2010',parent:'Assassin’s Creed II',parentId:'ac2',image:'https://files.catbox.moe/h3qzf6.webp',characters:'إيتزيو أوديتوري، كاترينا سفورزا',setting:'فورلي • إيطاليا • 1488 م',summary:'مهمتان إضافيتان توسعان أحداث الجزء الثاني، وتضعان إيتزيو في قلب الصراع حول قطعة عدن وحماية كاترينا سفورزا.',story:['تدور الإضافة حول محاولة حماية قطعة عدن في فورلي، حيث يتعاون إيتزيو مع كاترينا سفورزا في مواجهة تهديدات جديدة.','تضيف المهمات فصلًا جانبيًا إلى رحلة إيتزيو بين أحداث القصة الأساسية، وتمنح اللاعب فرصة للعودة إلى مدينة فورلي.'],highlights:['مهمتا قصة إضافيتان في فورلي.','ظهور كاترينا سفورزا ضمن أحداث الإضافة.','توسيع أحداث الجزء الثاني دون تغيير مساره الأساسي.'],note:'إضافة قصصية قصيرة أُطلقت في الأصل كمحتوى قابل للتنزيل، ثم أُدرجت ضمن إصدارات لاحقة من اللعبة.',background:'صدرت في يناير 2010 كإضافة مدفوعة للعبة Assassin’s Creed II.',
     trailerUrl: 'https://www.youtube.com/watch?v=pEx15ZvOgR0',
+    trailerDate: '27 يناير 2010',
   },
   bonfire:{id:'bonfire',title:'نيران الغرور',enTitle:'Bonfire of the Vanities',date:'18 فبراير 2010',parent:'Assassin’s Creed II',parentId:'ac2',image:'https://m.media-amazon.com/images/M/MV5BN2FhYWY0MGMtZjJhZC00NGM4LTgyNjItMjcxMzY5NmRlZmEyXkEyXkFqcGc%40._V1_.jpg',characters:'إيتزيو أوديتوري، جيرولامو سافونارولا',setting:'فلورنسا • إيطاليا • 1497 م',summary:'مجموعة مهمات إضافية تعود بإيتزيو إلى فلورنسا خلال صعود نفوذ سافونارولا وسيطرته على المدينة.',story:['يعود إيتزيو إلى فلورنسا في فترة مضطربة، بعدما استغل سافونارولا نفوذه لفرض سيطرته على المدينة وإخضاع سكانها.','تتمحور المهمات حول إضعاف قبضة سافونارولا ومواجهة مساعديه، في فصل يرتبط مباشرة بأحداث أواخر Assassin’s Creed II.'],highlights:['مهمات إضافية موزعة على أحياء فلورنسا.','مواجهة نفوذ سافونارولا ومساعديه.','توسيع الفصل الأخير من رحلة إيتزيو في الجزء الثاني.'],note:'كانت تُباع كإضافة مستقلة، وأصبحت لاحقًا جزءًا من إصدارات مجمعة للعبة.',background:'صدرت في فبراير 2010 كإضافة قصصية مدفوعة للعبة Assassin’s Creed II.',
     trailerUrl: 'https://www.youtube.com/watch?v=jxzoZC9Gbg8',
+    trailerDate: '18 فبراير 2010',
   },
   davinci:{id:'davinci',title:'اختفاء دافنشي',enTitle:'The Da Vinci Disappearance',date:'8 مارس 2011',parent:'Assassin’s Creed Brotherhood',parentId:'acb',image:'https://m.media-amazon.com/images/M/MV5BNGIxMzIwYmYtNzg5LTYzMzYtZTIzZi00YTMzLTlkNTgtYzVmODZjNDIyYTM1XkEyXkFqcGc%40._V1_.jpg',characters:'إيتزيو أوديتوري، ليوناردو دافنشي',setting:'روما • إيطاليا • 1506 م',summary:'يبحث إيتزيو عن صديقه ليوناردو دافنشي بعد اختفائه، ويقوده التحقيق إلى جماعة غامضة ولوحات مسروقة.',story:['بعد اختفاء ليوناردو، يبدأ إيتزيو رحلة للعثور عليه واستعادة اللوحات التي سُرقت من مرسمه.','يقوده التحقيق إلى جماعة الهرمسيين، ويكشف عن صلة اختفاء صديقه بأسرار تتجاوز عالم الفن والسياسة.'],highlights:['ثماني ذكريات قصصية جديدة.','مواقع وأماكن إضافية داخل روما.','عودة العلاقة بين إيتزيو وليوناردو إلى واجهة الأحداث.'],note:'إضافة قصصية مدفوعة صدرت في مارس 2011، وأصبحت مضمنة في The Ezio Collection.',background:'توسّع أحداث Brotherhood بعد سقوط آل بورجيا، وتضيف محتوى فرديًا إلى جانب محتوى إضافي للأطوار الأخرى.',
     trailerUrl: 'https://www.youtube.com/watch?v=0f_t9rUkH_0',
+    trailerDate: '18 فبراير 2011',
   },
   lostarchive:{id:'lostarchive',title:'الأرشيف المفقود',enTitle:'The Lost Archive',date:'28 فبراير 2012',parent:'Assassin’s Creed Revelations',parentId:'acr',image:'https://images.steamusercontent.com/ugc/2478742102075672183/8392BF86AABA18A02B2AC1969516895EE2158548/?ima=fit&imcolor=%23000000&imh=512&impolicy=Letterbox&imw=512&letterbox=true',characters:'كلاي كازماريك (Subject 16)، ديزموند مايلز',setting:'ذكريات الأنيموس • العصر الحديث',summary:'إضافة قصصية تكشف مزيدًا من ماضي كلاي كازماريك وعلاقته بأبستيرغو، عبر تجربة تعتمد على ذكريات الأنيموس.',story:['تعود الإضافة إلى ذكريات كلاي كازماريك، المعروف باسم Subject 16، وتكشف تفاصيل إضافية عن حياته قبل أحداث اللعبة.','تُروى الأحداث عبر مقاطع ذاكرة مترابطة، وتضيف سياقًا مهمًا إلى قصة العصر الحديث وأسرار الأنيموس.'],highlights:['توسيع خلفية Subject 16.','كشف تفاصيل إضافية عن أبستيرغو والأنيموس.','تجربة سردية مختلفة عن مهمات إيتزيو التاريخية.'],note:'إضافة قصصية مدفوعة تركز على خط العصر الحديث بدلًا من متابعة مغامرات إيتزيو.',background:'صدرت في فبراير 2012 ضمن المحتوى الإضافي المدفوع لـ Assassin’s Creed Revelations.',
     trailerUrl: 'https://www.youtube.com/watch?v=O6Fsu_tsweo',
+    trailerDate: '23 فبراير 2012',
   },
   benedict:{id:'benedict',title:'مهمة بنديكت أرنولد',enTitle:'Benedict Arnold Missions',date:'30 أكتوبر 2012',parent:'Assassin’s Creed III',parentId:'ac3',image:'https://files.catbox.moe/k4ymwh.webp',characters:'كونور، بنديكت أرنولد',setting:'وست بوينت • حرب الاستقلال الأمريكية',summary:'مجموعة مهمات قصصية إضافية تتناول مؤامرة ويست بوينت ودور بنديكت أرنولد خلال حرب الاستقلال.',story:['يتلقى كونور مهمة للتحقيق في مؤامرة داخل حصن ويست بوينت، حيث تتزايد الشكوك حول ولاء بنديكت أرنولد.','تضيف المهمات فصلًا تاريخيًا جانبيًا إلى أحداث Assassin’s Creed III، مع اختلاف طريقة توفرها بين المنصات والإصدارات.'],highlights:['مهمات إضافية مرتبطة بأحداث حرب الاستقلال.','التركيز على مؤامرة ويست بوينت.','كان توفرها مرتبطًا بإصدارات ومنصات معينة وبمحتوى التذكرة الموسمية.'],note:'أُدرجت ضمن محتوى إضافي للعبة، لكن طريقة الحصول عليها لم تكن موحدة بين جميع المنصات.',background:'ظهرت مع إطلاق Assassin’s Creed III في أكتوبر 2012، وتختلف تفاصيل إتاحتها حسب المنصة.',
     trailerUrl: 'https://www.youtube.com/watch?v=mOwpDbpXtcw',
+    trailerDate: '23 أكتوبر 2012',
   },
   tyranny:{id:'tyranny',title:'طغيان الملك واشنطن',enTitle:'The Tyranny of King Washington',date:'19 فبراير 2013 (الحلقة الأولى)',parent:'Assassin’s Creed III',parentId:'ac3',image:'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4ry0.jpg',characters:'راتونهاكي:تون (كونور)، جورج واشنطن',setting:'تاريخ بديل • أمريكا الشمالية',summary:'ثلاثية قصصية في خط زمني بديل، تتخيل وصول جورج واشنطن إلى السلطة المطلقة بعد امتلاكه قطعة عدن.',story:['في واقع بديل، يصبح جورج واشنطن ملكًا مستبدًا بعد تأثره بقوة قطعة عدن، ويجد كونور نفسه أمام مهمة لإيقافه.','تتقدم القصة عبر ثلاث حلقات هي The Infamy وThe Betrayal وThe Redemption، ولكل حلقة فصل جديد من المواجهة.'],highlights:['ثلاث حلقات قصصية مترابطة.','خط زمني بديل منفصل عن أحداث القصة الأصلية.','تقديم قدرات خاصة لكونور ضمن سياق الإضافة.'],note:'تم إصدار القصة على حلقات؛ التاريخ الظاهر هو تاريخ إطلاق الحلقة الأولى.',background:'بدأ إصدار الإضافة في فبراير 2013، واكتملت حلقاتها خلال أبريل 2013.',
     trailerUrl: 'https://www.youtube.com/watch?v=a_zMBW4tp6c',
+    trailerDate: '10 ديسمبر 2012',
   },
   freedomcry:{id:'freedomcry',title:'صرخة الحرية',enTitle:'Freedom Cry',date:'17 ديسمبر 2013',parent:'Assassin’s Creed IV: Black Flag',parentId:'ac4',image:'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2gjy.jpg',characters:'أديوالي',setting:'سان دومينغ • الكاريبي • 1735–1737 م',summary:'تتابع الإضافة رحلة أديوالي بعد أحداث Black Flag، في قصة مستقلة تضعه في مواجهة تجارة العبيد والاستغلال الاستعماري.',story:['بعد سنوات من أحداث Black Flag، يصل أديوالي إلى سان دومينغ حيث يجد نفسه وسط مجتمع يعيش تحت وطأة العبودية.','يتحول هدفه إلى مساعدة المستعبَدين ومقاومة التجار والسلطات التي تدعم هذه المنظومة، في رحلة شخصية تكشف جانبًا آخر من عالم القراصنة.'],highlights:['بطل جديد هو أديوالي.','قصة مستقلة في الكاريبي.','صدرت لاحقًا أيضًا كعنوان مستقل قابل للعب.'],note:'بدأت كإضافة قصصية لـ Black Flag، ثم حصلت على إصدار مستقل في 2014.',background:'صدر محتوى Freedom Cry أولًا في ديسمبر 2013، ثم الإصدار المستقل في فبراير 2014.',
     trailerUrl: 'https://www.youtube.com/watch?v=bAf2EFILmeA',
+    trailerDate: '16 ديسمبر 2013',
   },
-  deadkings:{id:'deadkings',title:'الملوك الموتى',enTitle:'Dead Kings',date:'13 يناير 2015',parent:'Assassin’s Creed Unity',parentId:'acunity',image:'https://image.api.playstation.com/cdn/JP0001/CUSA00476_00/xqs8tURB47lbk8VpRucBRriIsAyeawXu.png',characters:'أرنو دوريان، نابليون بونابرت، ماركيز دي ساد',setting:'سان دوني (فرانسياد) • فرنسا • 1794 م',summary:'توسعة قصصية تقع بعد أحداث Unity، وتنتقل بأرنو إلى سان دوني لاستكشاف أسرار المدينة وما تخفيه سراديبها.',story:['بعد مغادرته باريس، يصل أرنو إلى سان دوني حيث يجد نفسه أمام مهمة جديدة وسط أجواء مختلفة عن شوارع العاصمة.','تقوده رحلته إلى شبكة واسعة من السراديب والمقابر القديمة، وتكشف له أسرارًا مرتبطة بتاريخ ملوك فرنسا.'],highlights:['قصة جديدة تقع بعد نهاية أحداث Assassin’s Creed Unity.','منطقة جديدة للاستكشاف في سان دوني.','مهام جانبية وألغاز وأنشطة إضافية.'],note:'توسعة قصصية مجانية أتاحتها Ubisoft لجميع مالكي Assassin’s Creed Unity في يناير 2015.',    trailerUrl: 'https://www.youtube.com/watch?v=2xETtF_iIms',background:'صدرت في 13 يناير 2015 على بعض المنصات، ووصلت إلى PlayStation 4 في 14 يناير 2015.'},
+  deadkings:{id:'deadkings',title:'الملوك الموتى',enTitle:'Dead Kings',date:'13 يناير 2015',parent:'Assassin’s Creed Unity',parentId:'acunity',image:'https://image.api.playstation.com/cdn/JP0001/CUSA00476_00/xqs8tURB47lbk8VpRucBRriIsAyeawXu.png',characters:'أرنو دوريان، نابليون بونابرت، ماركيز دي ساد',setting:'سان دوني (فرانسياد) • فرنسا • 1794 م',summary:'توسعة قصصية تقع بعد أحداث Unity، وتنتقل بأرنو إلى سان دوني لاستكشاف أسرار المدينة وما تخفيه سراديبها.',story:['بعد مغادرته باريس، يصل أرنو إلى سان دوني حيث يجد نفسه أمام مهمة جديدة وسط أجواء مختلفة عن شوارع العاصمة.','تقوده رحلته إلى شبكة واسعة من السراديب والمقابر القديمة، وتكشف له أسرارًا مرتبطة بتاريخ ملوك فرنسا.'],highlights:['قصة جديدة تقع بعد نهاية أحداث Assassin’s Creed Unity.','منطقة جديدة للاستكشاف في سان دوني.','مهام جانبية وألغاز وأنشطة إضافية.'],note:'توسعة قصصية مجانية أتاحتها Ubisoft لجميع مالكي Assassin’s Creed Unity في يناير 2015.',    trailerUrl: 'https://www.youtube.com/watch?v=2xETtF_iIms',trailerDate: '6 يناير 2015',background:'صدرت في 13 يناير 2015 على بعض المنصات، ووصلت إلى PlayStation 4 في 14 يناير 2015.'},
   secretsrevolution:{id:'secretsrevolution',title:'أسرار الثورة',enTitle:'Secrets of the Revolution',date:'20 يناير 2015',parent:'Assassin’s Creed Unity',parentId:'acunity',image:'https://files.catbox.moe/umsqpn.jpg',characters:'أرنو دوريان',setting:'باريس • الثورة الفرنسية • 1789–1794 م',summary:'حزمة مهام إضافية تضم مغامرات قصيرة لأرنو داخل باريس، وتوسع مجموعة المهمات الجانبية في Unity.',story:['تقدم الحزمة عدة مهمات إضافية تدور في باريس خلال الثورة الفرنسية، وتضيف مواقف وشخصيات جديدة إلى رحلة أرنو.','تُعد هذه المهمات محتوى قصصيًا جانبيًا وليست توسعة مستقلة طويلة مثل Dead Kings، التي صدرت مجانًا لجميع اللاعبين.'],highlights:['ثلاث مهمات إضافية ضمن الحزمة.','أحداث جانبية في باريس الثورية.','تمييزها عن توسعة Dead Kings المجانية.'],note:'حزمة مهمات إضافية مدفوعة؛ أما Dead Kings فليست ضمن هذا الأرشيف لأنها أُتيحت مجانًا.',background:'صدرت في يناير 2015 ضمن حزم المحتوى الإضافي لـ Assassin’s Creed Unity.'},
   runawaytrain:{id:'runawaytrain',title:'القطار الهارب',enTitle:'Runaway Train',date:'22 أكتوبر 2015',parent:'Assassin’s Creed Syndicate',parentId:'acsyn',image:'https://cdn.mobygames.com/63216e5c-ab75-11ed-ba50-02420a000199.webp',characters:'جاكوب وإيفي فري',setting:'لندن • العصر الفيكتوري • 1868 م',summary:'مهمة إضافية قصيرة تدور حول حادثة قطار في لندن، وتضيف مغامرة جانبية إلى أحداث Syndicate.',story:['تضع المهمة التوأمين فري أمام أزمة مرتبطة بقطار خارج السيطرة، في مغامرة منفصلة عن الخط الرئيسي للقصة.','تقدم فصلًا جانبيًا قصيرًا ضمن محتوى Syndicate الإضافي، وكانت مرتبطة بحزم وإصدارات معينة.'],highlights:['مهمة قصصية إضافية قصيرة.','تدور أحداثها حول قطار في لندن.','ارتبطت بمحتوى الموسم الإضافي للعبة.'],note:'مهمة إضافية قصيرة؛ قد يختلف توفرها بحسب الإصدار والمنصة.',background:'ظهرت ضمن المحتوى الإضافي لـ Syndicate في أكتوبر 2015.'},
   longnight:{id:'longnight',title:'ليلة طويلة',enTitle:'A Long Night',date:'25 أكتوبر 2015',parent:'Assassin’s Creed Syndicate',parentId:'acsyn',image:'https://files.catbox.moe/cy5rpk.webp',characters:'جاكوب وإيفي فري',setting:'لندن • العصر الفيكتوري • 1868 م',summary:'مهمة جانبية إضافية لتوأمي فري، تقدم حكاية قصيرة ضمن أحداث لندن في Assassin’s Creed Syndicate.',story:['تضيف المهمة مغامرة جانبية إلى رحلة جاكوب وإيفي في لندن، وتقدم مجموعة أحداث منفصلة عن القصة الرئيسية الأساسية.','تُصنف ضمن المهمات الإضافية القصيرة التي رافقت إطلاق Syndicate ومحتوى الموسم الخاص بها.'],highlights:['مهمة قصة جانبية قصيرة.','توسيع محتوى Syndicate خارج القصة الرئيسية الرئيسية.','توفرها مرتبط ببعض نسخ اللعبة وحزمها.'],note:'مهمة إضافية قصيرة وليست توسعة مستقلة طويلة.',background:'أُدرجت ضمن محتوى Syndicate الإضافي في أكتوبر 2015.'},
   jack:{id:'jack',title:'جاك السفاح',enTitle:'Jack the Ripper',date:'22 ديسمبر 2015',parent:'Assassin’s Creed Syndicate',parentId:'acsyn',image:'https://image.api.playstation.com/cdn/UP0001/CUSA02389_00/x6TaFplYVblzHHk21iN3OgvOkI3T575s.png?w=440',characters:'إيفي فري، جاك السفاح',setting:'وايت تشابل • لندن • 1888 م',summary:'إضافة قصصية تدور بعد أحداث Syndicate، وتضع إيفي فري في مواجهة سلسلة جرائم مرتبطة بشخصية جاك السفاح.',story:['بعد مرور سنوات على أحداث اللعبة الأساسية، تعود إيفي إلى لندن لمواجهة تهديد جديد يزرع الخوف في المدينة.','تتشابك التحقيقات مع ماضي الأخوية، وتصبح مواجهة جاك السفاح اختبارًا لإيفي ولإرث الأخوية في لندن.'],highlights:['قصة جديدة بعد أحداث Syndicate.','التركيز على إيفي فري والتحقيق في جرائم لندن.','منطقة وايت تشابل وأجواء لندن الفيكتورية.'],note:'إضافة قصصية مدفوعة ضمن محتوى Syndicate الإضافي.',background:'صدرت في ديسمبر 2015، وتُعد من أكبر الإضافات القصصية للعبة Syndicate.',
     trailerUrl: 'https://www.youtube.com/watch?v=KvjiYOcyBr4',
+    trailerDate: '15 ديسمبر 2015',
   },
   dreadful:{id:'dreadful',title:'الجرائم المروّعة',enTitle:'The Dreadful Crimes',date:'11 أبريل 2016',parent:'Assassin’s Creed Syndicate',parentId:'acsyn',image:'https://m.media-amazon.com/images/M/MV5BMjQyN2UyMTItNDRiMS00YjMxLTg3YTctYjgyN2Y3MmM0ZWFiXkEyXkFqcGc%40._V1_.jpg',characters:'جاكوب وإيفي فري',setting:'لندن • العصر الفيكتوري • 1868 م',summary:'سلسلة من قضايا التحقيق الجنائي التي تمنح التوأمين فري مهامًا قائمة على جمع الأدلة وربط القرائن.',story:['تصل إلى جاكوب وإيفي قضايا غامضة تتطلب فحص مسارح الأحداث واستجواب الشهود وتحليل الأدلة.','تقدم كل قضية حكاية منفصلة، وتضع مهارات الملاحظة والاستنتاج في مركز التجربة بدلًا من المواجهات المعتادة.'],highlights:['قضايا تحقيق متعددة.','جمع الأدلة واستجواب الشهود.','قصص جانبية داخل لندن الفيكتورية.'],note:'إضافة مدفوعة ذات طابع تحقيقي، وليست توسعة رئيسية طويلة للالقصة الرئيسية.',background:'أُطلقت في أبريل 2016 ضمن محتوى Syndicate الإضافي.',
     trailerUrl: 'https://www.youtube.com/watch?v=E-YYsA_HSpU',
+    trailerDate: '18 سبتمبر 2015',
   },
   maharaja:{id:'maharaja',title:'المهراجا الأخير',enTitle:'The Last Maharaja',date:'1 مارس 2016',parent:'Assassin’s Creed Syndicate',parentId:'acsyn',image:'https://image.api.playstation.com/cdn/EP0001/CUSA02376_00/OC9zUzaL5QcSah837WpavKF4nMR4rEOP.png',characters:'جاكوب وإيفي فري، دوليب سينغ',setting:'لندن • الهند البريطانية • 1868 م',summary:'مجموعة مهمات إضافية تتناول قصة دوليب سينغ وعلاقته بالتاج البريطاني، وتعيد التوأمين إلى صراعات السلطة داخل لندن.',story:['يتعاون جاكوب وإيفي مع دوليب سينغ في سلسلة مهمات تتعلق بمكانته وحقوقه وماضيه.','تتوسع الأحداث في التوترات السياسية والاجتماعية المحيطة به، وتضيف منظورًا جديدًا إلى لندن في Syndicate.'],highlights:['مهمات قصصية إضافية مرتبطة بدوليب سينغ.','توسيع الشخصيات والأحداث الجانبية في Syndicate.','استكشاف جانب من تاريخ الهند البريطانية.'],note:'محتوى قصصي إضافي مرتبط بموسم Syndicate الإضافي.',background:'أُطلقت في مارس 2016، وكانت مرتبطة بمحتوى التذكرة الموسمية للعبة.',
     trailerUrl: 'https://www.youtube.com/watch?v=x8qSEP49CiQ',
+    trailerDate: '1 مارس 2016',
   },
   hiddenones:{id:'hiddenones',title:'الخفِيّون',enTitle:'The Hidden Ones',date:'23 يناير 2018',parent:'Assassin’s Creed Origins',parentId:'acorigins',image:'https://image.api.playstation.com/cdn/EP0001/CUSA05625_00/KCoyHGk1ChbEchVpYyoZ253krAsaIlWtTyhevjeDyege9p3RrpPQM7yY2Di2RZwM.png',characters:'بايك، أمونيت، أفراد الأخوية',setting:'سيناء • مصر • 38 ق.م',summary:'تعود القصة إلى بايك بعد سنوات من تأسيس النواة الأولى للأخوية، حيث يواجه توسع النفوذ الروماني في شبه جزيرة سيناء.',story:['بعد مرور عدة سنوات على أحداث Origins، يصل بايك إلى سيناء لمساعدة الخفيين في مواجهة الوجود الروماني.','تتناول القصة التحديات التي تواجه التنظيم الناشئ، وكيف تتشكل مبادئه وهويته مع اتساع نفوذه.'],highlights:['منطقة سيناء القابلة للاستكشاف.','استكمال رحلة بايك بعد أحداث اللعبة الأساسية.','توسيع تاريخ نشأة الأخوية.'],note:'الإضافة الأولى المدفوعة لـ Origins، وتتابع قصة بايك مباشرة.',background:'صدرت في يناير 2018 ضمن التذكرة الموسمية لـ Assassin’s Creed Origins.',
     trailerUrl: 'https://www.youtube.com/watch?v=YddlOHoFR6Q',
+    trailerDate: '22 يناير 2018',
   },
   pharaohs:{id:'pharaohs',title:'لعنة الفراعنة',enTitle:'The Curse of the Pharaohs',date:'13 مارس 2018',parent:'Assassin’s Creed Origins',parentId:'acorigins',image:'https://image.api.playstation.com/cdn/EP0001/CUSA05625_00/KjIRDQeQBgSTuawPI6xiUGAKnYzGgmHK.png',characters:'بايك، نفرتيتي، إخناتون، توت عنخ آمون',setting:'طيبة ووادي الملوك • مصر القديمة',summary:'رحلة جديدة لبايك إلى طيبة، حيث يحقق في ظواهر غامضة مرتبطة بآثار الفراعنة ومقابرهم.',story:['يسافر بايك إلى طيبة بعد ظهور أحداث غير طبيعية مرتبطة بآثار ومقابر الملوك القدماء.','يقوده التحقيق إلى أسرار تاريخية وأساطير مصرية، ويواجه آثارًا تتجاوز حدود العالم المعروف في اللعبة الأساسية.'],highlights:['استكشاف طيبة ووادي الملوك.','مناطق غامضة مستوحاة من المعتقدات المصرية القديمة.','قصة توسع عالم Origins وشخصية بايك.'],note:'التوسعة الثانية والأكبر لـ Origins، وتركز على الأساطير المصرية القديمة.',background:'صدرت في مارس 2018 كجزء من المحتوى القصصي المدفوع للعبة Origins.',
     trailerUrl: 'https://www.youtube.com/watch?v=oJ2vynFXqgc',
+    trailerDate: '23 فبراير 2018',
   },
   legacy:{id:'legacy',title:'إرث النصل الأول',enTitle:'Legacy of the First Blade',date:'4 ديسمبر 2018 (الحلقة الأولى)',parent:'Assassin’s Creed Odyssey',parentId:'acodyssey',image:'https://image.api.playstation.com/cdn/UP0001/CUSA09311_00/nAZ3tNs7ooX0RhtMAyKxzIMaLzH016bU.png?w=440',characters:'كاساندرا أو أليكسيوس، داريوس',setting:'اليونان القديمة • القرن الخامس ق.م',summary:'ثلاثية قصصية تربط بطل Odyssey بداريوس، الشخصية المرتبطة بتاريخ النصل المخفي، وتكشف امتداد إرثه.',story:['تبدأ الحكاية بظهور داريوس، حامل النصل المخفي، وما يجره حضوره من مطاردات وصراعات جديدة.','تتقدم القصة عبر ثلاث حلقات هي Hunted وShadow Heritage وBloodline، وتتناول العائلة والإرث وبدايات استخدام النصل المخفي.'],highlights:['ثلاث حلقات قصصية.','ظهور داريوس ودوره في تاريخ النصل المخفي.','أحداث تمتد من ديسمبر 2018 إلى مارس 2019.'],note:'توسعة قصصية من ثلاث حلقات ضمن التذكرة الموسمية لـ Odyssey.',background:'بدأت في 4 ديسمبر 2018، ثم صدرت الحلقتان التاليتان في يناير ومارس 2019.',
     trailerUrl: 'https://www.youtube.com/watch?v=1gin-zYEcSk',
+    trailerDate: '27 نوفمبر 2018',
   },
   atlantis:{id:'atlantis',title:'مصير أتلانتس',enTitle:'The Fate of Atlantis',date:'23 أبريل 2019 (الحلقة الأولى)',parent:'Assassin’s Creed Odyssey',parentId:'acodyssey',image:'https://files.catbox.moe/m1fj87.webp',characters:'كاساندرا أو أليكسيوس، ليلى حسن، شخصيات الإيسو',setting:'إليزيوم • العالم السفلي • أتلانتس',summary:'ثلاثية قصصية تستكشف عوالم مرتبطة بالحضارة الأولى، وتكشف المزيد عن الإيسو وعن رحلة ليلى حسن.',story:['تدخل الشخصية الرئيسية في سلسلة تجارب وذكريات تكشف عوالم مرتبطة بالحضارة الأولى، وتبدأ الرحلة في إليزيوم.','تنتقل الأحداث إلى العالم السفلي ثم أتلانتس، حيث تتكشف أسرار جديدة عن الإيسو وعن الإرث الذي يربط الماضي بالحاضر.'],highlights:['ثلاث حلقات: Fields of Elysium وTorment of Hades وJudgment of Atlantis.','عوالم ومناطق جديدة مستوحاة من الأساطير.','توسيع خط ليلى حسن والحضارة الأولى.'],note:'إحدى أكبر التوسعات القصصية في Odyssey، وصدر محتواها على ثلاث حلقات.',background:'بدأ إصدارها في أبريل 2019 واكتملت في يوليو 2019.',
     trailerUrl: 'https://www.youtube.com/watch?v=cULAyCisTEI',
+    trailerDate: '17 أبريل 2019',
   },
   druids:{id:'druids',title:'غضب الكهنة',enTitle:'Wrath of the Druids',date:'13 مايو 2021',parent:'Assassin’s Creed Valhalla',parentId:'acvalhalla',image:'https://files.catbox.moe/wybrbd.webp',characters:'إيفور، باريد ماك إيمون',setting:'أيرلندا • القرن التاسع الميلادي',summary:'تأخذ إيفور إلى أيرلندا للمساعدة في بناء التحالفات، وسط صراع سياسي وغموض يحيط بطائفة أبناء دانو.',story:['تصل إيفور إلى أيرلندا استجابة لنداء من أحد أفراد العائلة، لتجد نفسها وسط صراعات بين الممالك الأيرلندية.','تتشابك مهمة بناء التحالفات مع التحقيق في جماعة أبناء دانو، التي تعمل في الخفاء وتهدد استقرار المنطقة.'],highlights:['استكشاف أيرلندا ومناطقها.','قصة تحالفات سياسية جديدة.','مواجهة جماعة أبناء دانو.'],note:'أول توسعة قصصية مدفوعة لـ Valhalla.',background:'صدرت في مايو 2021 ضمن التذكرة الموسمية لـ Assassin’s Creed Valhalla.',
     trailerUrl: 'https://www.youtube.com/watch?v=vQztW6JFVI4',
+    trailerDate: '11 مايو 2021',
   },
   paris:{id:'paris',title:'حصار باريس',enTitle:'The Siege of Paris',date:'12 أغسطس 2021',parent:'Assassin’s Creed Valhalla',parentId:'acvalhalla',image:'https://files.catbox.moe/kbx7ez.jpg',characters:'إيفور، سيغفريد، تشارلز البدين',setting:'فرنسا • باريس • 885–886 م',summary:'تشارك إيفور في القصة الرئيسية إلى مملكة الفرنجة، حيث تتصاعد التوترات حول حصار باريس ومستقبل المنطقة.',story:['تغادر إيفور إنجلترا إلى مملكة الفرنجة بعد تلقي دعوة للمشاركة في أحداث تتعلق بمستقبلها السياسي.','تتجه القصة إلى باريس المحاصرة، حيث تتقاطع مصالح القادة المحليين مع أهداف إيفور وحلفائها.'],highlights:['استكشاف منطقة الفرنجة وباريس.','قصة سياسية وعسكرية مستقلة نسبيًا.','إضافة خيارات وطرق متعددة للتعامل مع المهمات.'],note:'التوسعة الثانية ضمن التذكرة الموسمية لـ Valhalla.',background:'صدرت في أغسطس 2021، بعد Wrath of the Druids.',
     trailerUrl: 'https://www.youtube.com/watch?v=fB6gTIu_xhU',
+    trailerDate: '11 أغسطس 2021',
   },
   ragnarok:{id:'ragnarok',title:'فجر راغناروك',enTitle:'Dawn of Ragnarök',date:'10 مارس 2022',parent:'Assassin’s Creed Valhalla',parentId:'acvalhalla',image:'https://srv.keydomgames.com/uploads/assassin_s_creed_valhalla_dawn_of_ragnarok_pc_game_ubisoft_connect_europe_cover_42d67bef7b.jpg',characters:'أودين / هافي، بالدر، سورت',setting:'سفارتالفهايم • العالم الإسكندنافي الأسطوري',summary:'توسعة ضخمة تضع أودين في رحلة لإنقاذ ابنه بالدر ومواجهة سورت وقوى العمالقة في عالم الأقزام.',story:['يعود أودين إلى عالم الأساطير بعد أسر ابنه بالدر، ويبدأ رحلة عبر سفارتالفهايم بحثًا عن وسيلة لإنقاذه.','تتوسع المواجهة مع سورت وقوى موسبلهايم، وتقدم القصة فصلًا أسطوريًا مستقلًا داخل عالم Valhalla.'],highlights:['عالم جديد واسع هو سفارتالفهايم.','قصة تتمحور حول أودين وبالدر.','قدرات جديدة مرتبطة بقفاز هوجر.'],note:'توسعة مدفوعة مستقلة عن التذكرة الموسمية الأصلية للعبة.',background:'صدرت في مارس 2022 باعتبارها توسعة مستقلة كبيرة لـ Valhalla.',
     trailerUrl: 'https://www.youtube.com/watch?v=YMI2LSMeNe8',
+    trailerDate: '13 ديسمبر 2021',
   },
   claws:{id:'claws',title:'مخالب أواجي',enTitle:'Claws of Awaji',date:'16 سبتمبر 2025',parent:'Assassin’s Creed Shadows',parentId:'acshadows',image:'https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/5LPbaRbl2f9kfdjYDmmz8S/be2dd4e2c1b3d2a51d9378ca59509465/ACSH_Homepage_Promo1_mobile__1_.jpg',characters:'ناوي، ياسوكي',setting:'جزيرة أواجي • اليابان الإقطاعية',summary:'توسعة قصصية تواصل رحلة ناوي وياسوكي إلى جزيرة أواجي، وتضيف منطقة جديدة وأحداثًا تتصل بمسار الشخصيتين.',story:['تتجه ناوي وياسوكي إلى جزيرة أواجي بعد أحداث القصة الأساسية، حيث ينتظرهما تهديد جديد وأسرار مرتبطة بالجزيرة.','تقدم التوسعة سلسلة مهمات وشخصيات وأحداثًا جديدة، وتواصل مسار البطلين في اليابان الإقطاعية.'],highlights:['منطقة جديدة قابلة للاستكشاف.','قصة إضافية لناوي وياسوكي.','محتوى لعب ومعدات وقدرات جديدة.'],note:'أول توسعة قصصية مدفوعة لـ Shadows، مع اختلاف توفرها حسب النسخة والمنصة.',background:'صدرت في 16 سبتمبر 2025، وكانت متاحة ضمن بعض الإصدارات المميزة أو كإضافة منفصلة.',
     trailerUrl: 'https://www.youtube.com/watch?v=Y5vIgUaPWZU',
+    trailerDate: '16 سبتمبر 2025',
   },
   valleyofmemory:{id:'valleyofmemory',title:'وادي الذكريات',enTitle:'Valley of Memory',date:'18 نوفمبر 2025',parent:'Assassin’s Creed Mirage',parentId:'acmirage',image:'https://static.wixstatic.com/media/06e6c8_68c9953dbce4402991594593e04f364c~mv2.jpg/v1/fill/w_3840%2Ch_2161%2Cal_c%2Cq_90/VOM_IconicImage_3840x2160_Logo_Final%20%281%29.jpg',characters:'باسم بن إسحاق، والد باسم، ديرفيس',setting:'العُلا • شبه الجزيرة العربية • القرن التاسع الميلادي',summary:'توسعة قصصية مجانية توسّع رحلة باسم، وتقوده إلى وادي العُلا بحثًا عن حقيقة تتعلق بوالده المفقود.',story:['تبدأ الحكاية عندما يسمع باسم إشارات إلى احتمال أن والده الذي فقده منذ زمن لا يزال على قيد الحياة، فينطلق للتحقق من الأمر.','تأخذه الرحلة إلى العُلا، حيث يستكشف منطقة جديدة ويواجه تهديدًا يهدد سلام الوادي وسكانه.'],highlights:['منطقة جديدة واسعة مستوحاة من العُلا التاريخية.','أكثر من ست ساعات من المحتوى القصصي والأنشطة.','تقع أحداثها قبل خاتمة القصة الرئيسية لـ Mirage.'],note:'توسعة قصصية وتحديث مجاني لجميع مالكي Assassin’s Creed Mirage، وليست محتوى مدفوعًا منفصلًا.',background:'أُطلقت عالميًا في 18 نوفمبر 2025.',
     trailerUrl: 'https://www.youtube.com/watch?v=Hy7vtfgppWU',
+    trailerDate: '5 نوفمبر 2025',
   }
 };
 const dlcOrder = Object.keys(dlcData);
@@ -5153,6 +5203,7 @@ document.addEventListener('keydown', (e) => {
     setupFeaturedMarquee('featured-dlcs-grid','all-dlcs-grid',window.renderAllDLCsGrid);
     setupFeaturedMarquee('featured-novels-grid','all-novels-grid',window.renderAllNovelsGrid);
     setupFeaturedMarquee('featured-comics-grid','all-comics-grid',window.renderAllComics);
+    setupFeaturedMarquee('featured-screen-grid','all-screen-grid',window.renderAllScreenAdaptationsGrid);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();
@@ -5389,7 +5440,7 @@ html.jackdaw-modal-open body{position:relative}
   const setPaused=value=>{
     paused=value;
     lastTime=0;
-    button.textContent=paused?'▶':'Ⅱ';
+    button.innerHTML=paused?'<svg class="topline-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>':'<svg class="topline-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
     button.setAttribute('aria-label',paused?'استئناف الشريط':'إيقاف الشريط');
     button.title=paused?'استئناف الشريط':'إيقاف الشريط';
   };
@@ -5452,8 +5503,6 @@ html.jackdaw-modal-open body{position:relative}
 @media(max-width:850px){.jackdaw-article-layout{grid-template-columns:minmax(0,1fr) 290px;gap:16px}.jackdaw-read-also{padding:16px 13px}.jackdaw-read-also-item img{width:88px;height:68px;flex-basis:88px}}
 @media(max-width:680px){.jackdaw-article-layout{grid-template-columns:1fr;gap:25px}.jackdaw-read-also{position:static!important;top:auto!important;margin-top:8px;transform:none!important;padding:17px 14px;border-radius:13px}.jackdaw-read-also-title{font-size:16px;margin-bottom:13px}.jackdaw-read-also-list{gap:10px}.jackdaw-read-also-item{min-height:70px}.jackdaw-read-also-item img{width:100px;height:70px;flex-basis:100px}.jackdaw-read-also-copy strong{font-size:11px}}
 </style>
-
-
 <script id="jackdaw-read-also-navigation">
 (function(){
   const pages={nothing:document.getElementById('jackdaw-article-nothing-is-true'),ring:document.getElementById('jackdaw-article-ring-finger'),'apple-eden':document.getElementById('jackdaw-article-apple-of-eden')};
@@ -5564,14 +5613,13 @@ html.jackdaw-modal-open body{position:relative}
 </div>
 </div>
 <section aria-label="كاتب المراجعة" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبية" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<img alt="صورة محمد عبدالقادرة" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
 <span class="jackdaw-article-author-label">كاتب المراجعة</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله، ويقدم مراجعات وتحليلات عن ألعاب السلسلة وتجاربها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
@@ -5664,14 +5712,13 @@ html.jackdaw-modal-open body{position:relative}
 </div>
 </div>
 <section aria-label="كاتب المراجعة" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبية" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<img alt="صورة محمد عبدالقادرة" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
 <span class="jackdaw-article-author-label">كاتب المراجعة</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله، ويقدم مراجعات وتحليلات عن ألعاب السلسلة وتجاربها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
@@ -5751,14 +5798,13 @@ html.jackdaw-modal-open body{position:relative}
 <div aria-label="وسوم المراجعة" class="jackdaw-article-tags"><span class="jackdaw-article-tag">#AssassinsCreedIII</span><span class="jackdaw-article-tag">#ConnorKenway</span><span class="jackdaw-article-tag">#DesmondMiles</span><span class="jackdaw-article-tag">#مراجعات_الألعاب</span><span class="jackdaw-article-tag">#Ubisoft</span><span class="jackdaw-article-tag">#الثورة_الأمريكية</span></div>
 </div>
 <section aria-label="كاتب المراجعة" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبية" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<img alt="صورة محمد عبدالقادرة" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
 <span class="jackdaw-article-author-label">كاتب المراجعة</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله، ويقدم مراجعات وتحليلات عن ألعاب السلسلة وتجاربها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
@@ -5938,53 +5984,103 @@ prev?.addEventListener('click',()=>{if(index>0){index--;render();}});
 next?.addEventListener('click',()=>{const total=isMobile()?(mobilePages.length):(desktopPages.length);if(index<total-1){index++;render();}});
 window.addEventListener('resize',()=>{const now=isMobile();if(now!==lastMobile){lastMobile=now;index=0;render();}},{passive:true});
 render();
-})();</script><section aria-hidden="true" aria-labelledby="jackdaw-news-black-flag-title" class="jackdaw-article-detail" id="jackdaw-news-black-flag">
+})();</script><section aria-hidden="true" aria-labelledby="jackdaw-news-jade-title" class="jackdaw-article-detail" id="jackdaw-news-jade">
 <div class="jackdaw-article-detail-inner">
 <div class="jackdaw-article-layout">
 <main class="jackdaw-article-main">
-<button class="jackdaw-article-back" data-close-news="black-flag" type="button">→ العودة إلى الأخبار</button>
-<div class="jackdaw-ac2-review-hero-wrap"><img alt="لقطة من عالم Assassin’s Creed IV Black Flag وأجواء الكاريبي" class="jackdaw-article-detail-hero" loading="eager" src="https://files.catbox.moe/6seic3.webp"/></div>
-<div class="jackdaw-article-detail-date">منذ 3 ساعات · أخبار وتحليلات</div>
-<h1 id="jackdaw-news-black-flag-title">عودة إلى الكاريبي؟ عالم Black Flag يترقب فصلاً جديداً</h1>
-<div class="jackdaw-article-detail-body jackdaw-ac2-review-body"><h2>مقدمة</h2><p>لا تزال Assassin’s Creed IV: Black Flag واحدة من أكثر مغامرات السلسلة حضورًا في ذاكرة اللاعبين. والسبب لا يرتبط بالبحر والسفن فقط؛ بل بعالم مفتوح منح الإحساس بالحرية مساحة كبيرة، وبشخصية إدوارد كينواي التي بدأت رحلتها بدافع المكسب قبل أن تتغير نظرتها إلى العالم من حولها.</p><img alt="لقطة من عالم Assassin’s Creed IV Black Flag وأجواء الكاريبي" class="jackdaw-review-gameplay" decoding="async" loading="lazy" src="https://files.catbox.moe/6seic3.webp"/><span class="jackdaw-review-caption">صورة مرتبطة بموضوع الخبر من عالم Assassin’s Creed.</span><h2>لماذا لا يزال Black Flag حاضرًا؟</h2><p>قدمت اللعبة مزيجًا مميزًا من الاستكشاف البحري والجزر والمدن الساحلية، وجعلت السفينة Jackdaw امتدادًا لشخصية اللاعب. بين البحث عن الكنوز ومواجهة الأخطار واكتشاف الحكايات الصغيرة، أصبح الكاريبي مساحة يتذكرها اللاعبون باعتبارها عالمًا حيًا لا مجرد خريطة للانتقال بين المهمات.</p><h2>ما الذي ينتظره الجمهور من أي عودة؟</h2><p>أكثر ما يتكرر في نقاشات المجتمع هو الحفاظ على روح المغامرة والاستكشاف، مع تطوير عناصر العالم والأنشطة البحرية وتقديم تجربة أكثر سلاسة. كما يتطلع اللاعبون إلى رؤية إدوارد والعالم المحيط به بصورة تحترم العمل الأصلي، بدل الاكتفاء بإعادة تقديمه دون إضافات ذات معنى.</p><h2>هل هناك فصل جديد مؤكد؟</h2><p>من المهم التمييز بين الحماس والتوقعات وبين الإعلان الرسمي. الاهتمام المتجدد بعالم Black Flag لا يعني وحده أن كل التفاصيل المتداولة أصبحت حقائق مؤكدة. لذلك نتعامل مع الحديث عن عودة الكاريبي بوصفه موضوعًا يثير اهتمام المجتمع، وننتظر أي معلومات موثوقة قبل الجزم بطبيعة المشروع أو موعده.</p><h2>لماذا تظل التجربة مميزة؟</h2><p>لأنها جمعت بين رحلة شخصية لها بداية وتحول واضحين، وبين عالم يشجعك على الابتعاد عن الطريق الرئيسي. وحتى بعد سنوات، ما زالت أجواء البحر والموسيقى والطاقم والرحلات الجانبية تمنح اللعبة هوية يصعب الخلط بينها وبين أي جزء آخر.</p><h2>الخلاصة</h2><p>سواء شهدنا عودة جديدة إلى الكاريبي أم لا، يظل Black Flag مثالًا على قدرة Assassin’s Creed على بناء عالم يرغب اللاعب في العودة إليه. والسؤال الأهم ليس فقط متى نعود، بل كيف يمكن لأي تجربة جديدة أن تحافظ على الروح التي جعلت الرحلة الأصلية محبوبة.</p><div class="jackdaw-article-tags">#AssassinsCreed #TheJackdawTales #أخبار_الأساسنز</div></div>
-<section aria-label="كاتب المراجعة" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبية" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<button class="jackdaw-article-back" data-close-news="jade" type="button">→ العودة إلى الأخبار</button>
+<div class="jackdaw-ac2-review-hero-wrap"><img alt="مشهد رسمي من Assassin’s Creed Jade عند سور الصين العظيم" class="jackdaw-article-detail-hero" decoding="async" loading="eager" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/2uOmSBPLoSNaoy1a8NBdvF/3e2de1ca52c5cf25d0882de32e2a3469/Greatwall.jpg"/></div>
+<div class="jackdaw-article-detail-date">19 نوفمبر 2026 · أخبار وتحليلات</div>
+<h1 id="jackdaw-news-jade-title">Assassin’s Creed Jade ما زالت قيد التطوير رغم غياب الأخبار</h1>
+<div class="jackdaw-article-detail-body jackdaw-ac2-review-body">
+<h2>بعد فترة طويلة من الصمت… هل توقفت Jade؟</h2>
+<p>لفترة طويلة، غابت <strong>Assassin’s Creed Jade</strong> عن واجهة الأخبار، ولم يحصل اللاعبون على تحديثات واضحة بشأن مصير لعبة الهواتف التي تأخذ أحداثها إلى الصين القديمة. ومع طول فترة الانتظار، عاد السؤال يتكرر داخل مجتمع السلسلة: هل ما زال المشروع قائمًا، أم دخل طي النسيان؟</p>
+<p>الإجابة الأحدث جاءت من يوبيسوفت نفسها؛ إذ أشار المدير المالي للشركة، فريديريك دوجيه، إلى Assassin’s Creed Jade خلال مكالمة نتائج الشركة في نوفمبر 2026، مؤكدًا أنها ما زالت ضمن الفرص والمشروعات المرتبطة بسوق الألعاب المحمولة على المدى المتوسط والطويل. وبذلك، لا يوجد ما يؤكد إلغاء اللعبة أو إيقاف تطويرها.</p>
+<h2>ماذا قالت يوبيسوفت تحديدًا؟</h2>
+<p>بحسب ما نُقل عن تصريحات المدير المالي، ما زالت الألعاب المحمولة تمثل فرصة للشركة على المدى المتوسط والطويل، وذكر Jade مثالًا على ذلك. وفي الوقت نفسه، أوضح أن تركيز يوبيسوفت الأساسي حاليًا ينصب على الفرص الأكبر لألعاب الحاسب والمنصات المنزلية، مع اهتمام خاص بنمو سوق الحاسب.</p>
+<p>هذا التصريح يؤكد استمرار وجود Jade ضمن خطط الشركة، لكنه لا يعني أن اللعبة اقتربت من الإصدار، ولا يكشف عن مرحلة التطوير الحالية أو موعد طرحها.</p>
+<h2>ما الذي نعرفه عن عالم Assassin’s Creed Jade؟</h2>
+<p>تدور أحداث اللعبة في الصين خلال القرن الثالث قبل الميلاد، في فترة توحيد البلاد تحت حكم أسرة تشين. وقد قُدّمت باعتبارها تجربة عالم مفتوح مخصصة للأجهزة المحمولة، تجمع عناصر مألوفة من السلسلة مثل التخفي والاغتيالات والباركور والقتال، مع إمكانية تخصيص مظهر الشخصية التي يلعب بها المستخدم.</p>
+<p>وكانت يوبيسوفت قد تحدثت عن المشروع رسميًا في تحديثها الخاص بمستقبل السلسلة في مارس 2026، وذكرته ضمن عدة مشروعات ما زالت في مراحل تطوير مختلفة. ثم جاء تصريح نوفمبر ليعيد تأكيد أن اللعبة لم تختفِ من خطط الشركة.</p>
+<h2>هل اقترب موعد الإصدار؟</h2>
+<p>حتى الآن، لا يوجد موعد إصدار رسمي معلن، ولم يصاحب التصريح الأخير عرض جديد أو تفاصيل إضافية عن أسلوب اللعب أو موعد الاختبارات القادمة. لذلك من الأفضل التعامل مع الخبر باعتباره تأكيدًا لاستمرار المشروع فقط، وليس إعلانًا عن قرب صدوره.</p>
+<p>كما أن وصف اللعبة بأنها فرصة متوسطة أو طويلة الأجل في سوق الهواتف يشير إلى أن الانتظار قد يستمر، خصوصًا مع تركيز الشركة الحالي على ألعاب الحاسب والمنصات المنزلية.</p>
+<h2>الخلاصة</h2>
+<p>بعد شهور من الهدوء، أصبح لدينا تأكيد جديد بأن <strong>Assassin’s Creed Jade لم تُلغَ وما زالت قيد التطوير</strong>. الخبر مطمئن لمحبي فكرة استكشاف الصين القديمة داخل عالم Assassin’s Creed، لكنه لا يغيّر حقيقة أننا ما زلنا ننتظر معلومات عملية عن تقدم المشروع أو موعد إصداره. وحتى تعلن يوبيسوفت تفاصيل جديدة، تظل Jade لعبة قادمة بلا نافذة إطلاق مؤكدة.</p>
+<div class="jackdaw-article-tags"><span class="jackdaw-article-tag">#AssassinsCreedJade</span><span class="jackdaw-article-tag">#Ubisoft</span><span class="jackdaw-article-tag">#أخبار_الأساسنز</span><span class="jackdaw-article-tag">#TheJackdawTales</span></div>
+</div>
+<section aria-label="كاتب الخبر" class="jackdaw-article-author">
+<img alt="صورة محمد عبدالقادر" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
-<span class="jackdaw-article-author-label">إعداد وتحرير الخبر</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله، ويقدم مراجعات وتحليلات عن ألعاب السلسلة وتجاربها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<span class="jackdaw-article-author-label">كاتب الخبر</span>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
 </main>
-<aside aria-label="أخبار أخرى" class="jackdaw-read-also"><h2 class="jackdaw-read-also-title">اقرأ أيضًا</h2><div class="jackdaw-read-also-list"><a class="jackdaw-read-also-item" data-related-news="new-project" href="#jackdaw-news-new-project"><img alt="مشروع جديد يثير حماس مجتمع أساسنز كريد" loading="lazy" src="https://files.catbox.moe/kxc9ze.jpg"/><span class="jackdaw-read-also-copy"><strong>مشروع جديد يثير حماس مجتمع أساسنز كريد</strong><small>أخبار وتحليلات</small></span></a><a class="jackdaw-read-also-item" data-related-news="expanded-universe" href="#jackdaw-news-expanded-universe"><img alt="تفاصيل من عالم الأساسنز خارج ألعاب الفيديو" loading="lazy" src="https://files.catbox.moe/0uv01j.jpg"/><span class="jackdaw-read-also-copy"><strong>تفاصيل من عالم الأساسنز خارج ألعاب الفيديو</strong><small>عالم السلسلة</small></span></a></div></aside></div>
+<aside aria-label="أخبار أخرى" class="jackdaw-read-also"><h2 class="jackdaw-read-also-title">اقرأ أيضًا</h2><div class="jackdaw-read-also-list"><a class="jackdaw-read-also-item" data-related-news="new-project" href="#jackdaw-news-new-project"><img alt="مشروع جديد يثير حماس مجتمع أساسنز كريد" loading="lazy" src="https://files.catbox.moe/kxc9ze.jpg"/><span class="jackdaw-read-also-copy"><strong>مشروع جديد يثير حماس مجتمع أساسنز كريد</strong><small>أخبار وتحليلات</small></span></a><a class="jackdaw-read-also-item" data-related-news="expanded-universe" href="#jackdaw-news-expanded-universe"><img alt="تفاصيل من عالم الأساسنز خارج ألعاب الفيديو" loading="lazy" src="https://files.catbox.moe/0uv01j.jpg"/><span class="jackdaw-read-also-copy"><strong>تفاصيل من عالم الأساسنز خارج ألعاب الفيديو</strong><small>عالم السلسلة</small></span></a></div></aside>
+</div>
 </div>
 </section><section aria-hidden="true" aria-labelledby="jackdaw-news-new-project-title" class="jackdaw-article-detail" id="jackdaw-news-new-project">
 <div class="jackdaw-article-detail-inner">
 <div class="jackdaw-article-layout">
 <main class="jackdaw-article-main">
 <button class="jackdaw-article-back" data-close-news="new-project" type="button">→ العودة إلى الأخبار</button>
-<div class="jackdaw-ac2-review-hero-wrap"><img alt="صورة مرتبطة بمشروعات Assassin’s Creed القادمة" class="jackdaw-article-detail-hero" loading="eager" src="https://files.catbox.moe/kxc9ze.jpg"/></div>
-<div class="jackdaw-article-detail-date">منذ يوم واحد · أخبار وتحليلات</div>
-<h1 id="jackdaw-news-new-project-title">مشروع جديد يثير حماس مجتمع أساسنز كريد</h1>
-<div class="jackdaw-article-detail-body jackdaw-ac2-review-body"><h2>مقدمة</h2><p>كلما ظهرت إشارات أو نقاشات حول تجربة جديدة في عالم Assassin’s Creed، يبدأ مجتمع السلسلة في طرح الأسئلة المعتادة: أين ستدور الأحداث؟ من سيكون البطل؟ وما الفكرة التي يمكن أن تضيف شيئًا مختلفًا إلى عالم الأساسنز؟ هذا الترقب يعكس اتساع السلسلة وتنوع الفترات التاريخية التي استكشفتها.</p><img alt="صورة مرتبطة بمشروعات Assassin’s Creed القادمة" class="jackdaw-review-gameplay" decoding="async" loading="lazy" src="https://files.catbox.moe/kxc9ze.jpg"/><span class="jackdaw-review-caption">صورة مرتبطة بموضوع الخبر من عالم Assassin’s Creed.</span><h2>ما الذي يجعل أي مشروع جديد مثيرًا للاهتمام؟</h2><p>لا يتعلق الأمر باسم اللعبة وحده، بل بالهوية التي سيختارها الفريق. فالسلسلة نجحت في التنقل بين المدن التاريخية والعوالم الطبيعية والفترات الزمنية المختلفة، وأصبح الجمهور ينتظر من كل تجربة أن تقدم زاوية جديدة للصراع بين الأساسنز والتمبلرز.</p><h2>أهم ما ينتظره اللاعبون</h2><p>يرغب كثير من المتابعين في عالم غني بالتفاصيل، وشخصيات لها دوافع واضحة، وقصة توازن بين الأحداث التاريخية وخط السلسلة الأساسي. كما يظل تطوير أسلوب التسلل والاستكشاف والحركة من العناصر التي يتمنى الجمهور أن تشهد تقدمًا ملموسًا.</p><h2>التوقعات ليست إعلانًا رسميًا</h2><p>تنتشر أحيانًا تصورات وتكهنات حول مواقع الأحداث أو الشخصيات أو حجم المشروعات المقبلة. لكن لا ينبغي التعامل مع كل تداول على أنه تأكيد. سنفصل دائمًا بين المعلومات المعلنة رسميًا وبين التحليلات والتوقعات، حتى تظل الصورة واضحة للقارئ.</p><h2>كيف يمكن أن تحافظ السلسلة على هويتها؟</h2><p>التجديد لا يعني التخلي عن العناصر التي صنعت هوية Assassin’s Creed. أفضل اتجاه هو الجمع بين أفكار جديدة وشعور مألوف بالاستكشاف والتخفي، مع قصة تجعل الصراع الفكري بين الطرفين حاضرًا في قرارات الشخصيات وليس مجرد خلفية للأحداث.</p><h2>الخلاصة</h2><p>في النهاية، حماس المجتمع لأي مشروع جديد مفهوم، لكن قيمة التجربة ستتحدد بما تقدمه فعلًا عند الكشف عنها. وحتى ذلك الحين، تبقى الأسئلة والنقاشات جزءًا من متعة انتظار الفصل التالي.</p><div class="jackdaw-article-tags">#AssassinsCreed #TheJackdawTales #أخبار_الأساسنز</div></div>
-<section aria-label="كاتب المراجعة" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبية" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<div class="jackdaw-ac2-review-hero-wrap">
+<img alt="صورة رسمية من كواليس مسلسل Assassin’s Creed من نتفلكس" class="jackdaw-article-detail-hero" decoding="async" loading="eager" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1xZ8QNw5RTf7kcmw5c8g6u/097f5ce72c472f1c39222713e679cdc6/-AC_Franchise-_Fall_2026_Update_article-image1.png"/>
+</div>
+<div class="jackdaw-article-detail-date">10 نوفمبر 2026 · أخبار وتحليلات</div>
+<h1 id="jackdaw-news-new-project-title">مسلسل Assassin’s Creed من نتفلكس ينهي التصوير ويقترب من مرحلة ما بعد الإنتاج</h1>
+<div class="jackdaw-article-detail-body jackdaw-ac2-review-body">
+<h2>من إعلان الشراكة إلى مسلسل قيد الإنتاج</h2>
+<p>بعد انتظار امتد لسنوات منذ إعلان التعاون بين <strong>Netflix</strong> و<strong>Ubisoft</strong> في أكتوبر 2020، أصبح مسلسل <strong>Assassin’s Creed</strong> الحي أقرب إلى الظهور على الشاشة. المشروع هو أول مسلسل ضمن اتفاق الشراكة الذي يستهدف تقديم أعمال مقتبسة من عالم السلسلة، بعد أن حصل رسميًا على الضوء الأخضر للإنتاج في يوليو 2025.</p>
+<p>المسلسل من ابتكار وإشراف <strong>روبرتو باتينو</strong> و<strong>ديفيد وينر</strong>، اللذين يتوليان أيضًا مهام الإنتاج التنفيذي. وتعمل Ubisoft Film &amp; Television مع نتفلكس على تقديم حكاية أصلية داخل عالم الأساسنز، بدلًا من إعادة سرد قصة لعبة بعينها.</p>
+<h2>روما القديمة… والعودة إلى عام 64 ميلاديًا</h2>
+<p>تدور أحداث المسلسل في قلب الإمبراطورية الرومانية، وتحديدًا عام <strong>64 ميلاديًا</strong>، في فترة تاريخية تسبق الحريق الكبير الذي ارتبط باسم روما. وتدور الفكرة المحورية حول الحرب السرية بين جماعتين؛ جماعة تسعى إلى تشكيل مستقبل البشرية عبر السيطرة والتلاعب، وأخرى تقاتل للحفاظ على حرية الإرادة. وهي صيغة تضع الصراع المعروف بين فرسان الهيكل وجماعة الأساسنز في قلب الحكاية.</p>
+<p>اختيار روما يمنح المسلسل مساحة لاستكشاف فترة تاريخية لم تكن محورًا رئيسيًا لأي لعبة أساسية من السلسلة حتى الآن. كما أن القصة ليست اقتباسًا مباشرًا من جزء محدد، بل مغامرة جديدة داخل الإطار العام لعالم Assassin’s Creed، مع الحفاظ على موضوعاته الأساسية المتعلقة بالهوية والقدر والسلطة والحرية.</p>
+<h2>التصوير انتهى… والمسلسل في مرحلة ما بعد الإنتاج</h2>
+<p>بدأ التصوير في إيطاليا خلال مارس 2026، وكانت استوديوهات <strong>Cinecittà</strong> في روما من المواقع الرئيسية للعمل. وبحسب التقارير المنشورة في نوفمبر، انتهى التصوير وانتقل المشروع إلى مرحلة ما بعد الإنتاج، بعد تنفيذ مشاهد في مواقع إيطالية وأماكن أخرى ضمن خطة التصوير.</p>
+<p>وكانت يوبيسوفت قد أشارت في تحديثها الرسمي الصادر في أكتوبر 2026 إلى أن إنتاج المسلسل في روما يقترب من الاكتمال، كما زار جان جيدون، رئيس محتوى السلسلة، موقع التصوير والتقى بفريق العمل واطّلع على النصوص. هذه الزيارة تعكس متابعة Ubisoft للعمل عن قرب، خصوصًا أن المسلسل يقدم قصة جديدة يفترض أن تنتمي إلى روح السلسلة وعالمها.</p>
+<h2>طاقم التمثيل وفريق العمل</h2>
+<p>يضم طاقم المسلسل أسماء من بينها <strong>توبي والاس، لولا بيتيكرو، زاكاري هارت، لورا ماركوس، تانزين كراوفورد، نبـهان رضوان، وكلاس بانغ</strong>، إلى جانب أدوار متكررة يشارك فيها <strong>نومي راباس، رمزي بيديا، شون هاريس، وكورادو إنفرنيتزي</strong>. كما انضم إلى العمل عدد من الممثلين في أدوار متكررة، من بينهم ساندرا غولدبرغ-كامب ويوسف كركور وميرين ماك ولويس مكارتني.</p>
+<p>وعلى الجانب الموسيقي، انضمت المؤلفة الموسيقية <strong>هانا بيل</strong> لتلحين موسيقى المسلسل. ويقود باتينو ووينر الرؤية الإبداعية، بينما يشارك عدد من المنتجين التنفيذيين من نتفلكس ويوبيسوفت في الإشراف على المشروع.</p>
+<h2>هل تم تحديد موعد العرض؟</h2>
+<p>حتى الآن، لم تعلن نتفلكس عن موعد رسمي لعرض مسلسل Assassin’s Creed، كما لم تكشف عن عدد الحلقات أو تفاصيل الشخصيات التي سيجسدها الممثلون. ورغم أن انتهاء التصوير يعني انتقال العمل إلى مرحلة متقدمة، فإن ذلك لا يمثل إعلانًا عن موعد الإصدار. لذلك لا ينبغي التعامل مع أي توقعات بخصوص سنة العرض باعتبارها موعدًا مؤكدًا.</p>
+<h2>ماذا يعني ذلك لمحبي السلسلة؟</h2>
+<p>المسلسل يمثل خطوة مهمة في نقل Assassin’s Creed إلى الدراما الحية، خصوصًا أنه أول مشروع تلفزيوني ضمن شراكة نتفلكس ويوبيسوفت. والتحدي الأساسي سيكون في تقديم قصة مستقلة وممتعة للمشاهد الجديد، وفي الوقت نفسه تحترم الأساطير والصراع والأجواء التاريخية التي يعرفها جمهور الألعاب.</p>
+<h2>الخلاصة</h2>
+<p>بعد سنوات من التطوير، أصبح مسلسل <strong>Assassin’s Creed</strong> أقرب إلى الاكتمال بعد انتهاء التصوير وانتقاله إلى ما بعد الإنتاج. روما عام 64 ميلاديًا ستكون خلفية الحكاية، والصراع بين الأساسنز والتمبلرز سيظل في قلبها، لكن موعد العرض لا يزال غير معلن. الآن يبقى انتظار أول عرض رسمي يكشف كيف ستتحول أجواء السلسلة إلى تجربة تلفزيونية حية.</p>
+<div class="jackdaw-article-tags">
+<span class="jackdaw-article-tag">#AssassinsCreed</span>
+<span class="jackdaw-article-tag">#Netflix</span>
+<span class="jackdaw-article-tag">#Ubisoft</span>
+<span class="jackdaw-article-tag">#أخبار_الأساسنز</span>
+<span class="jackdaw-article-tag">#TheJackdawTales</span>
+</div>
+</div>
+<section aria-label="كاتب الخبر" class="jackdaw-article-author">
+<img alt="صورة محمد عبدالقادر" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
-<span class="jackdaw-article-author-label">إعداد وتحرير الخبر</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله، ويقدم مراجعات وتحليلات عن ألعاب السلسلة وتجاربها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<span class="jackdaw-article-author-label">كاتب الخبر</span>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
 </main>
-<aside aria-label="أخبار أخرى" class="jackdaw-read-also"><h2 class="jackdaw-read-also-title">اقرأ أيضًا</h2><div class="jackdaw-read-also-list"><a class="jackdaw-read-also-item" data-related-news="black-flag" href="#jackdaw-news-black-flag"><img alt="عودة إلى الكاريبي؟ عالم Black Flag يترقب فصلاً جديداً" loading="lazy" src="https://files.catbox.moe/6seic3.webp"/><span class="jackdaw-read-also-copy"><strong>عودة إلى الكاريبي؟ عالم Black Flag يترقب فصلاً جديداً</strong><small>أخبار وتحليلات</small></span></a><a class="jackdaw-read-also-item" data-related-news="expanded-universe" href="#jackdaw-news-expanded-universe"><img alt="تفاصيل من عالم الأساسنز خارج ألعاب الفيديو" loading="lazy" src="https://files.catbox.moe/0uv01j.jpg"/><span class="jackdaw-read-also-copy"><strong>تفاصيل من عالم الأساسنز خارج ألعاب الفيديو</strong><small>عالم السلسلة</small></span></a></div></aside></div>
+<aside aria-label="أخبار أخرى" class="jackdaw-read-also">
+<h2 class="jackdaw-read-also-title">اقرأ أيضًا</h2>
+<div class="jackdaw-read-also-list">
+<a class="jackdaw-read-also-item" data-related-news="new-project" href="#jackdaw-news-new-project"><img alt="مسلسل Assassin’s Creed من نتفلكس" loading="lazy" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1xZ8QNw5RTf7kcmw5c8g6u/097f5ce72c472f1c39222713e679cdc6/-AC_Franchise-_Fall_2026_Update_article-image1.png"/><span class="jackdaw-read-also-copy"><strong>مسلسل Assassin’s Creed من نتفلكس ينهي التصوير ويقترب من مرحلة ما بعد الإنتاج</strong><small>أخبار وتحليلات</small></span></a>
+<a class="jackdaw-read-also-item" data-related-news="expanded-universe" href="#jackdaw-news-expanded-universe"><img alt="تفاصيل من عالم الأساسنز خارج ألعاب الفيديو" loading="lazy" src="https://files.catbox.moe/0uv01j.jpg"/><span class="jackdaw-read-also-copy"><strong>تفاصيل من عالم الأساسنز خارج ألعاب الفيديو</strong><small>عالم السلسلة</small></span></a>
+</div>
+</aside>
+</div>
 </div>
 </section><section aria-hidden="true" aria-labelledby="jackdaw-news-expanded-universe-title" class="jackdaw-article-detail" id="jackdaw-news-expanded-universe">
 <div class="jackdaw-article-detail-inner">
@@ -5996,22 +6092,21 @@ render();
 <h1 id="jackdaw-news-expanded-universe-title">تفاصيل من عالم الأساسنز خارج ألعاب الفيديو</h1>
 <div class="jackdaw-article-detail-body jackdaw-ac2-review-body"><h2>مقدمة</h2><p>عالم Assassin’s Creed لا يتوقف عند نهاية اللعبة أو شاشة الأسماء. فالروايات والقصص المصورة وغيرها من الأعمال المرافقة توسّع الصورة، وتمنح بعض الشخصيات والفترات التاريخية مساحة إضافية، كما تكشف أحيانًا جوانب لا تتسع لها الحكاية الرئيسية داخل اللعبة.</p><img alt="كتب وروايات من عالم Assassin’s Creed خارج ألعاب الفيديو" class="jackdaw-review-gameplay" decoding="async" loading="lazy" src="https://files.catbox.moe/0uv01j.jpg"/><span class="jackdaw-review-caption">صورة مرتبطة بموضوع الخبر من عالم Assassin’s Creed.</span><h2>لماذا توجد قصص خارج الألعاب؟</h2><p>تسمح الوسائط المختلفة بتناول أحداث جانبية أو شخصيات جديدة أو فترات زمنية لا تحصل على مساحة كافية في الألعاب. وقد تكون الرواية مناسبة للتعمق في أفكار الشخصية ومشاعرها، بينما تمنح القصص المصورة فرصة لرؤية مغامرات قصيرة بإيقاع بصري مختلف.</p><h2>هل كل الأعمال مرتبطة بالقصة الرئيسية؟</h2><p>تختلف طبيعة الارتباط من عمل إلى آخر. بعض الإصدارات توسع أحداثًا أو شخصيات معروفة، وبعضها يقدم حكايات مستقلة داخل الإطار العام للسلسلة. لذلك من المفيد معرفة طبيعة العمل وترتيبه قبل قراءته، خصوصًا لمن يريد متابعة التسلسل الزمني أو تجنب الحرق.</p><h2>من أين تبدأ؟</h2><p>أفضل نقطة بداية هي اختيار الشخصية أو الحقبة التي تهمك بالفعل، ثم البحث عن الأعمال المرتبطة بها. وإذا كنت تتابع قصة لعبة معينة، فراجع وصف الرواية أو الكوميكس للتأكد مما إذا كان يكمل أحداثها أو يقدم قصة جانبية منفصلة.</p><h2>ما الذي تضيفه هذه الأعمال إلى التجربة؟</h2><p>قد تمنحك فهمًا أعمق لدوافع شخصية، أو توضح حدثًا مرّ سريعًا داخل اللعبة، أو تعرفك إلى أعضاء آخرين من الأخوية. لكنها تظل إضافة اختيارية؛ فالألعاب هي المدخل الأساسي لكثير من اللاعبين، ولا ينبغي أن تتحول متابعة كل إصدار جانبي إلى شرط لفهم القصة.</p><h2>الخلاصة</h2><p>الأعمال المرافقة فرصة لمحبي السلسلة كي يقضوا وقتًا أطول داخل عالمها، وتكتشف زوايا جديدة من تاريخها. ومعرفة ترتيب القراءة وطبيعة كل إصدار تجعل الرحلة أوضح وأكثر متعة.</p><div class="jackdaw-article-tags">#AssassinsCreed #TheJackdawTales #أخبار_الأساسنز</div></div>
 <section aria-label="كاتب المراجعة" class="jackdaw-article-author">
-<img alt="صورة الكاتب التجريبية" class="jackdaw-article-author-avatar" loading="lazy" src="https://i.pravatar.cc/180?img=12"/>
+<img alt="صورة محمد عبدالقادرة" class="jackdaw-article-author-avatar" loading="lazy" src="https://files.catbox.moe/kg36ui.webp"/>
 <div class="jackdaw-article-author-info">
-<span class="jackdaw-article-author-label">إعداد وتحرير الخبر</span>
-<strong class="jackdaw-article-author-name">أحمد — محرر حكايات الجاكدو</strong>
-<p class="jackdaw-article-author-bio">مهتم بعالم Assassin’s Creed وتفاصيله، ويقدم مراجعات وتحليلات عن ألعاب السلسلة وتجاربها. <span style="color:#b89a62">(بيانات تجريبية قابلة للتعديل)</span></p>
+<span class="jackdaw-article-author-label">كاتب الخبر</span>
+<strong class="jackdaw-article-author-name">محمد عبدالقادر — مؤسس حكايات الجاكدو</strong>
+<p class="jackdaw-article-author-bio">أهتم بعالم Assassin’s Creed وتفاصيله الخفيّة منذ طفولتي، وأشارك معكم مقالات وتحليلات عن السلسلة وشخصياتها وأسرارها.</p>
 <div aria-label="حسابات الكاتب" class="jackdaw-article-author-socials">
-<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/ahmed.jackdaw.test" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
-<a aria-label="حساب الكاتب على تويتر" class="jackdaw-article-author-social" href="https://x.com/Ahmed_Jackdaw_Test" rel="noopener noreferrer" target="_blank" title="X (Twitter)"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.53 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg></a>
+<a aria-label="حساب الكاتب على فيسبوك" class="jackdaw-article-author-social" href="https://www.facebook.com/mohamed.abdelkader.276126" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.08V12h3.045V9.35c0-3.005 1.79-4.665 4.53-4.665 1.312 0 2.685.234 2.685.234v2.95h-1.512c-1.49 0-1.953.925-1.953 1.875V12h3.322l-.531 3.47h-2.791v8.38A12.002 12.002 0 0 0 24 12Z"></path></svg></a>
 </div>
 </div>
 </section>
 </main>
-<aside aria-label="أخبار أخرى" class="jackdaw-read-also"><h2 class="jackdaw-read-also-title">اقرأ أيضًا</h2><div class="jackdaw-read-also-list"><a class="jackdaw-read-also-item" data-related-news="black-flag" href="#jackdaw-news-black-flag"><img alt="عودة إلى الكاريبي؟ عالم Black Flag يترقب فصلاً جديداً" loading="lazy" src="https://files.catbox.moe/6seic3.webp"/><span class="jackdaw-read-also-copy"><strong>عودة إلى الكاريبي؟ عالم Black Flag يترقب فصلاً جديداً</strong><small>أخبار وتحليلات</small></span></a><a class="jackdaw-read-also-item" data-related-news="new-project" href="#jackdaw-news-new-project"><img alt="مشروع جديد يثير حماس مجتمع أساسنز كريد" loading="lazy" src="https://files.catbox.moe/kxc9ze.jpg"/><span class="jackdaw-read-also-copy"><strong>مشروع جديد يثير حماس مجتمع أساسنز كريد</strong><small>أخبار وتحليلات</small></span></a></div></aside></div>
+<aside aria-label="أخبار أخرى" class="jackdaw-read-also"><h2 class="jackdaw-read-also-title">اقرأ أيضًا</h2><div class="jackdaw-read-also-list"><a class="jackdaw-read-also-item" data-related-news="new-project" href="#jackdaw-news-new-project"><img alt="مسلسل Assassin’s Creed من نتفلكس" loading="lazy" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1xZ8QNw5RTf7kcmw5c8g6u/097f5ce72c472f1c39222713e679cdc6/-AC_Franchise-_Fall_2026_Update_article-image1.png"/><span class="jackdaw-read-also-copy"><strong>مسلسل Assassin’s Creed من نتفلكس ينهي التصوير ويقترب من مرحلة ما بعد الإنتاج</strong><small>أخبار وتحليلات</small></span></a><a class="jackdaw-read-also-item" data-related-news="new-project" href="#jackdaw-news-new-project"><img alt="مسلسل Assassin’s Creed من نتفلكس" loading="lazy" src="https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1xZ8QNw5RTf7kcmw5c8g6u/097f5ce72c472f1c39222713e679cdc6/-AC_Franchise-_Fall_2026_Update_article-image1.png"/><span class="jackdaw-read-also-copy"><strong>مسلسل Assassin’s Creed من نتفلكس ينهي التصوير ويقترب من مرحلة ما بعد الإنتاج</strong><small>أخبار وتحليلات</small></span></a></div></aside></div>
 </div>
 </section><script id="jackdaw-news-detail-scripts">(function(){
- const ids=['black-flag','new-project','expanded-universe'];
+ const ids=['new-project','expanded-universe'];
  const pages=Object.fromEntries(ids.map(id=>[id,document.getElementById('jackdaw-news-'+id)]));
  let previousScroll=0;
  function syncHeader(){
@@ -6135,7 +6230,6 @@ render();
   }
 })();
 </script>
-
 <style id="jackdaw-detail-mobile-dropdown-fix">
 /* Mobile only: make the shared detail header behave exactly like the home header. */
 @media (max-width:700px){
@@ -6187,6 +6281,179 @@ render();
   }
 }
 </style>
+<style id="jackdaw-page-arrows-center-v9">
+/* Center the arrow glyph precisely inside each rounded-square control. */
+.jackdaw-page-arrow{display:grid!important;place-items:center!important;padding:0!important;line-height:1!important;text-align:center!important;}
+.jackdaw-page-arrow::before{margin:0!important;justify-self:center!important;align-self:center!important;transform-origin:center center!important;}
+.jackdaw-page-arrow[data-news-prev]::before,.jackdaw-page-arrow[data-editorial-prev]::before{transform:rotate(-135deg)!important;}
+.jackdaw-page-arrow[data-news-next]::before,.jackdaw-page-arrow[data-editorial-next]::before{transform:rotate(45deg)!important;}
+</style>
+<script id="jackdaw-screen-adaptations-archive">
+(function(){
+const screenAdaptations = [
+{id:'lineage',title:'أساسنز كريد: النسب',en:'Assassin’s Creed: Lineage',year:'2009',firstAnnouncementUrl:'https://www.youtube.com/watch?v=heOUSDRowcQ',firstAnnouncementDate:'21 أكتوبر 2009',kind:'فيلم قصير حيّ — ثلاثة أجزاء',image:'https://image.tmdb.org/t/p/original/vsYEPVvznNcZB32t1gyeWStWNjF.jpg',summary:'عمل تمثيلي قصير يمهّد لأحداث Assassin’s Creed II، ويتتبع جيوفاني أوديتوري قبل أن تنتقل الحكاية إلى ابنه إيتسيو.',director:'Yves Simoneau',runtime:'3 حلقات قصيرة — نحو 36 دقيقة إجمالًا',characters:'جيوفاني أوديتوري، إيتسيو أوديتوري، رودريغو بورجيا',setting:'إيطاليا — أواخر القرن الخامس عشر، قبل أحداث Assassin’s Creed II',story:'يتابع العمل جيوفاني أوديتوري، قاتلًا يعمل في خدمة الأخوية، بينما يحقق في مؤامرة سياسية تهدد استقرار إيطاليا. تقوده مهمته إلى تتبع خيوط اغتيال دوق ميلانو، وتكشف الأحداث عن شبكة من المصالح والخيانة تمتد إلى شخصيات نافذة، كما تمنح خلفية إضافية لعائلة أوديتوري قبل بداية رحلة إيتسيو.',highlights:['صدر في ثلاثة أجزاء قصيرة عام 2009.','يُعد تمهيدًا مباشرًا لأحداث Assassin’s Creed II.','يؤدي Romano Orzari دور جيوفاني أوديتوري.','يجمع بين التصوير الحي والمواقع التاريخية والأزياء المستوحاة من عصر النهضة.'],note:'حلقة وصل مرئية بين خلفية عائلة أوديتوري وبداية رحلة إيتسيو.',background:'أنتجته Ubisoft للترويج لعالم Assassin’s Creed II وتوسيعه، ويُعد من أوائل التجارب التمثيلية الحية الرسمية للسلسلة.',status:'صدر عام 2009، ويمكن مشاهدة أجزائه بوصفها قصة واحدة متصلة.',links:[['صفحة العمل على TMDB','https://www.themoviedb.org/tv/40137-assassin-s-creed-lineage']]},
+{id:'ascendance',title:'أساسنز كريد: الصعود',en:'Assassin’s Creed: Ascendance',year:'2010',firstAnnouncementUrl:'https://www.youtube.com/watch?v=dpfi25P2mVo',firstAnnouncementDate:'12 نوفمبر 2010',kind:'فيلم رسوم متحركة قصير',image:'https://1263469901.rsc.cdn77.org/images/2023/09/04/419872___external_file_11017823361590511248.jpg',summary:'فيلم رسوم متحركة قصير يضيف خلفية إلى صعود تشيزاري بورجيا ونفوذه في إيطاليا، ويربط بين أحداث Assassin’s Creed II وBrotherhood.',director:'Laurent Bernier وGhislain Ouellet',runtime:'نحو 8 دقائق',characters:'إيتسيو أوديتوري، تشيزاري بورجيا',setting:'إيطاليا — عصر النهضة، قبيل أحداث Assassin’s Creed Brotherhood',story:'يقدم العمل حكاية جانبية من عالم إيتسيو، ويستعرض خلفية تشيزاري بورجيا وطموحاته السياسية والعسكرية، وكيف تتشابك خطواته مع الصراع الذي يواجهه إيتسيو. يعتمد الفيلم أسلوبًا بصريًا متحركًا مختلفًا عن الألعاب، ويضيف سياقًا للأحداث التي تقود إلى Brotherhood.',highlights:['صدر عام 2010 كعمل رسوم متحركة قصير.','يركز على تشيزاري بورجيا وصعود نفوذه.','يُكمل بعض الجوانب السردية بين Assassin’s Creed II وBrotherhood.','يُعد مادة مكملة اختيارية لفهم خلفية الخصم.'],note:'قصة قصيرة مكملة وليست جزءًا مستقلًا من سلسلة الألعاب الرئيسية.',background:'أُنتج العمل كجزء من المواد القصصية المصاحبة لعالم Assassin’s Creed، ويقدم منظورًا إضافيًا لأحداث عصر النهضة وشخصياته.',status:'صدر عام 2010.',links:[['صفحة العمل على Kinobox','https://www.kinobox.cz/film/419872-assassins-creed-ascendance']]},
+{id:'embers',title:'أساسنز كريد: الجمر',en:'Assassin’s Creed: Embers',year:'2011',firstAnnouncementUrl:'https://www.youtube.com/watch?v=ugM1_aqeCdY',firstAnnouncementDate:'21 يوليو 2011',kind:'فيلم رسوم متحركة قصير',image:'https://image.tmdb.org/t/p/w440_and_h660_face/6aeKG4ko7hAd80sakNw49ktrcPE.jpg',summary:'الفصل الختامي من حكاية إيتسيو أوديتوري، ويعود بنا إلى سنواته الأخيرة بعد رحلته الطويلة مع الأخوية.',director:'Laurent Bernier وGhislain Ouellet',runtime:'نحو 21 دقيقة',characters:'إيتسيو أوديتوري، صوفيا سارتور، فلافيا، مارسيلو',setting:'توسكانا — إيطاليا، عام 1524',story:'بعد سنوات طويلة من الصراع، يعيش إيتسيو حياة أكثر هدوءًا مع عائلته، محاولًا الابتعاد عن عالم الأساسنز. لكن ظهور زائرة غامضة يعيد إلى حياته ظلال الماضي، ويضعه أمام قرار أخير يتعلق بميراثه وبالمعنى الذي تركته رحلته للأجيال التالية.',highlights:['صدر عام 2011 بعد Assassin’s Creed Revelations.','يقدم خاتمة سينمائية لقصة إيتسيو أوديتوري.','تدور الأحداث في توسكانا عام 1524، وتظهر فيها شا Jun (Shao Jun) التي تطلب مساعدة إيتسيو.','يعرض جانبًا إنسانيًا وعائليًا من حياة إيتسيو بعيدًا عن المعارك.'],note:'الخاتمة العاطفية لرحلة أحد أشهر أبطال السلسلة.',background:'أُصدر الفيلم القصير مع Assassin’s Creed Revelations ليمنح اللاعبين خاتمة إضافية لقصة إيتسيو، ويغلق قوس الشخصية الذي امتد عبر ثلاث ألعاب رئيسية.',status:'صدر عام 2011.',links:[['صفحة الفيلم على TMDB','https://www.themoviedb.org/movie/79089-assassin-s-creed-embers']]},
+{id:'feature-film-2016',title:'أساسنز كريد',en:'Assassin’s Creed',year:'2016',firstAnnouncementUrl:'https://www.youtube.com/watch?v=mcTtP1JnJ_E',firstAnnouncementDate:'11 مايو 2016',kind:'فيلم سينمائي — حركة وخيال علمي',image:'https://artofthemovies.co.uk/cdn/shop/files/assassins-creed_b1707ed5.jpg?v=1761236789',summary:'الفيلم السينمائي الذي ينقل صراع الأساسنز والتمبلرز إلى الشاشة، من خلال كالم لينش وذكريات سلفه أغيلار دي نيرا في إسبانيا خلال محاكم التفتيش.',director:'Justin Kurzel',runtime:'115 دقيقة',characters:'كالم لينش، أغيلار دي نيرا، صوفيا ريكين، آلان ريكين، ماريا',setting:'إسبانيا — القرن الخامس عشر، عام 1492؛ والزمن الحديث',story:'تُجبر شركة أبسترجو كالم لينش على دخول جهاز الأنيموس، الذي يتيح له عيش الذكريات الجينية لسلفه أغيلار دي نيرا، أحد أفراد جماعة الأساسنز في إسبانيا خلال القرن الخامس عشر. وبينما يستعيد كالم مهارات سلفه وذكرياته، يحاول التمبلرز الوصول إلى سر تفاحة عدن وفرض رؤيتهم للنظام والسيطرة على البشرية.',highlights:['بطولة Michael Fassbender في دور كالم لينش وأغيلار دي نيرا.','تشارك Marion Cotillard وJeremy Irons وBrendan Gleeson وMichael K. Williams في البطولة.','إخراج Justin Kurzel.','يمزج بين أحداث تاريخية في إسبانيا وخط حديث داخل منشأة أبسترجو.','صدر في دور العرض في ديسمبر 2016.'],note:'أول فيلم سينمائي طويل مقتبس من عالم Assassin’s Creed.',background:'أنتج الفيلم بالتعاون مع Ubisoft وشركات إنتاج سينمائي، وقدم قصة جديدة تتقاطع مع أساطير السلسلة، مع شخصيات وأحداث أصلية بدلًا من إعادة تمثيل قصة لعبة واحدة.',status:'صدر في دور العرض يوم 21 ديسمبر 2016.',links:[['الموقع الرسمي لـ20th Century Studios','https://www.20thcenturystudios.com/movies/assassins-creed'],['صفحة الفيلم لدى Ubisoft','https://www.ubisoft.com/en-us/entertainment/film-tv/assassins-creed-movie']]},
+{id:title:'مسلسل أساسنز كريد — نتفلكس',en:'Assassin’s Creed',year:'قادم — الموعد غير معلن',firstAnnouncementUrl:'https://about.netflix.com/en/news/netflix-and-ubisoft-team-up-for-live-action-series-adaptation-of-assassins',firstAnnouncementDate:'27 أكتوبر 2020',kind:'مسلسل تلفزيوني حيّ',image:'https://p2.trrsf.com/image/fget/cf/1200/1600/middle/images.terra.com/2025/07/17/acreed-tnz07yx3y4ol.jpg',summary:'مسلسل حيّ جديد من نتفلكس وUbisoft، يقدم حكاية أصلية داخل عالم الصراع الخفي بين الأساسنز والتمبلرز، وتدور أحداثه في قلب الإمبراطورية الرومانية.',director:'Johan Renck؛ Roberto Patino وDavid Wiener (ابتكار وإشراف وإنتاج)',runtime:'عدد الحلقات ومدة كل حلقة غير معلنين',characters:'شخصيات أصلية؛ من طاقم التمثيل Lola Petticrew وToby Wallace وLaura Marcus وTanzyn Crawford وZachary Hart وNabhaan Rizwan وClaes Bang وNoomi Rapace وSean Harris وغيرهم',setting:'روما القديمة — عام 64 ميلادية، في عهد الإمبراطور نيرون',story:'تدور الحكاية حول الحرب السرية بين جماعتين؛ إحداهما تسعى إلى تحديد مستقبل البشرية عبر السيطرة والتلاعب، بينما تقاتل الأخرى للحفاظ على حرية الإرادة. تنتقل الأحداث إلى روما في عهد الإمبراطور نيرون، وتقدم قصة جديدة لا تعيد سرد أحداث لعبة بعينها، مع وجود خط تاريخي وخط في الزمن الحديث.',highlights:['أول مسلسل يُنتج ضمن شراكة نتفلكس وUbisoft الخاصة بعالم Assassin’s Creed.','تجري الأحداث في روما سنة 64 ميلادية، في فترة حكم نيرون.','من ابتكار وإشراف Roberto Patino وDavid Wiener.','يضم طاقم التمثيل Lola Petticrew وToby Wallace وClaes Bang وNoomi Rapace وSean Harris وآخرين.','انتهى التصوير في 2026 وانتقل المسلسل إلى مرحلة ما بعد الإنتاج؛ لم يُعلن موعد عرض رسمي.'],note:'حكاية أصلية جديدة داخل عالم السلسلة، وليست اقتباسًا مباشرًا من لعبة محددة.',background:'بدأ المشروع باتفاق تطوير أُعلن عام 2020، ثم حصل على الضوء الأخضر رسميًا في يوليو 2025. بدأ التصوير في روما بإيطاليا خلال مارس 2026، واتخذ من استوديوهات Cinecittà ومواقع روما خلفية لعالم الإمبراطورية الرومانية. يقود العمل Roberto Patino وDavid Wiener، ويقدم قصة أصلية ضمن الأساطير المعروفة للسلسلة بدلًا من إعادة اقتباس لعبة بعينها.',status:'انتهى التصوير ودخل مرحلة ما بعد الإنتاج. لم تعلن نتفلكس موعدًا رسميًا للعرض؛ وأي حديث عن 2027 يظل نافذة متوقعة غير مؤكدة.',links:[['Netflix Tudum — تفاصيل المسلسل','https://www.netflix.com/tudum/articles/assassins-creed-live-action-adaptation-series'],['تحديث Ubisoft لخريف 2026','https://news.ubisoft.com/en-us/article/62QaxfV8LiDWqVSoyROYFA/assassins-creed-fall-2026-update']]},
+];
+let activeScreenItem=null;
+function screenCard(x){return `<article class="story" onclick="openScreenAdaptation('${x.id}')" role="button" tabindex="0"><div><div class="story-image-wrap"><span class="installment-badge">${x.year}</span><img src="${x.image}" alt="${x.en}" loading="lazy" onerror="this.onerror=null;this.style.opacity='.15';this.alt='تعذر تحميل صورة الغلاف';"/></div><div class="story-meta"><span>${x.kind}</span><span class="story-en-title">${x.en}</span></div><h3>${x.title}</h3><p>${x.summary}</p></div><div class="story-footer"><span class="read">استعراض تفاصيل العمل <span>←</span></span></div></article>`;}
+function renderScreenGrid(id,all){const g=document.getElementById(id);if(!g||g.dataset.rendered==='true')return;g.innerHTML=(all?screenAdaptations:screenAdaptations.slice(0,3)).map(screenCard).join('');g.dataset.rendered='true';}
+window.renderAllScreenAdaptationsGrid=function(){renderScreenGrid('all-screen-grid',true);};
+window.openAllScreenAdaptations=function(e){if(e)e.preventDefault();const nav=document.getElementById('nav');if(nav)nav.classList.remove('open');const p=document.getElementById('all-screen-adaptations-page');if(typeof openArchivePageSmoothly==='function')openArchivePageSmoothly(p,()=>renderScreenGrid('all-screen-grid',true));else{p.style.display='block';requestAnimationFrame(()=>p.classList.add('active'));document.body.style.overflow='hidden';renderScreenGrid('all-screen-grid',true);}};
+window.closeAllScreenAdaptations=function(){const p=document.getElementById('all-screen-adaptations-page');if(!p)return;p.classList.remove('active');p.setAttribute('aria-hidden','true');setTimeout(()=>{p.style.display='none';if(!document.getElementById('screen-detail-page').classList.contains('active'))document.body.style.overflow='';},250);};
+function renderScreenAnnouncement(x){
+ const host=document.getElementById('screen-detail-announcement');if(!host)return;
+ const panel=host.closest('.ip-section-box');
+ // إعادة بناء التاريخ من الصفر عند كل فتح، بحيث يظهر تاريخ العمل الحالي مرة واحدة فقط.
+ if(panel)panel.querySelectorAll('.official-trailer-date').forEach(oldDate=>oldDate.remove());
+ const isYouTube=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/.test(x.firstAnnouncementUrl||'');
+ if(isYouTube){renderOfficialTrailer('screen-detail-announcement',x.firstAnnouncementUrl,x.firstAnnouncementDate);return;}
+ host.replaceChildren();
+ const date=document.createElement('p');date.className='official-trailer-date';date.textContent=`صدر بتاريخ ${x.firstAnnouncementDate}`;date.style.cssText='margin:8px 0 14px;color:#fff;font-size:13px;line-height:1.7;font-weight:500;';
+ const heading=panel&&panel.querySelector('h3');if(heading)heading.insertAdjacentElement('afterend',date);
+ const a=document.createElement('a');a.href=x.firstAnnouncementUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='فتح الإعلان الرسمي الأول ↗';a.style.cssText='display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:1px solid rgba(184,154,98,.55);border-radius:6px;color:var(--gold);text-decoration:none;font-size:14px;font-weight:700;background:rgba(184,154,98,.08);';host.append(a);
+}
 
+window.openScreenAdaptation=function(id){const index=screenAdaptations.findIndex(v=>v.id===id);if(index<0)return;const x=screenAdaptations[index];activeScreenItem=x;const prev=screenAdaptations[index-1],next=screenAdaptations[index+1];const prevBtn=document.getElementById('screen-detail-prev-btn'),nextBtn=document.getElementById('screen-detail-next-btn');if(prevBtn){prevBtn.disabled=!prev;prevBtn.textContent='→ العمل السابق';prevBtn.onclick=()=>{if(prev)window.openScreenAdaptation(prev.id);};}if(nextBtn){nextBtn.disabled=!next;nextBtn.textContent='العمل التالي ←';nextBtn.onclick=()=>{if(next)window.openScreenAdaptation(next.id);};}const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v||'—';};set('screen-detail-crumb',`أفلام ومسلسلات أساسنز كريد / ${x.title}`);const im=document.getElementById('screen-detail-image');im.src=x.image;im.alt=x.en;im.onerror=()=>{im.onerror=null;im.style.opacity='.15';};set('screen-detail-year',x.year);set('screen-detail-kind',x.kind);set('screen-detail-title',x.title);set('screen-detail-en-title',x.en);set('screen-detail-summary',x.summary);set('screen-detail-director',x.director);set('screen-detail-runtime',x.runtime);set('screen-detail-characters',x.characters);set('screen-detail-setting',x.setting);set('screen-detail-story',x.story);set('screen-detail-note',x.note);set('screen-detail-background',x.background);set('screen-detail-status',x.status);const ul=document.getElementById('screen-detail-highlights');ul.innerHTML=x.highlights.map(t=>`<li>${t}</li>`).join('');renderScreenAnnouncement(x);const p=document.getElementById('screen-detail-page');p.style.display='block';p.scrollTop=0;requestAnimationFrame(()=>p.classList.add('active'));p.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
+window.backToScreenArchive=function(){const p=document.getElementById('screen-detail-page');if(!p)return;p.classList.remove('active');p.setAttribute('aria-hidden','true');setTimeout(()=>{p.style.display='none';if(!document.getElementById('all-screen-adaptations-page').classList.contains('active'))document.body.style.overflow='';},250);};
+renderScreenGrid('featured-screen-grid',false);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=document.getElementById('screen-detail-page'),a=document.getElementById('all-screen-adaptations-page');if(d&&d.classList.contains('active'))backToScreenArchive();else if(a&&a.classList.contains('active'))closeAllScreenAdaptations();});
+})();
+</script>\n
+
+
+<style id="jackdaw-screen-adaptations-page-fix">
+#all-screen-adaptations-page,#screen-detail-page{background-color:var(--bg,#0b0c0d)!important;opacity:1!important;transition:none!important;isolation:isolate!important;z-index:10050!important}
+#all-screen-adaptations-page.active,#screen-detail-page.active{opacity:1!important}
+#screen-detail-page .ip-poster img{object-fit:cover}
+</style>
+<style id="jackdaw-verdict-score-floating">
+/* حركة هادئة لدائرة التقييم داخل قسم «هل ننصحك بتجربة اللعبة؟» فقط */
+@keyframes jackdawVerdictScoreFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes jackdawVerdictScoreGlow{
+  0%,100%{
+    box-shadow:0 0 18px rgba(184,154,98,.12),0 0 5px rgba(142,32,37,.06);
+  }
+  50%{
+    box-shadow:0 0 25px rgba(184,154,98,.24),0 0 11px rgba(142,32,37,.13);
+  }
+}
+.jackdaw-ac2-review-verdict .jackdaw-ac2-score-circle{
+  animation:jackdawVerdictScoreFloat 6s ease-in-out infinite,
+            jackdawVerdictScoreGlow 5.2s ease-in-out infinite;
+  will-change:transform,box-shadow;
+}
+@media(prefers-reduced-motion:reduce){
+  .jackdaw-ac2-review-verdict .jackdaw-ac2-score-circle{animation:none;will-change:auto}
+}
+</style>
 </body>
-</html>
+</html><style id="jackdaw-editorial-controls-polish">
+/* Refined editorial navigation and ticker controls, preserving the site's palette. */
+.jackdaw-page-arrow{position:relative;isolation:isolate;width:40px;height:40px;border:1px solid rgba(184,154,98,.58);border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(184,154,98,.13),transparent 58%),linear-gradient(145deg,#202021,#0e0f10);color:transparent;font-size:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 9px rgba(0,0,0,.28);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.jackdaw-page-arrow::before{content:"";width:9px;height:9px;border-top:2px solid #d8b878;border-right:2px solid #d8b878;display:block;transition:transform .22s ease,border-color .22s ease}
+.jackdaw-page-arrow[data-news-prev]::before,.jackdaw-page-arrow[data-editorial-prev]::before{transform:rotate(-135deg);margin-left:4px}
+.jackdaw-page-arrow[data-news-next]::before,.jackdaw-page-arrow[data-editorial-next]::before{transform:rotate(45deg);margin-right:4px}
+.jackdaw-page-arrow:hover:not(:disabled){background:radial-gradient(circle at 35% 28%,rgba(184,154,98,.22),transparent 58%),linear-gradient(145deg,#29201a,#111);border-color:#d8b878;box-shadow:0 5px 14px rgba(0,0,0,.35),0 0 0 3px rgba(184,154,98,.07);transform:translateY(-2px)}
+.jackdaw-page-arrow:disabled{opacity:.32;box-shadow:none}
+.jackdaw-page-indicator{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.topline-toggle{position:relative;overflow:hidden}
+.topline-control-icon{display:block;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.topline-toggle:hover .topline-control-icon{transform:scale(1.08)}
+.topline-control-icon{transition:transform .18s ease}
+@media(max-width:700px){
+  .jackdaw-news-panel{height:var(--jackdaw-news-mobile-height,300px)!important;min-height:0!important;max-height:none!important;display:flex!important;flex-direction:column!important;}
+  .jackdaw-news-mobile-pages{flex:1 1 auto!important;min-height:0!important;display:flex;flex-direction:column;justify-content:center;}
+  .jackdaw-news-mobile-page{width:100%;}
+  .jackdaw-news-pagination{margin:10px auto 0!important;flex:0 0 auto!important;gap:15px!important;}
+  .jackdaw-news-pagination .jackdaw-page-arrow{width:34px;height:34px;}
+}
+@media(max-width:700px){.jackdaw-page-arrow{width:34px;height:34px}}
+</style>
+<script id="jackdaw-news-mobile-relative-sizing">
+(()=>{
+ const news=document.querySelector('.jackdaw-news-panel');
+ const articles=document.querySelector('.jackdaw-articles-panel');
+ if(!news||!articles)return;
+ const mobile=()=>window.matchMedia('(max-width:700px)').matches;
+ const sync=()=>{
+  if(!mobile()){news.style.removeProperty('--jackdaw-news-mobile-height');return;}
+  const articleHeight=articles.getBoundingClientRect().height;
+  if(articleHeight>0){news.style.setProperty('--jackdaw-news-mobile-height',Math.round(articleHeight*.8)+'px');}
+ };
+ sync();
+ if('ResizeObserver' in window){const ro=new ResizeObserver(sync);ro.observe(articles);}
+ window.addEventListener('resize',sync,{passive:true});
+})();
+</script>
+<style id="jackdaw-page-arrows-compact-v8">
+/* Compact rounded-square navigation arrows in the site's original gold/black palette. */
+.jackdaw-page-arrow{width:32px!important;height:32px!important;border-radius:10px!important;border:1px solid rgba(184,154,98,.52)!important;background:linear-gradient(145deg,#1d1e1f,#101112)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 2px 6px rgba(0,0,0,.25)!important}
+.jackdaw-page-arrow::before{width:8px!important;height:8px!important;border-top-width:1.8px!important;border-right-width:1.8px!important}
+.jackdaw-page-arrow[data-news-prev]::before,.jackdaw-page-arrow[data-editorial-prev]::before{margin-left:3px!important}
+.jackdaw-page-arrow[data-news-next]::before,.jackdaw-page-arrow[data-editorial-next]::before{margin-right:3px!important}
+.jackdaw-page-arrow:hover:not(:disabled){border-radius:10px!important;transform:translateY(-1px)!important}
+@media(max-width:700px){.jackdaw-page-arrow{width:28px!important;height:28px!important;border-radius:8px!important}.jackdaw-page-arrow:hover:not(:disabled){border-radius:8px!important}.jackdaw-page-arrow::before{width:7px!important;height:7px!important}}
+</style>
+<style id="jackdaw-detail-overlay-no-home-flash-v10">
+/* Detail overlays must be fully opaque on their very first visible frame.
+   The previous opacity transition exposed the homepage behind them for 300ms. */
+#installment-page,
+#dlc-page,
+#novel-page,
+#comic-folder-page,
+#comic-detail-page {
+  background-color: var(--bg, #0b0c0d) !important;
+  opacity: 1 !important;
+  transition: none !important;
+  isolation: isolate !important;
+  z-index: 10050 !important;
+}
+#installment-page.active,
+#dlc-page.active,
+#novel-page.active,
+#comic-folder-page.active,
+#comic-detail-page.active {
+  opacity: 1 !important;
+}
+</style>
+<style id="jackdaw-page-arrows-true-center-v11">
+/* Put the drawn chevron's CENTER on the exact center of its button.
+   Absolute positioning avoids font metrics and inherited margins shifting it. */
+.jackdaw-page-arrow{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  line-height:0!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+.jackdaw-page-arrow::before{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  display:block!important;
+  width:8px!important;
+  height:8px!important;
+  margin:0!important;
+  transform-origin:center center!important;
+}
+.jackdaw-page-arrow[data-news-prev]::before,
+.jackdaw-page-arrow[data-editorial-prev]::before{
+  transform:translate(-50%,-50%) rotate(-135deg)!important;
+}
+.jackdaw-page-arrow[data-news-next]::before,
+.jackdaw-page-arrow[data-editorial-next]::before{
+  transform:translate(-50%,-50%) rotate(45deg)!important;
+}
+@media(max-width:700px){
+  .jackdaw-page-arrow::before{width:7px!important;height:7px!important}
+}
+</style>
