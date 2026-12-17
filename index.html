@@ -6414,20 +6414,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=docum
 @media(max-width:700px){.jackdaw-page-arrow{width:34px;height:34px}}
 </style>
 <script id="jackdaw-news-mobile-relative-sizing">
-(()=>{
- const news=document.querySelector('.jackdaw-news-panel');
- const articles=document.querySelector('.jackdaw-articles-panel');
- if(!news||!articles)return;
- const mobile=()=>window.matchMedia('(max-width:700px)').matches;
- const sync=()=>{
-  if(!mobile()){news.style.removeProperty('--jackdaw-news-mobile-height');return;}
-  const articleHeight=articles.getBoundingClientRect().height;
-  if(articleHeight>0){news.style.setProperty('--jackdaw-news-mobile-height',Math.round(articleHeight*.44)+'px');}
- };
- sync();
- if('ResizeObserver' in window){const ro=new ResizeObserver(sync);ro.observe(articles);}
- window.addEventListener('resize',sync,{passive:true});
-})();
+/* Removed: the old script forced the mobile news panel to 44% of the articles panel height, creating the large empty area. */
+(()=>{const news=document.querySelector('.jackdaw-news-panel');if(news)news.style.removeProperty('--jackdaw-news-mobile-height');})();
 </script>
 <style id="jackdaw-page-arrows-compact-v8">
 /* Compact rounded-square navigation arrows in the site's original gold/black palette. */
@@ -6493,5 +6481,16 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=docum
 }
 @media(max-width:700px){
   .jackdaw-page-arrow::before{width:7px!important;height:7px!important}
+}
+</style>
+
+<style id="jackdaw-news-mobile-remove-empty-space">
+/* Mobile only: let the Important News panel end immediately after its three stories and pagination. */
+@media(max-width:700px){
+  .jackdaw-news-column{min-height:0!important;height:auto!important;}
+  .jackdaw-news-panel{height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;align-self:start!important;padding-bottom:12px!important;}
+  .jackdaw-news-panel .jackdaw-news-mobile-pages{height:auto!important;min-height:0!important;flex:0 0 auto!important;justify-content:flex-start!important;}
+  .jackdaw-news-panel .jackdaw-news-mobile-page{height:auto!important;min-height:0!important;flex:0 0 auto!important;}
+  .jackdaw-news-panel .jackdaw-news-pagination{margin:10px auto 0!important;flex:0 0 auto!important;}
 }
 </style>
