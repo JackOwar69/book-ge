@@ -6162,12 +6162,12 @@ render();
   }));
   sync();
 })();</script>
-<script id="jackdaw-mobile-follow-placement">
+<script id="jackdaw-mobile-follow-placement-after-screen">
 (function () {
   'use strict';
   var followBox = document.querySelector('.jackdaw-follow-box');
-  var comicsSection = document.getElementById('featured-comics');
-  if (!followBox || !comicsSection || !followBox.parentNode) return;
+  var screenSection = document.getElementById('featured-screen-adaptations');
+  if (!followBox || !screenSection || !followBox.parentNode) return;
 
   /* Keep an exact return point so desktop DOM order is restored unchanged. */
   var originalParent = followBox.parentNode;
@@ -6177,9 +6177,9 @@ render();
   var mobileQuery = window.matchMedia('(max-width: 850px)');
   function updatePlacement() {
     if (mobileQuery.matches) {
-      if (followBox.parentNode !== comicsSection.parentNode ||
-          followBox.previousElementSibling !== comicsSection) {
-        comicsSection.insertAdjacentElement('afterend', followBox);
+      if (followBox.parentNode !== screenSection.parentNode ||
+          followBox.previousElementSibling !== screenSection) {
+        screenSection.insertAdjacentElement('afterend', followBox);
       }
     } else if (marker.parentNode) {
       marker.parentNode.insertBefore(followBox, marker.nextSibling);
