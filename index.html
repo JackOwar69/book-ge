@@ -5951,7 +5951,7 @@ function buildMobilePages(){
   if(id&&!seen.has(id)){seen.add(id);items.push(card.cloneNode(true));}
  }));
  mobileWrap=document.createElement('div');mobileWrap.className='jackdaw-news-mobile-pages';mobileWrap.setAttribute('aria-label','الأخبار');
- items.forEach((card,i)=>{const page=document.createElement('div');page.className='jackdaw-news-mobile-page';page.hidden=i!==0;page.appendChild(card);mobileWrap.appendChild(page);});
+ for(let i=0;i<items.length;i+=3){const page=document.createElement('div');page.className='jackdaw-news-mobile-page';page.hidden=i!==0;items.slice(i,i+3).forEach(card=>page.appendChild(card));mobileWrap.appendChild(page);}
  const pager=panel.querySelector('.jackdaw-news-pagination');
  if(pager)panel.insertBefore(mobileWrap,pager);else panel.appendChild(mobileWrap);
  mobilePages=[...mobileWrap.children];
@@ -6333,6 +6333,17 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=docum
   .jackdaw-news-panel .jackdaw-news-mobile-page .jackdaw-news-small h4{font-size:10px!important;line-height:1.5!important}
   .jackdaw-news-panel .jackdaw-news-mobile-page .jackdaw-news-small .jackdaw-news-date{font-size:8px!important}
   .jackdaw-news-panel .jackdaw-news-pagination{margin-top:7px!important}
+}
+</style>
+
+<style id="jackdaw-mobile-show-three-news">
+/* Mobile only: show three news cards together without changing the news panel dimensions. */
+@media(max-width:700px){
+  .jackdaw-news-panel .jackdaw-news-mobile-page{display:flex!important;flex-direction:column!important;gap:7px!important;width:100%!important;}
+  .jackdaw-news-panel .jackdaw-news-mobile-page .jackdaw-news-small{grid-template-columns:68px minmax(0,1fr)!important;gap:9px!important;min-height:0!important;height:62px!important;align-items:center!important;}
+  .jackdaw-news-panel .jackdaw-news-mobile-page .jackdaw-news-small-image{width:68px!important;height:58px!important;aspect-ratio:auto!important;}
+  .jackdaw-news-panel .jackdaw-news-mobile-page .jackdaw-news-small h4{font-size:10px!important;line-height:1.45!important;margin:0!important;}
+  .jackdaw-news-panel .jackdaw-news-mobile-page .jackdaw-news-small .jackdaw-news-date{font-size:8px!important;margin:3px 0 0!important;}
 }
 </style>
 </body>
