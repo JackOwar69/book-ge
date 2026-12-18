@@ -290,7 +290,7 @@ header{direction:rtl;display:flex;align-items:center;justify-content:space-betwe
   .hero{align-items:flex-start;position:relative}
   .hero-content{width:100%;max-width:100%;position:relative;z-index:3}
   /* رفع الترحيب قليلًا ليظهر فور فتح الصفحة */
-  .hero-content .eyebrow{margin-top:-24px;margin-bottom:8px}
+  .hero-content .eyebrow{margin-top:-24px;margin-bottom:8px;transform:translateY(30%)}
   /* إبقاء الشخصية واضحة في منتصف المشهد ونقل الفقرة إلى المساحة السفلية */
   .hero-copy{position:absolute;right:7%;bottom:92px;width:86%;max-width: none;margin:0;padding:10px 12px;text-align:center;font-size:12px;line-height:1.75;background:linear-gradient(90deg,rgba(8,9,10,.72),rgba(8,9,10,.86),rgba(8,9,10,.72));border:1px solid rgba(184,154,98,.16);border-radius:8px;z-index:4}
   .hero-figure{width:53vw;height:48%;left:0;right:auto;top:auto;bottom:0;transform:none;opacity:.82}
@@ -1264,7 +1264,7 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 <div class="hero-content">
 <div class="eyebrow">كل ما يحتاجه الأساسن في مكان واحد</div>
 <h1>لا شئ واقعٌ مطلق <span>بل كل الحكايات تُروى</span></h1>
-<p class="hero-copy">سفينة الجاكدو الآن أصبح موقعًا إلكترونيًا، موقع The Jackdaw Tales يُعد المرجع العربي الأشمل ومرجعك الأول في رحلتك مع سلسلة أساسنز كريد.. من خلال أدق المعلومات والتفاصيل في أجزاء، إضافات، روايات وكوميكس السلسلة والمزيد..</p>
+<p class="hero-copy">سفينة الجاكدو أصبح لها موقعًا إلكترونيًا، موقع The Jackdaw Tales يُعد المرجع العربي الأشمل ومرجعك الأول في رحلتك مع سلسلة أساسنز كريد.. من خلال أدق المعلومات والتفاصيل في أجزاء، إضافات، روايات وكوميكس السلسلة والمزيد..</p>
 </div>
 <figure aria-label="الشخصية المختارة" class="hero-figure" id="hero-character">
 <img alt="" id="hero-character-image"/>
@@ -6914,6 +6914,23 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=docum
 })();
 </script>
 
+
+
+<style id="jackdaw-mobile-eyebrow-final-position">
+/* Keep the welcome label and its red rule directly above the main headline;
+   a small 15% shift replaces the previous excessive viewport-based drop. */
+@media (max-width: 600px) {
+  .hero-content .eyebrow {
+    position: relative !important;
+    top: 5vh !important; /* move 5% of the viewport height down from its current position */
+    margin-top: -38px !important;
+    transform: translateY(15%) !important;
+  }
+}
+@media (max-width: 360px) {
+  .hero-content .eyebrow { margin-top: -36px !important; }
+}
+</style>
 </body>
 </html><style id="jackdaw-editorial-controls-polish">
 /* Refined editorial navigation and ticker controls, preserving the site's palette. */
@@ -7017,3 +7034,4 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=docum
   .jackdaw-news-panel .jackdaw-news-pagination{margin:10px auto 0!important;flex:0 0 auto!important;}
 }
 </style>
+
