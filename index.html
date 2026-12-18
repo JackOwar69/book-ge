@@ -1199,7 +1199,17 @@ body:has(.jackdaw-article-detail.is-open) > .jackdaw-detail-site-header{
 .jackdaw-search-result-copy span{display:-webkit-box;margin-top:3px;color:#c5b8ad;font:400 10px/1.55 'Cairo',sans-serif;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .jackdaw-search-empty{padding:16px 10px;color:#c5b8ad;text-align:center;font:500 12px 'Cairo',sans-serif}
 @media(max-width:900px){.jackdaw-search{width:100%;justify-content:flex-start;padding:5px 0}.jackdaw-search.is-open .jackdaw-search-input{width:min(230px,calc(100vw - 125px))}.jackdaw-search-results{right:0;left:auto;width:min(390px,90vw)}}
-@media(max-width:600px){.jackdaw-search-trigger{width:35px;height:35px}.jackdaw-search-input{height:35px}.jackdaw-search-results{top:calc(100% + 7px)}}
+@media(max-width:600px){
+  header>.jackdaw-search,body>.jackdaw-detail-site-header>.jackdaw-search{width:auto!important;flex:0 0 auto!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;margin-inline-start:0!important;z-index:20002!important}
+  .jackdaw-search-trigger{width:39px!important;height:39px!important;flex:0 0 39px!important}
+  .jackdaw-search-input,.jackdaw-search.is-open .jackdaw-search-input{height:42px!important;width:min(230px,calc(100vw - 112px))!important;min-width:0!important;font-size:16px!important;line-height:1.4!important;padding:0 13px!important;box-sizing:border-box!important;-webkit-appearance:none!important;appearance:none!important;touch-action:manipulation!important}
+  .jackdaw-search-results{top:calc(100% + 8px)!important;right:0!important;left:auto!important;width:min(360px,calc(100vw - 24px))!important;max-height: min(55svh,390px)!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+  header>.jackdaw-search.is-open,body>.jackdaw-detail-site-header>.jackdaw-search.is-open{position:relative!important;right:auto!important;top:auto!important;transform:none!important;justify-content:flex-start!important;gap:6px!important}
+  header>.jackdaw-search.is-open .jackdaw-search-trigger,body>.jackdaw-detail-site-header>.jackdaw-search.is-open .jackdaw-search-trigger{display:none!important}
+  header>.brand:has(~ .jackdaw-search.is-open),body>.jackdaw-detail-site-header>.brand:has(~ .jackdaw-search.is-open){max-width:calc(100% - 300px)!important}
+  header>.jackdaw-search.is-open .jackdaw-search-input,body>.jackdaw-detail-site-header>.jackdaw-search.is-open .jackdaw-search-input{display:block!important}
+  header>.jackdaw-search.is-open .jackdaw-search-results,body>.jackdaw-detail-site-header>.jackdaw-search.is-open .jackdaw-search-results{right:0!important}
+}
 </style>
 
 </head>
@@ -6863,7 +6873,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=docum
   const imageFallback='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 96"%3E%3Crect width="80" height="96" fill="%23211718"/%3E%3Cpath d="M40 18 20 42h12l8-9 8 9h12zM29 51l11 27 11-27-11 8z" fill="%23d9b77a"/%3E%3C/svg%3E';
   function getParts(root){return {trigger:root.querySelector('.jackdaw-search-trigger'),input:root.querySelector('.jackdaw-search-input'),results:root.querySelector('.jackdaw-search-results')};}
   function stateFor(root){let s=states.get(root);if(!s){s={activeIndex:-1,lastItems:[]};states.set(root,s);}return s;}
-  function openSearch(root){const p=getParts(root);root.classList.add('is-open');p.trigger.setAttribute('aria-expanded','true');p.input.focus();}
+  function openSearch(root){const p=getParts(root);if(window.matchMedia('(max-width: 600px)').matches){p.input.value='';p.results.hidden=true;p.results.innerHTML='';const st=stateFor(root);st.lastItems=[];st.activeIndex=-1;}root.classList.add('is-open');p.trigger.setAttribute('aria-expanded','true');p.input.focus();}
   function closeSearch(root,clear=true){const p=getParts(root);root.classList.remove('is-open');p.trigger.setAttribute('aria-expanded','false');p.results.hidden=true;const st=stateFor(root);st.activeIndex=-1;if(clear){p.input.value='';st.lastItems=[];}}
   function buildIndex(){
     const items=[];
@@ -6877,6 +6887,19 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=docum
   function escapeHtml(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function render(root){const p=getParts(root),st=stateFor(root),raw=p.input.value.trim();if(!raw){p.results.hidden=true;p.results.innerHTML='';st.lastItems=[];st.activeIndex=-1;return;}const q=normalize(raw),tokens=q.split(' ').filter(Boolean);if(!tokens.length)return;const all=buildIndex().map(item=>({item,score:scoreItem(item,q,tokens)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.item.title.localeCompare(b.item.title,'ar')).slice(0,3).map(x=>x.item);st.lastItems=all;st.activeIndex=-1;p.results.hidden=false;if(!all.length){p.results.innerHTML='<div class="jackdaw-search-empty">لا توجد نتائج مطابقة. جرّب كتابة الاسم بالعربية أو الإنجليزية.</div>';return;}p.results.innerHTML='<div class="jackdaw-search-heading">أفضل 3 نتائج مطابقة</div>'+all.map((item,i)=>`<button type="button" class="jackdaw-search-result" role="option" aria-selected="false" data-search-index="${i}"><img src="${item.image||imageFallback}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${imageFallback}'"><span class="jackdaw-search-result-copy"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.category)}${item.en?' • '+escapeHtml(item.en):''}</small><span>${escapeHtml(item.summary)}</span></span></button>`).join('');}
   function choose(root,index){const p=getParts(root),st=stateFor(root),item=st.lastItems[index];if(!item)return;closeSearch(root,false);p.input.blur();if(item.type==='installment')openInstallment(item.id);else if(item.type==='novel')openNovel(item.id);else if(item.type==='dlc')openDLC(item.id);else if(item.type==='screen')window.openScreenAdaptation(item.id);else if(item.type==='comic-folder')openComicFolder(item.id);else if(item.type==='comic-issue'){const folder=comicsData.find(x=>x.id===item.id);if(folder){openComicFolder(item.id);requestAnimationFrame(()=>setTimeout(()=>openComicIssue(item.index),90));}}}
+  // On phones, keep the search control outside the collapsible navigation bundle.
+  function placeMobileSearch(){
+    const mobile=window.matchMedia('(max-width: 600px)').matches;
+    document.querySelectorAll('header, body > .jackdaw-detail-site-header').forEach(header=>{
+      const nav=header.querySelector('.nav'),menu=header.querySelector('.menu');
+      const search=header.querySelector('.jackdaw-search');
+      if(!nav||!search)return;
+      if(mobile&&menu){if(search.parentElement!==header)header.insertBefore(search,menu);}
+      else if(!mobile&&search.parentElement!==nav){nav.insertBefore(search,nav.querySelector('.nav-cta')||null);}
+    });
+  }
+  placeMobileSearch();
+  window.addEventListener('resize',placeMobileSearch,{passive:true});
   // Delegate events so the live search also works in the cloned fixed header used by detail pages.
   document.addEventListener('click',e=>{const trigger=e.target.closest('.jackdaw-search-trigger');if(trigger){const root=trigger.closest('.jackdaw-search');if(!root)return;const p=getParts(root);if(root.classList.contains('is-open')){if(p.input.value.trim()){p.input.focus();p.input.select();}else closeSearch(root);}else openSearch(root);return;}const result=e.target.closest('.jackdaw-search-result[data-search-index]');if(result){const root=result.closest('.jackdaw-search');if(root)choose(root,Number(result.dataset.searchIndex));}});
   document.addEventListener('input',e=>{const root=e.target.closest('.jackdaw-search-input')?.closest('.jackdaw-search');if(root)render(root);});
